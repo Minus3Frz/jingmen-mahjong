@@ -124,6 +124,9 @@ aside{display:flex;flex-direction:column;min-height:0;min-width:0;gap:calc(var(-
 .map .secondary{margin-top:22px}
 .miniHelp p{margin:13px 0}
 .examplescore{text-align:center;gap:2cqw;padding:3cqw}
+.arrivalChoice{display:flex;gap:8px;margin:10px 0 14px;--t:24px}
+.arrivalChoice button{min-width:0;flex:1;display:flex;gap:5px;justify-content:center;align-items:center;border:1px solid #b7c9bd;background:#fffdf6;color:#29473d;padding:7px 2px;font-weight:600;border-radius:10px}
+.arrivalChoice button[aria-pressed=true]{background:#0f6053;color:#fff5cf;border-color:#0f6053}
 .scorecase{font-size:clamp(16px,2cqw,21px);color:#ffdda1;font-weight:600}
 .cases,.finalscore{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .cases>div,.finalscore>div{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;position:relative;padding:12px 4px;font-size:14px;border-radius:11px;text-align:center}
@@ -1762,6 +1765,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 .table .worldmarks .wallMark:after{display:none}
 .table[data-roll=rolling] .openingDraw>div+div{visibility:hidden}
 .table .rollIn .die{animation:none}
+.table .turnline span{position:relative;left:var(--notice-offset,0)}
 .receipt .winBanner{padding:0;display:block;border:0;isolation:isolate;overflow:hidden}
 .receipt .winBanner:before,.receipt .winBanner:after{display:none}
 .receipt .winStage{display:block;width:100%;height:110px}
@@ -1873,6 +1877,140 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
  .changeNav{margin-bottom:7px}
  .changeNav button{padding-block:6px}
  .passCost{padding:8px 12px}
+}
+
+/* 何切里的本局、练习、错题和摆牌共用同一条导航。 */
+#modal>.withStudy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+#modal>.withStudy .cutNav{grid-row:2;grid-column:1/-1;margin:0}
+#modal>.withStudy>button{grid-row:1;grid-column:2}
+/* 手机的工具窗口共用边界与触控尺寸，切换标签时只更换正文。 */
+@media(max-width:760px),(max-height:600px) and (max-width:1320px),(pointer:coarse) and (max-width:1024px){
+ #modal{
+   --edge-x:max(2.35vmin,8px,env(safe-area-inset-left),env(safe-area-inset-right));
+   --edge-t:max(2.1vmin,7px,env(safe-area-inset-top));
+   --edge-b:max(2.1vmin,7px,env(safe-area-inset-bottom));
+   --inset:clamp(11px,3.3vmin,18px);
+   --title-h:52px;--tabs-h:0px;
+   -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ #modal[open].toolPanel{
+   display:block;
+   position:fixed;inset:var(--edge-t) var(--edge-x) var(--edge-b);margin:auto;
+   width:min(920px,calc(100vw - var(--edge-x) * 2));max-width:none;
+   height:calc(100vh - var(--edge-t) - var(--edge-b));
+   height:calc(100dvh - var(--edge-t) - var(--edge-b));max-height:860px;
+   border-radius:16px;padding:0 var(--inset) var(--inset);
+   overflow:auto;overscroll-behavior:contain;overflow-anchor:none;
+   scroll-padding-top:calc(var(--title-h) + var(--tabs-h) + 10px);
+   scroll-padding-bottom:12px;
+ }
+ #modal[open]:has(>.withStudy){--tabs-h:41px}
+ #modal[open].toolPanel>.between:first-child{
+   position:sticky;z-index:6;top:0;box-sizing:border-box;align-items:center;
+   display:grid;grid-template-columns:minmax(0,1fr) 37px;grid-template-rows:var(--title-h) var(--tabs-h);
+   background:var(--paper);box-shadow:inset 0 -1px #d9e0d9;
+   height:calc(var(--title-h) + var(--tabs-h));gap:0 6px;
+   padding:0 var(--inset);margin:0 calc(-1 * var(--inset)) 12px;
+ }
+ #modal[open]>.between:first-child #dialog-title{font-size:19px;line-height:1.3;white-space:nowrap}
+ #modal[open]>.between:first-child>button[data-do=close]{width:42px;height:42px;padding:0;margin-right:-5px;flex:none;border-radius:10px;color:#37565a}
+ #modal[open]>.withStudy .cutNav{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:2px;align-self:stretch;min-width:0;border:0}
+ #modal[open]>.withStudy .cutNav:has([data-study=live]){grid-template-columns:1fr 1.28fr 1fr 1fr}
+ #modal[open] .cutNav button{
+   flex:1 1 auto;align-self:stretch;min-width:0;padding:1px 3px 0;
+   font-size:clamp(12px,3.58vmin,15px);font-weight:600;letter-spacing:0;
+   border-radius:8px 8px 0 0;line-height:1.2;touch-action:manipulation
+ }
+ #modal[open] .cutNav [aria-pressed=true]{background:#f9efe0;color:#973c20;border-color:#ae482b}
+ #modal[open] :is(select,input[type=text],textarea){font-size:16px}
+ #modal[open] .cutTools{gap:5px;flex-wrap:nowrap}
+ #modal[open] .cutTools select{flex:0 1 auto;min-width:0;max-width:100%;padding:5px 3px;min-height:38px}
+ #modal[open] .cutTools button{min-height:38px;gap:3px;font-size:13px;flex:none}
+ #modal[open] .cutTools small{white-space:nowrap}
+ #modal[open] .studyIndex{grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:5px}
+ #modal[open] .studyIndex button{min-height:36px}
+ #modal[open] .studyEmpty{justify-content:center;min-height:min(43dvh,360px);padding:19px 6px;text-align:center}
+ #modal[open] .cutFoot button{min-height:38px;font-size:13px;padding-inline:9px}
+ #modal[open] .cutFoot .simple{padding-inline:2px}
+ #modal[open] .cutPrompt b{font-size:16px}
+ #modal[open] .cutPrompt span,#modal[open] .rankHint{font-size:13px}
+ #modal[open][data-kind=settings]{padding-bottom:0;scroll-padding-bottom:67px}
+ #modal[open][data-kind=settings] .dialogActions{margin:10px calc(-1 * var(--inset)) 0;padding:8px var(--inset);z-index:4;border-top:1px solid #d9e0d9;box-shadow:none}
+ #modal[open] .dialogActions button{min-height:40px}
+ #modal[open][data-kind=analyze] .winhand{margin-block:13px;--t:min(5.25vw,34px)}
+ #modal[open][data-kind=cuts]:has(.rankColumns){display:block}
+ #modal[open][data-kind=cuts]:has(.rankColumns) .rankColumns{min-height:0;grid-template-rows:auto}
+}
+@media(max-width:365px){
+ #modal[open] .cutFoot button{padding-inline:6px;font-size:12px}
+ #modal[open] .cutFoot button .ico{display:none}
+ #modal[open] .cutNav button{padding-inline:1px}
+}
+@media(min-width:540px) and (max-height:600px) and (max-width:1320px){
+ #modal[open],#modal[open]:has(>.withStudy){--title-h:46px;--tabs-h:0px}
+ #modal[open]>.between:first-child #dialog-title{font-size:18px}
+ #modal[open].toolPanel>.between:first-child.withStudy{grid-template-columns:96px minmax(0,1fr) 37px;grid-template-rows:var(--title-h)}
+ #modal[open]>.between:first-child.withStudy .cutNav{grid-column:2;grid-row:1;max-width:590px;width:100%;justify-self:center;align-items:stretch}
+ #modal[open]>.between:first-child.withStudy>button{grid-column:3}
+ #modal[open] .cutNav button{font-size:clamp(12px,1.85vw,15px);padding-inline:2px}
+ #modal[open] .cutTools{gap:10px}
+ #modal[open] .cutPrompt{padding:6px 0}
+ #modal[open] .cutTable{padding:9px 12px}
+ #modal[open] .cutHand{margin:16px 0 11px}
+ #modal[open] .cutHand button{--t:min(10.1dvh,44px,calc((100cqw - 13 * min(.4vw,4px) - 8px) / 14))}
+ #modal[open] .cutContext{--t:21px;font-size:13px}
+ #modal[open] .cutContext.lower{--t:17px;font-size:12px}
+ #modal[open] .cutFoot{margin-block:8px}
+ #modal[open] .cutFoot button{min-height:36px}
+ #modal[open] .rankSummary{padding:8px 0}
+ #modal[open] .winhand{padding-block:10px}
+ #modal[open][data-kind=analyze] .winhand{margin-block:8px}
+ #modal[open][data-kind=analyze] .dialogActions{margin-top:10px}
+ #modal[open][data-kind=analyze] .facts{margin-bottom:7px;gap:6px}
+ #modal[open][data-kind=analyze] .facts>div{padding:7px}
+ #modal[open][data-kind=analyze] .changeNav button{min-height:36px}
+ #modal[open][data-kind=more] .moreGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ #modal[open][data-kind=more] .moreGrid button{min-width:0;padding-inline:3px;min-height:40px;font-size:clamp(12px,1.7vw,15px);gap:5px}
+ #modal[open][data-kind=more] h4{margin:13px 0 0}
+ #modal[open][data-kind=more] .seatLinks{margin:8px 0}
+ #modal[open][data-kind=more] .seatLinks button{flex-direction:row;gap:6px;font-size:13px}
+ #modal[open][data-kind=more] .dialogActions{margin-top:12px}
+ #modal[open] .studyEmpty{min-height:calc(100dvh - 108px);gap:10px}
+ #modal[open][data-kind=settings] .dialogActions{padding-block:5px}
+}
+@media(max-width:760px){
+ #modal[open] .rankColumns .rankList{scroll-padding-top:34px}
+}
+@media(max-width:700px) and (max-height:600px){
+ #modal[open][data-kind=more] .moreGrid button .ico{display:none}
+}
+@media(min-width:540px) and (max-height:600px) and (max-width:1320px){
+ #modal[open][data-kind=cuts] .rankColumns{display:grid;grid-template-columns:minmax(223px,40%) minmax(0,1fr)}
+ #modal[open][data-kind=cuts] .rankColumns .rankDetail{grid-row:auto;order:0;border-left:1px solid #d9e2de}
+ #modal[open][data-kind=cuts]:has(.rankColumns) .rankColumns :is(.rankDetail,.rankList){max-height:calc(100dvh - 102px);scroll-padding-top:34px}
+}
+@media(min-width:540px) and (max-height:350px){
+ #modal[open][data-kind=cuts] .cutPrompt{padding-block:3px}
+ #modal[open][data-kind=cuts] .cutTable{padding-block:7px}
+ #modal[open][data-kind=cuts] .cutContext{--t:17px;font-size:12px}
+ #modal[open][data-kind=cuts] .cutHand{margin-block:14px 7px}
+ #modal[open][data-kind=cuts] .cutHand button{--t:min(9.5dvh,5.4vw)}
+ #modal[open][data-kind=cuts] .cutFoot{margin:6px 0}
+}
+@media(min-width:761px) and (max-height:600px) and (max-width:1320px){
+ #modal[open][data-kind=cuts] .rankColumns{grid-template-columns:minmax(289px,39%) minmax(0,1fr)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #modal[open]{--edge-t:max(4.2dvh,env(safe-area-inset-top));--edge-b:max(4.2dvh,env(safe-area-inset-bottom))}
+ #modal[open].toolPanel{max-height:780px}
+ #modal[open][data-kind=more] .moreGrid button{height:clamp(46px,7.6dvh,66px);font-size:14px}
+ #modal[open][data-kind=more] .seatLinks{margin-block:18px}
+ #modal[open][data-kind=more] .seatLinks .avatar{width:min(14vw,59px);height:min(14vw,59px)}
+ #modal[open][data-kind=more] .dialogActions button,#modal[open][data-kind=analyze] .dialogActions button{flex:1}
+ #modal[open][data-kind=analyze] .facts{gap:11px}
+ #modal[open][data-kind=analyze] .facts>div{padding:15px 9px}
+ #modal[open][data-kind=analyze] .winhand{padding-block:24px;margin-block:17px}
+ #modal[open] .studyEmpty{min-height:min(72dvh,615px)}
 }
 
 </style>
@@ -2053,7 +2191,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     const oldShape=revision<4;
     const special=r=>r && !['平胡','杠开'].includes(r.patterns[0]);
     const hard = solve(hand, sets, wild, method, winTile, false, revision);
-    if(hard && !restoreBlack && hand.includes(wild))hard.hard=false;
+    if(revision<6 && hard && !restoreBlack && hand.includes(wild))hard.hard=false;
     const wildCount = copies[wild] ? hand.filter(t => t === wild).length : 0;
     // 数牌赖子按本牌可能组成碰碰胡，但改代字牌能直接达成风一色。
     const windPossible=revision>=5 && wildCount && wild<27 &&
@@ -2066,10 +2204,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       const chosen=rank(soft)>rank(hard)?soft:hard||soft;
       if(chosen){
         if(wildCount>1&&method!=='kong'&&!special(chosen))return fail('平胡最多留一张赖子。可以先杠掉多余的赖子，或改做大胡。');
-        if(wildCount&&chosen.hard){
-          chosen.restored=!!restoreBlack;
-          chosen.hard=!!restoreBlack;
-        }
+        // 还原仅用于说明牌是怎么用的，黑胡资格与手中无赖一致。
+        if(wildCount&&chosen.hard)chosen.restored=true;
         if(chosen.patterns.includes('全求人')){
           const contract=chosen.patterns.find(p=>p==='清一色'||p==='将一色');
           // 保留真正成色的三铺，普通全求人单列，不重复收碰碰胡等大胡番。
@@ -2114,7 +2250,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   const isOpen = m => ['chi', 'peng', 'ming', 'bu'].includes(m.type);
   const gangNames = { ming: '明杠', bu: '补杠', an: '暗杠', zhong: '红中杠', fa: '发财杠', lai: '赖子杠' };
   const fifth=Object.freeze({revision:5,min:4,base:10,limit:30,goldValue:50,blackPay:true,stackKong:false,lai:1});
-  const defaults=Object.freeze({...fifth,revision:6,lai:2,blackPay:false,stackBig:false});
+  const defaults=Object.freeze({...fifth,revision:6,lai:2,blackPay:true,stackBig:false});
   const historical=rules=>!!rules?.legacy||rules?.revision===3;
   const archived=rules=>historical(rules)||rules?.revision===4;
   const current=rules=>!archived(rules)&&(rules?.revision??6)>=6;
@@ -2226,8 +2362,10 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     const exempt=direct||freeBao;
     const shapeCount=patterns.filter(p=>['清一色','碰碰胡','将一色'].includes(p)).length;
     const onePayer=!self&&!big&&!bao;
-    const black=!!hard&&!(modern&&result.restored);
-    const blackOnly=black&&(modern||!blackPay);
+    // 赖子按本牌使用与手中无赖同算。黑胡只入账一次，既能补起胡也计入收分。
+    // 既有存档的 blackPay:false 不得让本版结算漏掉这 1 番。
+    const black=!!hard;
+    const blackOnly=!modern&&black&&!blackPay;
     for(let seat=0;seat<players.length;seat++){
       if(seat===winner)continue;
       const parts=[];
@@ -2270,7 +2408,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       }
       const total=parts.reduce((n,p)=>n+p.fan,0);
       const gate=total-parts.reduce((n,p)=>n+(p.settleOnly?p.fan:0),0);
-      const raw=total-Number(blackOnly),fan=Math.min(raw,6);
+      const raw=blackOnly?total-1:total,fan=Math.min(raw,6);
       const pays=fixedBao?seat===payer:!onePayer||seat===from;
       rows.push({seat,parts,gate,raw,fan,pays,blackOnly,capped:false,points:0});
     }
@@ -2279,8 +2417,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       if(check<min){
         const why=self?('自摸至少要对一家够 '+min+' 番，目前最高 '+check+' 番。'):
           ((rob?'抢杠要对补杠人够 ':'接炮要对点炮家够 ')+min+' 番，当前只有 '+check+' 番。');
-        return invalid(why+
-          (modern&&result.restored?'赖子当本牌须先按软胡够番。':'')+
+        return invalid(why+'还差 '+(min-check)+' 番。'+
           (kong&&!earlyFour?'杠牌本身已计番，杠开只能在够番后加。':''));
       }
     }
@@ -3886,7 +4023,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       wild: 1, winTile: 1, method: 'self',
       question: '赖子正好是缺的二万，自己摸到后算哪一种？',
       choices: ['软胡，手里有赖子', '黑胡，二万按本字使用', '不能胡，赖子必须杠出'], answer: 1,
-      explain: '二万正好按原牌放在一万和三万之间。赖子当本牌叫还原，记作黑胡。验起胡仍要先按软胡够番。',
+      explain: '二万正好按原牌放在一万和三万之间。赖子当本牌叫还原，记作黑胡。和手中无赖一样，黑胡固定加 1 番。四番起胡时，原有 3 番可补到 4 番，原有 4 番按 5 番收。',
       ok: true, pattern: '平胡', hard: true
     },
     {
@@ -4121,8 +4258,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   const golden=s=>s.gold?'三家金鼎':'未达金鼎';
   const lessons=[];
   // 每题以实牌过判型、验番和结算。选项的预期值另由测试独立核验。
-  function add(title,players,hand,method,from,question,choices,pick,explain,override={}) {
-    const rules={...standard,...override},wild=33;
+  function add(title,players,hand,method,from,question,choices,pick,explain,override={},wild=33) {
+    const rules={...standard,...override};
     const result=Hand.check({hand,melds:players[0].melds,wild,method,faGang:true,revision:rules.revision});
     if(!result.ok)throw Error(title+' 的题面无法组成牌型，'+result.reason);
     const q={title,level:lessons.length<10?'入门':lessons.length<20?'进阶':'挑战',
@@ -4156,9 +4293,23 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     ['0 分、0 分','10 分、10 分','10 分、20 分'],
     s=>-s.delta[1]+' 分、'+(-s.delta[2])+' 分',
     '上家暗杠与红中杠共 3 番，加我的铺正好够胡。下家只跟我合计 1 番，对家是 2 番。自摸成立后两家都按最低档各出 10 分。');
-  add('一杠一黑',table([c(0),z],[p(27)]),hard,'discard',1,
-    '我们都下铺了，我有一个红中杠，黑平胡接下家的炮，实收多少？',tiers,total,
-    '两家下铺、红中杠、黑胡各 1 番，合计 4 番。普通平胡接炮只向下家收 10 分。');
+  // 一万是赖子。保持 12378 万和三番不变，只替换下家打出的那一张。
+  {
+    const waiting=[0,1,2,6,7,13,13,21,22,23],players=table([c(9),z],[p(27)]);
+    const variants=[5,8,3].map(tile=>{
+      const hand=waiting.concat(tile),wild=0,method='discard',from=1;
+      const result=Hand.check({hand,wild,method,winTile:tile,melds:players[0].melds,revision:standard.revision});
+      const example={players,hand,wild,method,from,winner:0,winTile:tile,rules:standard,result};
+      const score=settle(example);
+      return {...example,label:({5:'六万',8:'九万',3:'四万'})[tile],eligible:score.ok};
+    });
+    const choices=['六万、九万','四万、六万、九万','都不能胡'];
+    add('一杠一黑',players,variants[0].hand,'discard',1,
+      '一万是赖子。双方都下了铺，我杠过红中，共 3 番。下家打四万、六万或九万，哪些可以胡？',
+      choices,()=>variants.filter(v=>v.eligible).map(v=>v.label).join('、')||'都不能胡',
+      '接六万或九万，七八万能配成顺子，一万在一二三万里当本牌，黑胡加 1 番。接四万，二三四万成顺，一万得代六万或九万，软胡只有 3 番。',{},0);
+    Object.assign(lessons.at(-1),{waiting,variants});
+  }
   add('暗杠与单杠',table([c(0),z],[kong('an',27)]),soft,'self',0,
     '下家只有一副暗杠。我和下家一共几番？',['5 番','3 番','4 番'],fan(1),
     '下家的暗杠按 2 番算，不算下铺。我的铺 1 番、红中杠 1 番，合计 4 番。');
@@ -4201,7 +4352,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   add('将一色',table([p(1),z],[p(27)]),[4,4,7,10,13,13,16,19,22,25,25],'discard',1,
     '手中和下铺都是二五八，接下家的炮。只看下家，结算有多少番？',
     ['6 番','4 番','5 番'],fan(1),
-    '双方下铺、红中杠和将一色共 4 番。手里没赖子，黑胡只在起胡时加 1 番，结算回到 4 番。');
+    '对下家，两家下铺各 1 番、红中杠 1 番、将一色 1 番，已经够 4 番。黑胡再加 1 番，按 5 番收 20 分。另两家各 4 番，各付 10 分。');
   add('全求人',table([c(0),p(27),c(9),p(18),z],[],[],[p(28)]),[13,13],'discard',3,
     '四明铺后单吊五筒，上家点炮。全求人由谁出分？',
     ['只有上家','三家都出','只有已下铺的两家'],
@@ -4289,7 +4440,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   add('三杠黑碰碰胡',table([p(27),z,f,l]),[0,0,0,9,9,9,18,18,18,13,13],'self',0,
     '同样是三杠碰碰胡，其他人没有下铺也没有杠。这手是黑胡自摸，共收多少分？',
     ['60 分','100 分','150 分'],total,
-    '中发赖共 4 杠番，下铺、碰碰胡各 1 番。无赖时黑胡把起胡加到 7 番，结算回到 6 番，和软胡一样收 150 分。');
+    '中发赖共 4 杠番，下铺和碰碰胡各 1 番，黑胡再加 1 番。对三家都按 7 番算，达到金鼎，三家各付 50 分。');
   add('两份金鼎',table([...threeSets,z,f,l,z],[p(27)],[p(28)],[p(29)]),shortFlush,'self',0,
     '我的万子清一色由下家送第三铺。虽然和每家都已满六番，包胡时实收多少分？',
     ['100 分','150 分','90 分'],total,
@@ -4310,9 +4461,9 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     '上题的软平胡换成黑平胡，我已经单杠一个红中。我抢对家刚亮出的五万，实收多少？',
     ['10 分','100 分','150 分'],total,
     '抢杠直接包胡，不看软硬和双方有几杠。补杠人顶格出 100 分，另两家不出。');
-  add('黑胡不重收',table([c(0),z],[],[p(27),f]),hard,'discard',2,
+  add('够番仍计黑胡',table([c(0),z],[],[p(27),f]),hard,'discard',2,
     '双方都下铺，各一个单杠。没用赖子，黑平胡接对家的炮，收多少？',tiers,total,
-    '验起胡时两铺、两杠加黑，共 5 番。黑胡只帮起胡，结算回到 4 番，只收对家 10 分。');
+    '两家下铺各 1 番，红中杠、发财杠各 1 番，原有 4 番。黑胡加 1 番就是 5 番，平胡接炮收对家 20 分。');
   add('杠完赖子算黑',table([c(0),l]),hard,'self',0,
     '只有我下铺，杠完最后一个赖子。三家都没开口没杠，平胡自摸够不够？',
     ['3 番，不能胡','4 番，能胡','5 番，能胡'],status(1),
@@ -4543,10 +4694,13 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   }
   function camera(w,h,o={}) {
     const portrait=w/h<1.03,slim=w/h<.8;
-    const el=(o.angle??50)*PI/180, az=o.az||0;
-    const sin=Math.sin(el),cos=Math.cos(el),dist=portrait?57:45;
-    const rx=portrait?9.2:10.4,rz=portrait?10.7:9.0;
-    const bx=rx+(portrait?2.25:2.75),bz=rz+3.32;
+    // 宽屏用更远的视点和略低的俯角，给两侧手牌留出桌面。所有面仍共用一台相机。
+    const wide=o.immersive?clamp((w/h-1.28)/.70,0,1):0;
+    const angle=o.angle??50;
+    const el=(angle-wide*clamp((angle-26)*.47,0,12))*PI/180,az=o.az||0;
+    const sin=Math.sin(el),cos=Math.cos(el),dist=portrait?57:45+35*wide;
+    const rx=portrait?9.2:10.4+1.1*wide,rz=portrait?10.7:9.0+.28*wide;
+    const bx=rx+(portrait?2.25:2.75+.72*wide),bz=rz+3.32;
     // 给对家单独留出顶部区域。转动镜头时以桌角最远端重新拟合。
     const far=bz+.68+Math.abs(Math.sin(az))*bx;
     const near=rz+2.45+Math.abs(Math.sin(az))*bx;
@@ -4554,7 +4708,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     const bottom=sin*near/(1-cos*near/dist);
     const maxX=(bx+.74+Math.abs(Math.sin(az))*bz)/(1-(cos*(bz-.65)+sin*1.44)/dist);
     const hi=slim?.199:portrait?.182:h<510?.114:.095;
-    const low=o.immersive?(slim?.676:.698):slim?.659:portrait?.666:.668;
+    const low=o.immersive?(slim?.676:.698-.023*wide):slim?.659:portrait?.666:.668;
     const fitY=h*(low-hi)/(top+bottom);
     const fitX=w*(portrait?.492:o.avatars===false?.483:.409)/maxX;
     const zoom=clamp((o.zoom??100)/100,.62,1.1);
@@ -4569,14 +4723,15 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     function floor(x,y,size){
       // 反投影到桌面，用同一透视相机确定近端手牌的位置和实际尺寸。
       const v=(cy-y)/f;
-      const pitch=-el+.21;
+      // 近端手牌低于光轴。补偿这段夹角，避免横屏两端的牌顶、侧面被过度放大。
+      const pitch=-el+.21+wide*(.135+Math.atan(v));
       const base=(Math.cos(pitch)*H-Math.sin(pitch)*D)*.5;
       const depth=dist*sin/(sin-v*cos+base*size/f);
       const [X,Z]=turn((x-cx)*depth/f,dist*cos-depth*(cos+v*sin),az);
       const scale=size*depth/f;
       return {x:X,y:base*scale,z:Z,w:scale,h:H*scale,d:D*scale,pitch,yaw:az};
     }
-    return {w,h,cx,cy,dist,f,k,sin,cos,az,el,project,floor,portrait,slim,bx,bz,rx,rz};
+    return {w,h,cx,cy,dist,f,k,sin,cos,az,el,project,floor,portrait,slim,bx,bz,rx,rz,wide};
   }
   function shape(id,zone,seat,tile,u,v,width,pitch,params={}) {
     const yaw=seat*half, [x,z]=turn(u,v,yaw);
@@ -4649,10 +4804,10 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       const opened=own||o.reveal||s.finish?.winner===seat;
       const len=p.river.length;
       const rowCount=Math.max(3,Math.ceil(len/6));
-      const width=Math.min(1.01,((horizontal?cam.rz:cam.rx)-4.13)/(rowCount*1.39));
+      const width=Math.min(1.01+.105*cam.wide,((horizontal?cam.rz:cam.rx)-4.13-.3*cam.wide)/(rowCount*1.39));
       for(let j=0;j<len;j++){
         const t=p.river[j],col=j%6-2.5;
-        const x=col*width*1.016,z=3.16+(Math.floor(j/6)+.5)*width*1.38;
+        const x=col*width*1.016,z=3.16+.30*cam.wide+(Math.floor(j/6)+.5)*width*1.38;
         const latest=s.last?.seat===seat && s.phase!=='rob' && j===len-1 && s.last.tile===t;
         nodes.push(shape('r'+seat+'.'+j,'river',seat,t,x,z,width,-half,{show:true,latest}));
       }
@@ -4661,8 +4816,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       const count=p.melds.reduce((total,m)=>total+m.tiles.length*1.02+.24,0);
       const range=horizontal?cam.bx-1.12:cam.bz-1.26;
       const avail=range*2;
-      const scale=Math.min(own?1.02:1.04,(range-(own?2.2:.58))/Math.max(1,count));
-      const row=own?cam.rz+1.99:horizontal?cam.bz:cam.bx;
+      const scale=Math.min((own?1.02:1.04)+.09*cam.wide,(range-(own?2.2:.58))/Math.max(1,count));
+      const row=own?cam.rz+1.99-.27*cam.wide:horizontal?cam.bz:cam.bx;
       let left=-range;
       for(const {m,j} of laid(p)){
         const id='m'+seat+'.'+j+'.';
@@ -4677,10 +4832,10 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       }
       const draw=seat===s.turn&&s.drawn!=null,hidx=draw?hcards.lastIndexOf(s.drawn):-1; 
       const gap=draw&&priority(s.drawn,s)>=0;
-      const handScale=Math.min(1.04,(avail-(left+range)-.36)/(Math.max(1,n*1.025+.3)));
+      const handScale=Math.min(1.04+.085*cam.wide,(avail-(left+range)-.36)/(Math.max(1,n*1.025+.3)));
       const firstPos=Math.max(left+.37,-(n*1.02+(gap?.24:0))*handScale/2);
-      const tw=Math.min(w*(slim?.965:portrait?.94:.846)/14.98,h*(slim?.082:.091));
-      const py=h*(o.immersive?(slim?.858:.887):slim?.795:portrait?.813:.824);
+      const tw=Math.min(w*(slim?.965:portrait?.94:.862)/14.98,h*(slim?.082:.091+.010*cam.wide));
+      const py=Math.min(h*(o.immersive?(slim?.858:.887):slim?.795:portrait?.813:.824),h-(o.handBottom||0)-tw*.81);
       const fullWidth=(n*1.043+(gap?.27:0))*tw;
       const repeated=Array(34).fill(0);
       for(let j=0;j<n;j++){
@@ -5339,11 +5494,34 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     function poly(p,col,edge='#573c293d'){
       path(p);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=.65;ctx.strokeStyle=edge;ctx.stroke();
     }
+    // 画布没有深度缓冲。同排从两端向视线中心画，让靠中间的牌挡住外侧牌的内侧面。
+    function depthOrder(a,b){
+      return Math.abs(b.dist-a.dist)>1e-6?b.dist-a.dist:b.off-a.off;
+    }
+    // 一次仿射只能贴准三个角，较大的牌面和计数盘再沿对角线补齐第四个角。
+    function stamp(p,image,id){
+      const [a,b,c,d]=p;
+      function paint(x,y,left,top,right,bottom){
+        ctx.save();ctx.transform(left,top,right,bottom,x,y);
+        if(id===-2)ctx.drawImage(image,0,0,1,1);
+        else ctx.drawImage(image,id%GRID*CELLW,Math.floor(id/GRID)*CELLH,CELLW,CELLH,0,0,1,1);
+        ctx.restore();
+      }
+      paint(a[0],a[1],b[0]-a[0],b[1]-a[1],d[0]-a[0],d[1]-a[1]);
+      const x=d[0]+b[0]-c[0],y=d[1]+b[1]-c[1];
+      if(Math.abs(x-a[0])+Math.abs(y-a[1])<.28)return;
+      ctx.save();ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.clip();
+      paint(x,y,c[0]-d[0],c[1]-d[1],c[0]-b[0],c[1]-b[1]);
+      ctx.restore();
+    }
     function draw(plan,nodes,focus){
       paintDial(plan);
       const c=plan.cam;
       ctx.setTransform(el.width/c.w,0,0,el.height/c.h,0,0);ctx.clearRect(0,0,c.w,c.h);
-      const ordered=nodes.map(n=>({n,b:box(n,c),dist:c.project(n.x,n.y,n.z)[2]})).sort((a,b)=>b.dist-a.dist);
+      const ordered=nodes.map(n=>{
+        const [x,,dist]=c.project(n.x,n.y,n.z);
+        return {n,b:box(n,c),dist,off:Math.abs(x-c.cx)};
+      }).sort(depthOrder);
       ctx.save();ctx.shadowBlur=c.k*.24;ctx.shadowColor='#000a18cf';ctx.shadowOffsetY=c.k*.09;
       for(const {n} of ordered) {
         const h=Math.abs(Math.sin(n.pitch))*n.h+Math.abs(Math.cos(n.pitch))*n.d;
@@ -5358,28 +5536,39 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
         const type=material(n),flag=mark(n,focus);
         ctx.globalAlpha=n.alpha??1;
         const front=type===-2?dial:atlas.atlas;
+        const close=n.zone==='hand'&&n.seat===0;
         for(let j=0;j<4;j++){
           const k=(j+1)%4,p=[b[j],b[j+4],b[k+4],b[k]];
           const a=p[0],e=p[1],f=p[3];
           if((e[0]-a[0])*(f[1]-a[1])-(e[1]-a[1])*(f[0]-a[0])>0)continue;
           const hub=type===-2;
-          const color=hub?'#22335a':j===0?'#c0bec1':j===2?'#fffbe9':'#e0ddcf';
+          let color=hub?'#22335a':j===0?'#aaa8a0':j===2?'#eee6cd':'#d4cdb8';
+          if(close){
+            color=ctx.createLinearGradient(a[0],a[1],e[0],e[1]);
+            color.addColorStop(0,j===2?'#fffdef':'#d3cdbb');
+            color.addColorStop(.67,j===2?'#e5dec9':'#b5ae9c');
+            color.addColorStop(1,'#93846a');
+          }
           poly(p,color);
           const blend=(a,b)=>a.map((q,i)=>M.lerp(q,b[i],.73));
-          if(!hub)poly([blend(a,e),e,p[2],blend(f,p[2])],'#ce7716');
+          if(!hub)poly([blend(a,e),e,p[2],blend(f,p[2])],j===2?'#e5a13b':'#ac611c');
         }
         const side=(b[1][0]-b[0][0])*(b[3][1]-b[0][1])-(b[1][1]-b[0][1])*(b[3][0]-b[0][0])>0;
         const p=side?[b[4],b[5],b[6],b[7]]:[b[3],b[2],b[1],b[0]];
         const id=side||type===-1?34:type;
-        const [a,d,,e]=p;
         poly(p,id===34?'#f4a531':id===-2?'#192831':'#fffbea');
         ctx.save();path(p);ctx.clip();
-        ctx.transform(d[0]-a[0],d[1]-a[1],e[0]-a[0],e[1]-a[1],a[0],a[1]);
-        if(id===-2)ctx.drawImage(dial,0,0,1,1);
-        else ctx.drawImage(front,id%GRID*CELLW,Math.floor(id/GRID)*CELLH,CELLW,CELLH,0,0,1,1);
-        if(flag){ctx.fillStyle=flag===1?'#43ffea44':'#ffbf3444';ctx.fillRect(0,0,1,1);}
+        stamp(p,front,id);
+        if(close||flag)path(p);
+        if(close){
+          const tone=ctx.createLinearGradient(p[0][0],p[0][1],p[3][0],p[3][1]);
+          tone.addColorStop(0,'#fffdf36e');tone.addColorStop(.06,'#fffdf300');
+          tone.addColorStop(.91,'#51351900');tone.addColorStop(1,'#644e3228');
+          ctx.fillStyle=tone;ctx.fill();
+        }
+        if(flag){ctx.fillStyle=flag===1?'#43ffea44':'#ffbf3444';ctx.fill();}
         ctx.restore();
-        path(p);ctx.strokeStyle=flag?'#ffb62d':'#29202c66';ctx.lineWidth=flag?1.9:.7;ctx.stroke();
+        path(p);ctx.strokeStyle=flag?'#ffb62d':close?'#695a48aa':'#29202c66';ctx.lineWidth=flag?1.9:close?.85:.65;ctx.stroke();
       }
       ctx.globalAlpha=1;
     }
@@ -5518,7 +5707,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     const actions=table.querySelector('.actionTray,.returnActions');
     if(!line)return;
     line.classList.remove('no-room','shifted');
-    line.style.top=line.style.left='';
+    line.style.top='';
+    line.style.removeProperty('--notice-offset');
     const handTop=Math.min(...boxes.filter(b=>b.kind==='rack').map(b=>b.y0),rect.height*.86);
     const obstacles=boxes.filter(b=>b.kind==='meld'||b.kind==='rack'||b.kind==='indicator');
     function layout(el,content,ceiling,bottom,reduce) {
@@ -5548,7 +5738,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       }
       if(!best)return null;
       if(el===line){
-        line.style.left=(best.x-rect.width*.5)+'px';line.style.top=best.y+'px';
+        // 只移动提示文字。移动占满整张桌面的容器会撑宽手机横屏。
+        line.style.setProperty('--notice-offset',(best.x-x)+'px');line.style.top=best.y+'px';
         if(Math.abs(best.x-x)>3)line.classList.add('shifted');
       }else{
         el.style.left=best.x+'px';el.style.top=best.y+'px';el.style.right='auto';
@@ -5670,7 +5861,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     table.dataset.zoom=options.zoom||100;
     table.dataset.engine=gfx.el.dataset.renderer;
     table.dataset.wall=nodes.filter(n=>n.zone==='wall').length;
-    table.dataset.angle=Math.round(cam.el*180/Math.PI);
+    table.dataset.angle=Math.round(manualAngle||options.angle||50);
+    table.dataset.pitch=Math.round(cam.el*180/Math.PI);
     table.dataset.melds=nodes.filter(n=>n.zone==='meld').length;
     table.style.setProperty('--ux',cam.k+'px');
     table.style.setProperty('--cy',cam.cy+'px');
@@ -6843,7 +7035,8 @@ globalThis.MJCuts=[
   const number=n=>String(n+1).padStart(2,'0');
   function create({progress,save,refresh,edit,select}){
     let mode='practice',review=[],source,manual,focus,menu=false,previous=false,retry=null;
-    let cached,cachedRows,claims=[],claim=-1;
+    let cached,cachedRows,claims=[],claim=-1,wrongPos,liveFocus;
+    const questionIndex=()=>mode==='wrong'?(wrongPos??progress.pos):progress.pos;
     const viewed=()=>previous?source.previous.s:claims[claim]?.s??source.s;
     const mistakes=()=>all.filter(i=>progress.answers[i]?.ok===false);
     const subset=i=>all.slice(Math.floor(i/size)*size,(Math.floor(i/size)+1)*size);
@@ -6856,11 +7049,12 @@ globalThis.MJCuts=[
       claim=-1;
       mode=live?'live':'practice';
       previous=!!live?.previous&&live.finished;
-      focus=previous?live.previous.cut:live?.selected;
+      liveFocus=focus=previous?live.previous.cut:live?.selected;
       menu=false;retry=null;
       refresh();
     }
-    function analyze(lab){
+    function analyze(lab,fromStudy=false){
+      if(!fromStudy){source=null;claims=[];claim=-1;previous=false;}
       manual=D.labState(lab);mode='manual';focus=undefined;menu=false;
       refresh();
     }
@@ -6871,7 +7065,7 @@ globalThis.MJCuts=[
       return cachedRows;
     }
     function question(){
-      const i=progress.pos;
+      const i=questionIndex();
       if(!question.state||question.i!==i){
         question.i=i;question.state=D.state(MJCuts[i]);
       }
@@ -6913,23 +7107,25 @@ globalThis.MJCuts=[
         </button>`).join('')}
         <small>只看牌效，回桌再决定</small></div>`;
     }
-    function navigation(){
+    function navigation(active=mode){
       const items=[...(source?[['live',source.title]]:[]),['practice','何切 300 题'],['wrong','错题 '+mistakes().length],['manual','自由摆牌']];
-      return `<div class="cutNav">${items.map(([k,title])=>`<button data-study="${k}" aria-pressed="${mode===k}">${title}</button>`).join('')}</div>`;
+      return `<div class="cutNav" role="group" aria-label="何切功能">${items.map(([k,title])=>`<button data-study="${k}" aria-pressed="${active===k}">${title}</button>`).join('')}</div>`;
     }
     function jump(i){
       if(!Number.isInteger(i)||!MJCuts[i])return;
-      progress.pos=i;focus=undefined;menu=false;retry=null;save();refresh();
+      if(mode==='wrong')wrongPos=i;else progress.pos=i;
+      focus=undefined;menu=false;retry=null;save();refresh();
     }
     function change(d){
-      const i=progress.pos;
+      const i=questionIndex();
       if(d.study){
+        if(mode==='live')liveFocus=focus;
         mode=d.study;menu=false;retry=null;
-        focus=mode==='live'?(previous?source.previous.cut:source.selected):undefined;
-        if(mode==='manual')return edit(manual);
+        focus=mode==='live'?liveFocus:undefined;
+        if(mode==='manual')return edit(manual,true);
         if(mode==='wrong'){
           review=mistakes();
-          if(review.length)return jump(review[0]);
+          if(review.length)return jump(review.includes(wrongPos)?wrongPos:review[0]);
         }
         refresh();return;
       }
@@ -6971,7 +7167,7 @@ globalThis.MJCuts=[
       if(d.studyCmd==='adopt'&&!previous&&source.active)return select(focus??rowsFor(source.s)[0].tile);
     }
     function practice(){
-      const i=progress.pos,[title,description]=D.topics[Math.floor(i/size)];
+      const i=questionIndex(),[title,description]=D.topics[Math.floor(i/size)];
       const wrong=mode==='wrong',set=group(),n=set.indexOf(i),answer=retry===i?null:progress.answers[i],s=question();
       const solved=set.filter(k=>progress.answers[k]),right=solved.filter(k=>progress.answers[k].ok).length;
       if(!set.length)return `<div class="studyEmpty">${icon('check',34)}<h3>没有待复习的错题</h3><p>练习时选错的牌会记在这里。</p><button data-study="practice" class="primary">继续练习</button></div>`;
@@ -6982,7 +7178,7 @@ globalThis.MJCuts=[
       return `<div class="cutTools">
           ${wrong?`<b>${heading}</b>`:`<select id="cutTopic" aria-label="选择何切题组">${D.topics.map(([tag],g)=>{
             const done=subset(g*size).filter(k=>progress.answers[k]).length;
-            return `<option value="${g}" ${i>=g*size&&i<(g+1)*size?'selected':''}>${number(g)}　${tag}　${done} / ${size}</option>`;
+            return `<option value="${g}" ${i>=g*size&&i<(g+1)*size?'selected':''}>${number(g)} ${tag}  ${done}/${size}</option>`;
           }).join('')}</select>`}
           <small>答对 ${right} / ${solved.length}</small>
           <button data-study-cmd="menu">${icon('layers',16)}选题 ${n+1}/${set.length}</button></div>
@@ -7053,7 +7249,7 @@ globalThis.MJCuts=[
       const r=detail.getBoundingClientRect(),outer=box.getBoundingClientRect();
       if(r.bottom>Math.min(outer.bottom,innerHeight-8))detail.scrollIntoView({block:'nearest'});
     }
-    return {begin,analyze,change,panel,preview,inspect};
+    return {begin,analyze,change,panel,navigation,preview,inspect};
   }
   globalThis.MJCutRoom={create};
 })();
@@ -7401,7 +7597,7 @@ globalThis.MJCuts=[
   }
   const who=i=>i?sides[i]:'我';
   function matrix(s){
-    const {score,winner,method,from}=s.finish;
+    const {score,winner,method,from,result}=s.finish;
     const rows=score.rows,items=sources(score);
     const payer=score.payer;
     const explain=score.bao?`${score.bao}包胡，${who(payer)}独付 ${-score.delta[payer]} 分，其他两家免付。${score.freeKind==='抢杠'?'抢杠免验番，原碰保留。':score.freeKind==='全求人'?'四明铺单吊实将接炮，免验番。':''}`:
@@ -7418,13 +7614,13 @@ globalThis.MJCuts=[
       <tbody>${items.map(it=>`<tr ${animated(index++)}><th scope="row"><span class="fanSource">${symbol(it.name)}${it.name}${it.rule?`<small>${it.rule}</small>`:''}</span></th>${it.values.map(n=>n?`<td class="gain">+${n}</td>`:'<td class="dash">—</td>').join('')}</tr>`).join('')}
       ${score.direct||score.freeBao?`<tr ${animated(index++)}><th scope="row">${score.freeKind||'风一色'}</th>${cols(()=>'免验番')}</tr>`:
         `<tr ${animated(index++)}><th scope="row">起胡合计</th>${cols(r=>`<b class="${r.gate>=s.rules.min?'qualified':'low'}">${r.gate} 番</b>`)}</tr>
-        ${rows.some(r=>r.raw!==r.gate)?`<tr ${animated(index++)}><th scope="row">结算番数</th>${cols(r=>`<b>${r.raw} 番</b>`)}</tr>`:''}`}
+        ${result.hard||rows.some(r=>r.raw!==r.gate)?`<tr ${animated(index++)}><th scope="row">结算番数</th>${cols(r=>`<b>${r.raw} 番</b>`)}</tr>`:''}`}
       <tr ${animated(index++)}><th scope="row">实付积分</th>${cols(r=>{
         const pay=-score.delta[r.seat];
         const reason=score.bao?'包胡':score.gold?'金鼎':!score.previous&&r.raw>=6?'封顶':!score.previous&&r.raw<4&&r.points===10?'最低档':'';
         return pay?`<strong>${pay}</strong>${reason?`<small>${reason}</small>`:''}`:'<span class="dash">免付</span>';
       })}</tr></tbody></table>
-      <p class="payReason${score.bao?' baoNote':''}">${s.finish.sea?'海底捞第 '+s.finish.sea+' 张，海底不加番。':''}${s.finish.result.restored?'赖子归位，先按软胡验番。':''}${explain}</p>
+      <p class="payReason${score.bao?' baoNote':''}">${s.finish.sea?'海底捞第 '+s.finish.sea+' 张，海底不加番。':''}${s.finish.result.restored?'赖子还原，按黑胡加 1 番，起胡和收分都算。':''}${explain}</p>
       <div class="netScore sumStep" style="--step:${index}">${score.delta.map((n,i)=>`<div class="${i===winner?'winner':''}">${who(i)}<b>${n>0?'+':''}${n}</b></div>`).join('')}</div>
     </div>`;
   }
@@ -7505,7 +7701,7 @@ globalThis.MJCuts=[
 </script>
   <script>
 // 由 tools/release.cjs 生成。只用于识别软件更新。
-globalThis.MJRelease='0.1.3-39588b2028bae6a3';
+globalThis.MJRelease='0.1.4-6dfc76745f4743f7';
 if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelease;
 
 </script>
@@ -7563,6 +7759,18 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     db.recordRelease=release;db.games=[];db.counter=0;db.started=false;
     return true;
   }
+  function reviewQuiz(db){
+    // 这三道题的题面或正确选项改变，只让对应的旧答案失效一次。
+    if(!db.hardQuizUpdated&&db.quiz){
+      const scores=db.quiz.scores||db.quiz[2];
+      if(scores?.answers)for(const i of [6,17,44]){
+        if(scores.answers[i]===undefined)continue;
+        (db.previousScoreAnswers??={})[i]=scores.answers[i];delete scores.answers[i];
+      }
+      if(scores?.review)scores.review=scores.review.filter(i=>![6,17,44].includes(+i));
+      db.hardQuizUpdated=true;
+    }
+  }
   function serialize(c){
     const {title,note,mark,seed,guide,lesson,opening,rules,setup,dealer,actions}=c;
     return JSON.stringify({format,title,note,mark,seed,guide,lesson,opening,rules:G.ruleSet(rules),setup,dealer,actions},null,2);
@@ -7613,7 +7821,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     }
     return c;
   }
-  const api={blank,trim,layout,update,starting,esc,serialize,parse,release,beginRelease};
+  const api={blank,trim,layout,update,starting,esc,serialize,parse,release,beginRelease,reviewQuiz};
   globalThis.MJRecords=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
@@ -7770,7 +7978,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     }
     Object.assign(db,{edition:G.defaults.revision,rules,quiz,started:false});
   }
-  db.rules={...G.defaults,...db.rules};
+  MJRecords.reviewQuiz(db);
+  db.rules={...G.defaults,...db.rules,blackPay:true,restoreBlack:true};
   db.wallMarks??=true;db.reserveMode??='late';
   Object.assign(db,MJSound.settings(db));
   MJSound.update(db);
@@ -7968,7 +8177,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     ['double','double','中发留杠','先打北风，中发慢慢杠','wall'],
     ['chiDemo','chi','多路吃牌','上家五万，选一种吃法','layers'],
     ['goldDemo','gold','三杠软胡','红中、发财、赖子各一杠','spark'],
-    ['hardGoldDemo','hardGold','三杠黑胡','黑胡只补起胡门槛','spark'],
+    ['hardGoldDemo','hardGold','三杠黑胡','黑胡固定加 1 番','spark'],
     ['liabilityDemo','liability','清一色包胡','送第三铺的人包胡','flag'],
     ['jiangDemo','jiang','将一色包胡','三次碰将，散将成牌','flag'],
     ['allOpenDemo','allOpen','全求人','吃完第四铺，单吊五筒','layers'],
@@ -8400,9 +8609,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       <div class="sampleMeld"><small>赖子</small>${tile(q.wild)}</div></div>
       <div class="tiles questionHand">${h.map(t=>tile(t,'',q.wild)).join('')}<div class="incoming"><small>${methods[q.method]}</small>${tile(q.winTile,'',q.wild)}</div></div></div>`;
   }
+  let exampleIndex=0;
+  const scoreVariant=q=>q.variants?.[exampleIndex]||q;
   function scoreQuestion(q){
     const {method,result,players,from}=q;
-    return `<div class="example examplescore"><div class="scorecase">${methods[method]}${result.patterns.join('、')===methods[method]?'':' · '+result.patterns.join('、')} · ${result.hard?'黑胡':'软胡'}${from?' · '+sides[from]+(method==='rob'?'补杠':'点炮'):''}</div><div class="cases">${players.map((p,i)=>{
+    const header=q.waiting?`<div class="scorecase">一万是赖子 · 等下家出牌</div><div class="tiles questionHand">${q.waiting.map(t=>tile(t,'',q.wild)).join('')}</div>`:
+      `<div class="scorecase">${methods[method]}${result.patterns.join('、')===methods[method]?'':' · '+result.patterns.join('、')} · ${result.hard?'黑胡':'软胡'}${from?' · '+sides[from]+(method==='rob'?'补杠':'点炮'):''}</div>`;
+    return `<div class="example examplescore">${header}<div class="cases">${players.map((p,i)=>{
       const stats=Score.stats(p.melds,q.rules);
       return `<div>${avatar(i)}<b>${i?sides[i]:'我'}</b><small>${stats.open?'下铺 '+stats.count+' 次':'未下铺'}</small><span>${p.melds.filter(m=>!['chi','peng'].includes(m.type)).map(m=>verbs[m.type]).join('、')||'无杠'}</span></div>`;
     }).join('')}</div></div>`;
@@ -8413,7 +8626,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const who=i=>i?sides[i]:'我';
     const fixedBao=score.baoValue>0;
     const rows=score.rows.map(r=>{
-      const line=score.freeBao?score.freeKind+'已下铺成牌，免验番':score.direct?(fixedBao?'风一色免验番，按包胡结算':'已下铺，风一色直接金鼎'):r.parts.map(item=>item.name+' +'+item.fan+
+      const line=score.freeBao?score.freeKind+'已下铺成牌，免验番':score.direct?(fixedBao?'风一色免验番，按包胡结算':'已下铺，风一色直接金鼎'):r.parts.filter(item=>score.ok||!item.settleOnly).map(item=>item.name+' +'+item.fan+
         (item.name==='黑胡'&&r.blackOnly?'（只抵门槛）':item.settleOnly?'（仅结算）':'')).join('，')||'无加番';
       let math='';
       if(score.ok&&r.pays){
@@ -8433,7 +8646,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       const title=score.exempt||score.direct?(fixedBao?'免验番':'金鼎'):(r.gate===r.raw?'合计 ':'起胡 ')+r.gate+' 番';
       return `<div class="${!r.pays?'exempt':''}"><b>${who(r.seat)}${origin?'<small>'+(score.method==='rob'?'补杠':'点炮')+'</small>':''}</b>
         <span>${line}${math?`<small>${math}</small>`:''}</span>
-        <strong>${title}${r.gate!==r.raw?`<small>结算 ${r.raw} 番</small>`:''}<small>${pay}</small></strong></div>`;
+        <strong>${title}${score.ok&&r.gate!==r.raw?`<small>结算 ${r.raw} 番</small>`:''}<small>${pay}</small></strong></div>`;
     }).join('');
     const note=!score.ok?score.reason:fixedBao?
       `${score.bao}包胡。${who(score.payer)}顶格出 ${score.baoValue} 分，其余两家免付。${score.bao==='抢杠'&&score.modern?'被抢的补杠未完成，不计番。':''}`:
@@ -8454,10 +8667,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
   }
 
   // 摆牌副本始终独立于牌局和题库。最后录入的一张作为待验证的来牌。
-  let lab,labMode='hand',labHistory=[],publicSeat=null;
+  let lab,labMode='hand',labHistory=[],publicSeat=null,studyLab=false;
   const cutRoom=MJCutRoom.create({
     progress:db.cuts,save,refresh:keep=>openDialog('cuts',keep),
-    edit:s=>{
+    edit:(s,resume=false)=>{
+      if(resume&&studyLab&&lab)return openDialog('lab');
+      studyLab=true;
       publicSeat=null;lab=s?MJLab.fromTable(s,false):MJLab.create();
       labHistory=[];labMode='hand';openDialog('lab');
     },
@@ -8468,6 +8683,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     }
   });
   function openCuts(){
+    studyLab=false;
     if(view!==0&&view!==3)return cutRoom.begin(null);
     const history=view===3?replay.slice(0,replayPos+1):frames;
     const s=history.at(-1);
@@ -8481,6 +8697,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       selected:active?handOf(s)[selected]:undefined});
   }
   function startLab(origin){
+    studyLab=studyLab&&modal.open&&modal.dataset.kind==='lab';
     publicSeat=null;
     lab=origin==='current'?MJLab.fromTable(now()):
       origin==='question'?MJLab.create(MJLessons[db.quiz[1].pos]):MJLab.create();
@@ -8519,7 +8736,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       return tile(t,'',lab.wild,`data-lab-tile="${t}" ${allowed?'':'disabled'}`);
     }).join('');
     const summary=r.ok?r.patterns.join(' · ')+' · '+(r.hard?'黑胡':'软胡'):r.missing?'待补 '+r.missing+' 张':'暂不能胡';
-    const why=r.ok?(r.pair===null?'该牌型不要求成组。':'已下铺，牌型成立。')+(r.restored?'赖子归位，先按软胡验番。':r.patterns.includes('风一色')?'风一色直通金鼎。':'可带入试算，按各家已下铺和杠牌验番。'):
+    const why=r.ok?(r.pair===null?'该牌型不要求成组。':'已下铺，牌型成立。')+(r.restored?'赖子当本牌，按黑胡加 1 番，可以补足起胡番数。':r.patterns.includes('风一色')?'风一色直通金鼎。':'可带入试算，按各家已下铺和杠牌验番。'):
       r.waits.length?`按${methods[lab.method]}能成牌，点下方候选即可补入。`:r.reason;
     const quick=r.waits.length?`<div class="labWaits"><b>可成牌</b>${r.waits.map(t=>tile(t,'',lab.wild,`data-lab-wait="${t}"`)).join('')}</div>`:'';
     const example=view===1&&db.quiz[1].answers[db.quiz[1].pos]!==undefined;
@@ -8571,10 +8788,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
   }
   function renderQuiz(){
     const bank=quizBank(),{pos,answers}=db.quiz[view],q=bank[pos],picked=answers[pos],done=picked!==undefined;
+    const variant=scoreVariant(q);
+    const compare=done&&q.variants?`<div class="arrivalChoice" role="group" aria-label="切换下家打出的牌">${q.variants.map((v,i)=>`<button data-arrive="${i}" aria-pressed="${v===variant}">${tile(v.winTile)}${v.label}</button>`).join('')}</div>
+      <b>${variant.label} · ${variant.result.hard?'赖子还原，黑胡':'赖子代牌，软胡'} · ${variant.eligible?'可胡':'不能胡'}</b>`:'';
     const completed=Object.keys(answers).length,correct=bank.filter((q,i)=>answers[i]===q.answer).length;
     const wrong=completed-correct;
     const feedback=done?`<div class="feedback ${q.answer===picked?'right':'wrong'}"><b>${q.answer===picked?'回答正确':'再看一步 · 正确答案是 '+ 'ABC'[q.answer]}</b><p>${q.explain}</p>
-      ${view===1?shape(MJHand.check(q))+`<button class="tryScore" data-do="questionLab">${icon('layers',18)} 用本题摆牌</button>`:breakdown(Score.settle(q))+`<button class="tryScore" data-do="questionMeter">${icon('calc',18)} 用本题试算</button>`}</div>`:'';
+      ${view===1?shape(MJHand.check(q))+`<button class="tryScore" data-do="questionLab">${icon('layers',18)} 用本题摆牌</button>`:compare+breakdown(Score.settle(variant))+`<button class="tryScore" data-do="questionMeter">${icon('calc',18)} 用本题试算</button>`}</div>`:'';
     screen.innerHTML=`<div class="layout training"><section class="card classroom">
       <div class="between lessonHead"><h2>${icon(pages[view][0],23)}${pages[view][1]}</h2><small>${view===1?'只判断牌型和下铺，假设已够番':'教学桌规 · 四番起胡，逐家算番'}</small>
       ${view===2?'<button class="tryScore" data-do="meter">'+icon('calc',18)+' 自由试算</button>':'<button class="tryScore" data-do="lab">'+icon('layers',18)+' 摆牌验胡</button>'}</div>
@@ -8590,7 +8810,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       <div class="between"><small>已答 ${completed} / ${bank.length}</small><small>答对 ${correct} 题</small></div>
       ${['入门','进阶','挑战'].map(level=>`<h4>${level}</h4><div class="numbergrid">${bank.map((p,i)=>p.level===level?`<button class="${answers[i]===undefined?'':answers[i]===p.answer?'good':'bad'} ${pos===i?'here':''}" title="${p.title}" data-question="${i}">${i+1}</button>`:'').join('')}</div>`).join('')}
       <button class="secondary wide" data-do="mistakes" ${wrong?'':'disabled'}>重练错题（${wrong}）</button></section>
-      <section class="card miniHelp"><h2>${icon('bulb')}解题提示</h2><p>${view===1?'先看是否下铺，再数牌组和二五八将。中发可以先留手，胡牌时要处理完。':'两家各算一铺，只算已完成的杠。黑胡只补起胡，自摸和点炮不加番。四、五、六番分别付 10、20、30 分。风一色直通金鼎。全求人、抢杠下铺成牌直接包 100。'}</p>
+      <section class="card miniHelp"><h2>${icon('bulb')}解题提示</h2><p>${view===1?'先看是否下铺，再数牌组和二五八将。中发可以先留手，胡牌时要处理完。':'两家各算一铺，只算已完成的杠。黑胡计 1 番，够番照算。自摸和点炮不另加番。四、五、六番分别付 10、20、30 分。风一色直通金鼎。全求人、抢杠下铺成牌直接包 100。'}</p>
       <button data-do="rules">查阅规则手册 ${icon('next',16)}</button></section></aside></div>`;
   }
   function settlement(s){
@@ -8645,7 +8865,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       <div class="dialogActions">${Score.archived(s.rules)||s.phase==='deal'?'':'<button class="secondary" data-do="tableLab">摆牌验胡</button>'}<button class="primary" data-do="close">回到牌桌</button></div>`;
   }
 
-  const blackText=rules=>rules.blackPay?'黑胡的 1 番也计入收分。':'黑胡的 1 番只抵起胡门槛，结算时扣回。';
+  const blackText=rules=>Score.current(rules)||rules.blackPay?'黑胡的 1 番也计入收分。':'黑胡的 1 番只抵起胡门槛，结算时扣回。';
   function ruleValue(key,value){
     if(key==='reserveMode')return value;
     if(['stackKong','stackBig'].includes(key))return value==='true';
@@ -8668,13 +8888,13 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
         ['先下铺，再看牌型','吃、碰、明杠都算下铺。单杠、暗杠不算。平胡要四组顺子、刻子或杠和一对二、五、八作将。字牌不能凑顺子。没有七对。'],
         ['单杠和暗杠',`${r.faGang?'红中、发财':'红中'}能留手，不能直接打出，胡前要杠完。一次选一张从尾部补牌。暗杠四张全盖，可留到以后再开。碰后摸到第四张也可以迟些补，仍可能被抢。单杠摆出去的中发赖不破花色。`],
         ['赖子能做什么','不能打入牌河或照本牌吃碰。赖子可代牌、还原或单杠。平胡至多留一张，大胡和杠开可留多张。一张赖能配五筒作将，清一色可用两赖作将。桌上已经碰五万，手里的第四张仍能配赖子作将。'],
-        ['黑胡和赖子归位','手里没有赖子，黑胡补起胡 1 番，收分时扣回。把赖子杠完也算黑。赖子留手照本牌用能标作还原，但起胡先按软胡验，不能借这张牌凑番。若能拆成硬平胡或软碰碰胡，按碰碰胡。'],
+        ['黑胡与赖子还原','手中无赖、赖子已杠完，或手中赖子都当本牌使用，均按黑胡加 1 番。起胡和收分都算这同一番。四番起胡时，原有 3 番可补到 4 番，原有 4 番按 5 番收。赖子替代别的牌是软胡。若能拆成硬平胡或软碰碰胡，按碰碰胡。'],
         ['大胡看哪些牌','清一色要同一门数牌，成组、成对，任意将。碰碰胡要四组刻子或杠，任意将。将一色的铺和手牌全是二五八，散将也成。风一色用东南西北白，散风、白板和多个赖子都可以，红中发财不能冒充风牌。'],
         ['全求人单列','四副都是明铺，手里只剩一张实在的二五八，别人打来同牌配将才叫全求人。单吊赖子接五筒按普通软胡。带暗杠、自摸或吊七万都不算全求人。另做成大胡时还要核对三铺责任。']
       ]],
       ['起胡与算番',[
         ['先验资格，再算收分',`下铺后 ${r.min} 番起胡。与每一家单独算，自摸只要跟一家够番，接炮只看点炮人。两人的铺一人 1 番，各只计一次。明杠、补杠、中发单杠各 1 番，暗杠 2 番，赖子杠 ${r.lai} 番。第一次直接明杠同时有下铺和杠。`],
-        ['一杠一黑，两杠一软','双方开口，合计一杠加黑或两杠加软，都是四番起胡的常见组合。黑胡只补门槛，平胡的自摸、接炮都不另加。'],
+        ['一杠一黑，两杠一软','双方开口，合计一杠加黑或两杠加软，都是四番起胡的常见组合。黑胡这 1 番保留到结算。自摸、接炮本身都不另加。'],
         ['牌型大胡',`清一色、将一色、碰碰胡可补起胡。重合${r.stackBig?'最多计 2 番':'合计 1 番'}。无论平胡还是大胡，自摸、点炮都不加番。双方下铺没杠，软清一色只有 3 番，按四番桌规还不能胡。`],
         ['杠开只在够胡后加','刚开的杠先计入。中、发、赖和普通杠补到胡牌，都能杠开。平胡杠开只在够番后加 1 番，可把结算推到金鼎。牌型大胡遇杠开，'+(r.stackKong?'本桌另加 1 番结算。':'本桌不再叠加杠开。')],
         ['一分场谁出分','平胡接炮只收点炮家。自摸与大胡接炮逐家算。四、五、六番及以上分别付 10、20、30 分。应付的旁家不足四番，按四番 10 分算。'],
@@ -8684,7 +8904,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
         ['清一色、将一色包三铺','同门或将牌下了两铺就提醒。吃、碰、直明杠都计铺，补杠保留原来那碰的顺序和来源。成色后由第三铺的供牌人独付 100 分，自摸、别人点炮、没提醒都一样。最后没做成该牌型就不包。'],
         ['全求人和抢杠','这两种都要自己先下铺，所接的牌能成牌，免验番。全求人由点炮家独付 100 分，抢杠由补杠人独付 100 分。被抢的补杠没有完成，第四张归胡家，原来的一碰仍在。'],
         ['撞在一起谁出','先看抢杠，再看成色的第三铺，最后看全求人。清一色第三铺是上家送的，最后对家打五万给你配成同门将，仍由上家包。改成五筒破了清一色，符合全求人就由对家包。'],
-        ['黑胡收多少','双方下铺各有一个红中杠。软平胡接炮起胡 4 番，黑平胡起胡 5 番，结算都是 4 番，只收点炮人 10 分。'],
+        ['黑胡收多少','双方下铺各有一个红中杠。软平胡接炮是 4 番，收点炮家 10 分。黑平胡接炮是 5 番，收 20 分。若原有 5 番，加黑就到 6 番，收 30 分。'],
         ['单家满与三家满','我下铺加四杠共 5 番。三个对手各有一铺，软平胡自摸可收 150 分。同一手改成接炮，只收点炮那一家 30 分。'],
         ['同一张五万','我和对家都下铺，我有一个红中杠，软平胡只有 3 番。对家直接打五万，接炮不够。若他用五万补杠，我可以抢，免验番，对家独付 100 分。'],
         ['怎样复盘','点击手牌选中，再点一次打出。吃碰杠胡在手牌上方。点灯泡开关教学提示。牌谱里可跳到跳子、第三铺、抢杠和海底，从任一步另开分支。教学局和题库使用默认桌规，随机局开打前可以另约。']
@@ -8816,7 +9036,9 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     {label:'平胡金鼎',open:[1,1,1,1],gang:[4,0,0,0],method:'self',from:2,pattern:'平胡',hard:false},
     {label:'接炮金鼎',open:[1,1,1,1],gang:[3,1,1,1],method:'discard',from:2,pattern:'清一色',hard:false},
     {label:'将一色包胡',open:[1,1,1,1],gang:[1,0,0,0],method:'discard',from:1,thirdFrom:3,pattern:'将一色',hard:true},
-    {label:'全求人',open:[1,0,1,0],gang:[0,0,0,0],method:'discard',from:2,pattern:'全求人',hard:true}
+    {label:'全求人',open:[1,0,1,0],gang:[0,0,0,0],method:'discard',from:2,pattern:'全求人',hard:true},
+    {label:'黑胡逐家算',open:[1,1,1,1],gang:[1,0,1,2],method:'self',from:2,pattern:'平胡',hard:true},
+    {label:'黑胡冲金鼎',open:[1,1,1,1],gang:[3,0,0,0],method:'self',from:2,pattern:'平胡',hard:true}
   ];
   let calc;
   function setMeter(index){
@@ -8826,7 +9048,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     calc={...rules,thirdFrom:0,...structuredClone(examples[index]||examples[0]),preset:String(index)};
     if(fromLab)calc.fromLab=true;
     if(index==='question'&&view===2){
-      calc={...Score.toTrial(MJScoreLessons[db.quiz[2].pos]),preset:'question'};
+      calc={...Score.toTrial(scoreVariant(MJScoreLessons[db.quiz[2].pos])),preset:'question'};
     }else if(index==='current'&&s){
       const candidate=s.finish?.winner===0?s.finish:G.attempt(s,0);
       calc={...Score.toTrial({players:s.players,rules:s.rules,from:candidate?.from||s.turn||2,
@@ -8843,7 +9065,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const seg=(key,opts)=>`<div class="seg">${opts.map(([k,label])=>`<button data-calc="${key}" data-count="${k}" class="${calc[key]===k?'on':''}" aria-pressed="${calc[key]===k}">${label}</button>`).join('')}</div>`;
     return `<div class="meterPresets">${calc.fromLab?'<button data-do="backLab">‹ 返回摆牌</button>':''}${examples.map((a,i)=>`<button data-case="${i}" aria-pressed="${calc.preset===String(i)}">${a.label}</button>`).join('')}
       ${calc.fromLab?'': [0,3].includes(view)?'<button data-case="current">读入本桌</button>':view===2?`<button data-case="question" aria-pressed="${calc.preset==='question'}">读入第 ${db.quiz[2].pos+1} 题</button>`:''}</div>
-      <p class="meterHelp">${modern?'假定牌型已成。用加减号填已完成的杠番，暗杠 2 番，赖子杠 '+calc.lai+' 番。黑胡只补门槛。':'旧版试算，按原牌谱的黑胡和补杠规则。'}</p>
+      <p class="meterHelp">${modern?'假定牌型已成。用加减号填已完成的杠番，暗杠 2 番，赖子杠 '+calc.lai+' 番。 手中无赖和赖子还原同算黑胡，起胡和收分都算这 1 番。':'旧版试算，按原牌谱的黑胡和补杠规则。'}</p>
       <div class="meterGrid">${sides.map((label,i)=>`<div>
         <b>${i?label:'我'} · ${wind[i]}</b>
         <button class="openChoice ${open(i)?'lit':''}" aria-pressed="${open(i)}" data-calc="open" data-count="${i}" ${forced(i)?'disabled':''}>${forced(i)?'已碰牌':open(i)?'已下铺':'未下铺'}</button>
@@ -8862,7 +9084,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
 
         ${calc.method==='kong'&&calc.pattern!=='平胡'?`<div class="setting"><b>杠开与其他大胡</b>${seg('stackKong',[[false,'不另加'],[true,'再加 1 番']])}</div>`:''}
         <div class="setting"><b>黑胡</b><button class="switch" role="switch" aria-label="黑胡" aria-checked="${calc.hard}" data-calc="hard"><span></span></button></div>
-        ${modern&&calc.hard?`<div class="setting"><b>手里有赖还原</b>${seg('restored',[[false,'没有'],[true,'有，软起']])}</div>`:''}
+        ${modern&&calc.hard?`<div class="setting"><b>黑胡方式</b>${seg('restored',[[false,'手中无赖'],[true,'赖子还原']])}</div>`:''}
       </div>
       <div class="meterResult ${r.ok?'met':''}" role="status"><b>${r.ok?bill+(r.bao?' · '+sides[r.payer]+'包胡':'')+' · 合计 +'+r.delta[0]+' 分':'还不能胡'}</b><small>${r.freeBao?'已下铺 · 免验番 · 包胡 100 分':r.baoValue?'包胡 · 两份金鼎':r.direct?'风一色 · 免验番':calc.min+' 番起 · 4／5／6 番付 10／20／30'}</small></div>
       ${r.rows.length?breakdown(r):`<p>${r.reason}</p>`}`;
@@ -8975,6 +9197,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const compact=kind==='cuts'&&keep&&modal.querySelector('#trimCuts')?.checked;
     if(kind==='settings'&&!keep)returnToNew=modal.open&&modal.dataset.kind==='new';
     modal.dataset.kind=kind;
+    modal.classList.toggle('toolPanel',['cuts','lab','analyze','nextOuts','settings','meter','more','rules'].includes(kind));
     if(kind==='compose'){
       title='自定义牌谱';body=editor.panel();
     } else if(kind==='meta'){
@@ -8985,7 +9208,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     } else if(kind==='cuts'){
       title='何切与牌效';body=cutRoom.panel();
     } else if(kind==='lab'){
-      title=publicSeat===null?'摆牌验胡':'桌面明牌';body=labPanel();
+      title=publicSeat!==null?'桌面明牌':studyLab?'何切与牌效':'摆牌验胡';
+      body=(studyLab?cutRoom.navigation('manual'):'')+labPanel();
     } else if(kind==='meter'){
       if(!keep)setMeter(view===0||view===3?'current':0);
       title='自由试算';body=meter();
@@ -9028,6 +9252,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
         `<p>将清除${pages[view][1]}的答题记录。其他练习和对局会保留。</p><div class="dialogActions"><button class="secondary" data-do="close">取消</button><button class="primary" data-do="confirmReset">重新开始</button></div>`;
     }
     modal.innerHTML=`<div class="between"><h2 id="dialog-title">${title}</h2><button data-do="close" aria-label="关闭">${icon('close',23)}</button></div>${body}`;
+    const nav=modal.querySelector('.cutNav');
+    if(nav){
+      const header=modal.firstElementChild;
+      header.classList.add('withStudy');
+      header.insertBefore(nav,header.lastElementChild);
+    }
     if(!modal.open) modal.showModal();
     if(kind==='settle'){
       const s=view===3?replay[replayPos]:now();
@@ -9068,6 +9298,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     $('.selected')?.focus({preventScroll:true});
   }
   function goQuestion(n){
+    exampleIndex=0;
     db.quiz[view].pos=n;save();render();window.scrollTo(0,0);
   }
   function command(code){
@@ -9128,8 +9359,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
         if(view!==3){view=3;gameIndex=0;starsOnly=false;replay=frames;reveal=false;resetPicks();nav();}
         jump(h.index);break;
       }
-      case 'labCuts':cutRoom.analyze(lab);break;
-      case 'lab':if(lab)openDialog('lab');else startLab('empty');break;
+      case 'labCuts':cutRoom.analyze(lab,studyLab);studyLab=true;break;
+      case 'lab':studyLab=false;if(lab)openDialog('lab');else startLab('empty');break;
       case 'questionLab':startLab('question');break;
       case 'tableLab':startLab('current');break;
       case 'backLab':openDialog('lab');break;
@@ -9259,6 +9490,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     if(!el||el.disabled)return;
     const d=el.dataset;
     if(d.do) command(d.do);
+    else if(el.closest('.cutNav'))cutRoom.change(d);
     else if(el.closest('dialog[data-kind=lab]'))labClick(d);
     else if(el.closest('dialog[data-kind=cuts]')){
       if('out' in d)cutRoom.inspect(modal,+d.out,d.outGroup);
@@ -9290,7 +9522,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     else if('moment' in d) jump(+d.moment);
     else if('frame' in d) jump(+d.frame);
     else if('question' in d){delete db.quiz[view].review;goQuestion(+d.question);}
+    else if('arrive' in d){
+      exampleIndex=+d.arrive;renderQuiz();
+      $('.arrivalChoice button[aria-pressed=true]')?.focus({preventScroll:true});
+    }
     else if('answer' in d){
+      exampleIndex=0;
       const q=db.quiz[view];q.answers[q.pos]=+d.answer;save();render();
       $('.feedback')?.scrollIntoView({block:'nearest',behavior:'smooth'});
     } else if('setting' in d){draft[d.setting]=d.setting==='voice'?d.value:ruleValue(d.setting,d.value); openDialog('settings',true);}
