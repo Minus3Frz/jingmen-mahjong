@@ -1497,7 +1497,9 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 .earn{font:bold 40px/1 Georgia,serif;letter-spacing:-1px;text-shadow:0 2px 4px #321900;white-space:nowrap}
 .earn small{font-size:.48em;color:#ffedbb}
 #modal[data-kind=settle] .winhand{background:linear-gradient(0deg,#0c2936,#113a43);border-radius:0 0 13px 13px;margin:0;padding:14px 9px 18px;--t:min(4.2vw,31px);gap:8px}
-.wonTile{position:relative;margin-left:6px;box-shadow:0 0 14px #ffd080b8;outline:2px solid #f2c574;border-radius:4px}
+.wonGroup{display:flex;align-items:flex-start;gap:clamp(9px,1.75vw,14px)}
+.wonTile{position:relative;display:flex;flex:none;line-height:0}
+.wonTile::before{content:"";position:absolute;inset:-2px -2px calc(-2px - var(--t)*.115);border:2px solid #ffd175;border-radius:calc(2px + var(--t)*.114);box-shadow:0 0 12px #f4b6439e}
 .ledger>.between{margin:16px 0 9px}
 .ledger>.between h3{font-size:17px}
 .ledger>.between>span{font-size:13px;color:#65573d}
@@ -1625,9 +1627,22 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 .audioLevels .zoomRow output{min-width:3.1em;font-variant-numeric:tabular-nums}
 .audioCard .setting b{font-size:14px}
 #modal .audioCard .sampleSounds{justify-content:space-between;padding-top:9px;gap:4px}
-.audioCard .tileSample{margin:10px 0 2px;gap:7px;font-size:13px}
-.audioCard .tileSample select{background:#fffef8;color:#164649;padding:6px 8px;border:1px solid #bdcfc5;border-radius:7px;font-weight:600;margin-right:auto}
+.audioCard{container-type:inline-size}
+.audioCard .tileSample{margin:11px 0 8px;min-height:36px;gap:9px;font-size:14px}
+.tileSample .sampleName{margin-right:auto;font-size:13px;font-weight:600;color:#126252}
+.tileSample .seg button.on{color:#fff9e3;background:#136254}
 .audioCard .tileSample button{font-size:13px;padding:6px 11px;min-height:32px}
+.audioCard .sampleBank{
+  --t:min(9.36cqw,36px);gap:10px min(1.45cqw,12px);padding:11px 0 16px;
+  background:radial-gradient(ellipse at center,#1a5559,#0d3948);box-shadow:inset 0 0 0 1px #d3b97585;
+  touch-action:manipulation
+}
+.sampleBank .tile{transition:transform .12s,outline-color .12s}
+.sampleBank .tile::before{position:absolute;content:"";inset:-4px max(-.68cqw,-5px)}
+.sampleBank .tile[aria-pressed=true]{outline:2px solid #ffce71;outline-offset:1px;transform:translateY(-2px);background:#ffedc0}
+.sampleBank button:focus-visible{outline:2px solid #a0f6da;outline-offset:1px}
+.sampleBank button:active{transform:translateY(1px)}
+.sampleBank .tile:nth-child(28){grid-column:2}
 .audioCard .voiceHelp{color:#4a6663;font-size:12px}
 @media(min-width:761px){
  #modal[data-kind=settings]{width:min(94vw,700px)}
@@ -1643,8 +1658,14 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
  #modal .audioCard .seg{max-width:100%;width:auto}
  .audioCard .seg button{padding:6px 8px;font-size:13px}
  .audioCard .tileSample{gap:4px;flex-wrap:wrap;font-size:12px}
- .audioCard .tileSample button,.audioCard .tileSample select{padding:5px 7px;font-size:12px}
- .audioCard .tileSample .ico{display:none}
+ .audioCard .tileSample button{padding:5px 7px;font-size:12px}
+ .tileSample .sampleName{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .audioCard .sampleBank,.audioCard .tileSample{width:min(100%,max(349px,107dvh));margin-inline:auto}
+ .audioCard .sampleBank{--t:min(9.36cqw,clamp(21px,6.75dvh,32px));gap:7px min(2.6cqw,3.8dvh);padding-block:8px 11px}
+ .sampleBank .tile::before{inset:-3px max(-1.2cqw,-1.8dvh)}
+ .audioCard .tileSample{margin-block:6px}
 }
 
 /* 何切。解答前不标推荐牌。解答后手牌、候选列表和右侧余张采用同一标识。 */
@@ -1771,15 +1792,72 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 .receipt .winStage{display:block;width:100%;height:110px}
 .winNarration{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
 .receipt .winStage{cursor:default}
+/* 皮、赖独立居中。下方的桌规文案不能再撑开上一行的间距。 */
+.table .matchPanel{grid-template-columns:minmax(0,1fr);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.table .matchPanel .skin{min-width:0;justify-content:center;gap:clamp(4px,.53cqw,7px)}
+.atTable .table .matchPanel .ruleBadge{min-width:0;max-width:100%;justify-content:center;letter-spacing:0;gap:3px}
+@container (max-width:620px) or (max-height:580px){
+ .atTable .table .matchPanel .ruleBadge{font-size:10.5px;gap:2px}
+ .table .matchPanel .skin .ico{width:12px}
+ .table .matchPanel .ruleBadge .ico{width:12px}
+}
+@container (max-width:355px){
+ .atTable .table .matchPanel .ruleBadge{font-size:10px}
+}
+/* 每一张可胡的牌把黑、软和余张放在同一行，保留牌面上的赖、接和抢等标记。 */
+.outs:has(.waitKind){
+ --slot:max(var(--t),27px);--pitch:4px;
+ width:calc((var(--slot) + var(--pitch))*var(--columns) - var(--pitch));
+ grid-template-columns:repeat(auto-fit,var(--slot));justify-content:center;column-gap:var(--pitch)
+}
+.rankDetail .outs:has(.waitKind){margin-inline:0}
+.outs .out:has(.waitKind){min-width:0}
+.outs .out b:has(.waitKind){display:flex;align-items:center;gap:1px;font-size:11px;line-height:1;white-space:nowrap;letter-spacing:-.04em}
+.out .waitKind{background:#aff1d6;color:#064938;box-shadow:inset 0 0 0 1px #66ac96;display:grid;place-items:center;min-width:13px;height:13px;font:700 10.5px/1 "Microsoft YaHei UI",sans-serif;border-radius:3px}
+.out .waitKind.hard{background:#131d2a;color:#ffebba;box-shadow:inset 0 0 0 1px #d4b277}
+.rankDetail .out[aria-pressed=true] b:has(.waitKind){padding-inline:1px}
+.waitBubble .outs:has(.waitKind){--slot:max(var(--t),26px);--pitch:3px;grid-template-columns:repeat(var(--columns),var(--slot));column-gap:var(--pitch)}
+@media(max-width:380px),(max-height:400px){
+ .waitBubble .outs:has(.waitKind){--slot:max(var(--t),23px);--pitch:2px}
+ .waitBubble .outs .out b:has(.waitKind){font-size:10px;gap:0}
+ .waitBubble .waitKind{font-size:10px;min-width:11px;height:12px}
+}
+.outs.few:has(.waitKind),.waitBubble .outs.few:has(.waitKind){--slot:max(var(--t),32px);--pitch:7px}
+.waitBubble .outs.few .out b:has(.waitKind){font-size:11px;gap:2px}
+.waitBubble .outs.few .waitKind{font-size:10.5px;min-width:13px;height:13px}
 @container (max-height:355px) and (min-aspect-ratio:1.03/1){
  .table .waitBubble{padding:6px 8px}
- .table .waitBubble .outs{--t:18px;gap:2px 3px}
+ .table .waitBubble .outs{--t:18px;row-gap:2px;column-gap:var(--pitch,3px)}
  .table .waitBubble .out b{font-size:10px}
  .table .waitBubble .waitHeading{font-size:11px}
  .table .waitBubble>small{margin-top:4px;font-size:10px}
 }
-#modal[data-kind=settle] .winhand{padding:10px 9px 12px}
-#modal[data-kind=settle] .winhand:has(.quadTag){padding-bottom:31px}
+/* 让副露所在的那一行给暗杠标签留位，胡牌和剩余手牌作为一组换行。 */
+#modal[data-kind=settle] .winhand{padding:11px 9px 13px;align-items:flex-start;row-gap:12px}
+.receipt .meld.openQuad{margin-bottom:20px}
+#modal[data-kind=settle] .winhand:has(.wild){padding-top:18px;row-gap:21px}
+.receipt .winhand .wild::after{line-height:1.18;padding:0 2px;top:auto;bottom:calc(100% + 3px);right:50%;transform:translateX(50%);background:#955918;color:#ffefd0;z-index:1}
+@media (orientation:portrait) and (max-width:600px){
+ #modal[data-kind=settle] .winhand{--t:min(5vw,26px);column-gap:5px}
+}
+.receipt .ledger{container-type:inline-size}
+.fanSource .kongQty{white-space:nowrap;color:#116853;font-variant-numeric:tabular-nums;font-weight:700}
+.netScore>div{white-space:nowrap}
+@container (max-width:440px){
+ .fanMatrix th:first-child{width:39%}
+ .fanSource{gap:2px}
+ .netScore>div{padding:9px 2px;gap:3px}
+ .netScore b{font-size:14px}
+}
+@container (max-width:332px){
+ .fanMatrix th:first-child{width:40%;padding-left:4px}
+ .fanMatrix th,.fanMatrix td{padding-inline:1px}
+ .fanMatrix small,.fanMatrix em{padding-inline:2px;margin-left:1px}
+ .netScore>div{flex-direction:column;gap:1px;padding:6px 2px}
+}
+@container (max-width:259px){
+ .fanSource .tile{display:none}
+}
 .emptyRecords{display:grid;place-items:center;min-height:100dvh;box-sizing:border-box;padding:14px;background:linear-gradient(155deg,#073c49,#102237)}
 .emptyRecords .card{width:min(100%,390px);padding:clamp(14px,4vw,26px);border:1px solid #e2cca3;background:#fffaf0;color:#102d42}
 .emptyRecords h2{text-align:center;margin:8px 0}
@@ -2280,9 +2358,21 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       if (!fan) continue;
       const name = owner + gangNames[type];
       const part = parts.find(p => p.name === name);
-      if (part) part.fan += fan;
-      else parts.push({ name, fan });
+      if (part) { part.fan += fan; part.count++; }
+      else parts.push({ name, fan, count: 1 });
     }
+  }
+
+  // 杠的次数和番值分开记录。暗杠一次是两番，手工试算只有杠番总值时不推算次数。
+  const partLabel=part=>(part.name==='杠开'||part.name==='杠开叠加'?'杠上开花':part.name)+(part.count?' ×'+part.count:'');
+  // 只有展开过程才需要分清先验胡、再计入结算的番。未通过验胡时不能展示尚未获得的加番。
+  function partDetail(row,ok){
+    const line=p=>partLabel(p)+' +'+p.fan+(row.blackOnly&&p.name==='黑胡'?'（只抵门槛）':'');
+    const base=row.parts.filter(p=>!p.settleOnly).map(line).join('，')||'无加番';
+    if(!ok||row.gate===row.raw&&!row.blackOnly)return base;
+    const extra=row.parts.filter(p=>p.settleOnly).map(line);
+    if(row.blackOnly)extra.push('旧桌规黑胡只计起胡');
+    return base+'。验胡 '+row.gate+' 番，'+extra.join('，')+'，合计 '+row.raw+' 番';
   }
 
   // 低于四番的应付旁家仍出十分。是否达到起胡资格另行检查。
@@ -2385,15 +2475,14 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
         addKongs(parts,'对方',players[seat].melds,rules);
       }
       // 第五版曾计入本次补杠。新版抢杠中断了补杠，直接包胡，不用再验番。
-      if(rob&&!modern&&!fourth&&seat===from)add('对方本次补杠');
+      if(rob&&!modern&&!fourth&&seat===from)parts.push({name:'对方本次补杠',fan:1,count:1,settleOnly:false});
       if(black)add('黑胡');
       if(modern){
         if(style){
           add(style);
           if(shapeCount>1&&stackBig)add('大胡叠加');
         }
-        // 自摸、点炮本身不加番。杠开只加结算，遇其他大胡默认合计一次。
-        if(kong&&(!style||stackKong))add(style?'杠开叠加':'杠开',1,true);
+        // 这里已算入刚完成的杠。杠上开花要等整手牌验胡通过后才记账。
       }else if(style||earlyFour&&kong){
         const both=!!style&&kong;
         add(both&&!stackKong?style+'与杠开合计':style||'杠开',1,earlyFour&&gateMode==='base');
@@ -2419,6 +2508,15 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
           ((rob?'抢杠要对补杠人够 ':'接炮要对点炮家够 ')+min+' 番，当前只有 '+check+' 番。');
         return invalid(why+'还差 '+(min-check)+' 番。'+
           (kong&&!earlyFour?'杠牌本身已计番，杠开只能在够番后加。':''));
+      }
+      // 先判整手能否胡。三家都只有三番时已返回，不产生杠开加番或虚拟合计。
+      // 通过后按各家的实数加一，再判断封顶和三家金鼎。与牌型大胡的叠加沿用桌规。
+      if(modern&&kong&&(!style||stackKong)){
+        for(const row of rows){
+          row.parts.push({name:style?'杠开叠加':'杠开',fan:1,settleOnly:true});
+          row.raw++;
+          row.fan=Math.min(row.raw,6);
+        }
       }
     }
     // 包胡一人付两份金顶，与正常逐家算满三份金顶互斥。
@@ -2555,7 +2653,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
       allOpen:!!result?.patterns?.includes('全求人')&&pattern!=='全求人'
     };
   }
-  const api = { defaults, fifth, current, jiangInfo, riskInfo, threatens, historical, archived, settle, stats, price, capFan, trial, toTrial, classify, flushInfo };
+  const api = { defaults, partLabel, partDetail, fifth, current, jiangInfo, riskInfo, threatens, historical, archived, settle, stats, price, capFan, trial, toTrial, classify, flushInfo };
   globalThis.MJScore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
@@ -2570,6 +2668,8 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
   const jiang=t=>t<27&&t%3===1;
   const total=arr=>arr.reduce((n,w)=>n+w.left,0);
   const live=w=>w.ok||w.from.length>0||w.rob.length>0;
+  // 只给可胡的具体听口标软硬。普通进张、换听前的进张和差番牌没有可结算的胡法。
+  const waitKind=w=>w.from&&typeof w.hard==='boolean'&&live(w)?(w.hard?'黑':'软'):'';
   const suit=t=>Math.floor(t/9);
 
   // 每门缓存两排上界。第 k 格是至多 k 组能用掉的实牌数，下一排再允许一对将。
@@ -2842,7 +2942,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     const options=ranks(next,seat,cuts,game,false);
     return {next,options};
   }
-  const api={seen,inventory,canFollow,distance,ranks,compare,live,total,analyzeCut,tryDraw};
+  const api={seen,inventory,canFollow,distance,ranks,compare,live,waitKind,total,analyzeCut,tryDraw};
   globalThis.MJEfficiency=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
@@ -6114,7 +6214,7 @@ globalThis.MJMusic={"seconds":66.66666666666667,"data":"SUQzBAAAAAAAI1RTU0UAAAAP
   }
   const visible=()=>!globalThis.document?.hidden;
   const active=()=>mix.sound&&mix.volume>0&&visible();
-  const voiceOn=type=>active()&&mix.voiceVolume>0&&mix.voice!=='off'&&(type==='discard'?mix.tileVoice:mix.actionVoice);
+  const voiceOn=type=>active()&&mix.voiceVolume>0&&mix.voice!=='off'&&(type==='tileSample'||(type==='discard'?mix.tileVoice:mix.actionVoice));
   function sample(key){
     const bank=MJSamples.cues[key];
     let index=Math.floor(Math.random()*bank.length);
@@ -6216,12 +6316,15 @@ globalThis.MJMusic={"seconds":66.66666666666667,"data":"SUQzBAAAAAAAI1RTU0UAAAAP
     if(!active())return;
     if(['ming','an','zhong','fa','lai','bu'].includes(type))type='kong';
     const call=['chi','peng','kong','hu'].includes(type);
-    const announce=type==='discard'&&Number.isInteger(tile)&&tile>=0&&tile<34;
-    if(!call&&!['discard','draw','replace','packet','jump','single','flip','select','complete','wall'].includes(type))return;
+    const demo=preview&&type==='tileSample';
+    const announce=(type==='discard'||demo)&&Number.isInteger(tile)&&tile>=0&&tile<34;
+    if(!call&&!announce&&!['discard','draw','replace','packet','jump','single','flip','select','complete','wall'].includes(type))return;
     const speakNow=(call||announce)&&voiceOn(type);
     if(!mix.effectVolume&&!speakNow)return;
     unlock();
     if(!ctx)return;
+    // 点牌只听人声。即使音频还在解码，连点时也只保留最后一张。
+    if(demo)cancelSpeech();
     const token=revision,buffer=await ready;
     if(!buffer||ctx.state!=='running'||!active())return;
     function strike(key,strength,delay=0,rate=1,cue=null){
@@ -6243,7 +6346,7 @@ globalThis.MJMusic={"seconds":66.66666666666667,"data":"SUQzBAAAAAAAI1RTU0UAAAAP
     }
     if(speakNow&&token===revision&&voiceOn(type)){
       const word=announce?'tile'+tile:type==='hu'&&['self','rob'].includes(method)?method:type;
-      speak(strike,speaker(mix.voice,seat)+'.'+word,preview,fast);
+      speak(strike,speaker(mix.voice,seat)+'.'+word,preview&&!demo,fast);
     }
     switch(type){
       case 'wall':strike('spread',.41);break;
@@ -6346,18 +6449,19 @@ globalThis.MJMusic={"seconds":66.66666666666667,"data":"SUQzBAAAAAAAI1RTU0UAAAAP
     else if(w.peak!=null)tags.push('自摸 '+w.peak+' 番，差番');
     if(w.from?.length)tags.push('接'+(w.from.length===3?'三家':w.from.map(i=>sides[i]).join('、'))+(w.discardPattern&&w.discardPattern!==w.pattern?'（'+w.discardPattern+'）':''));
     if(w.rob?.length)tags.push('抢'+w.rob.map(i=>sides[i]).join('、')+'补杠');
-    if(w.pattern&&E.live(w)&&!w.direct)tags.push(w.pattern+' · '+(w.hard?'黑胡':'软胡'));
+    if(E.waitKind(w))tags.push((w.pattern&&!w.direct?w.pattern+' · ':'')+E.waitKind(w)+'胡');
     return tags.join(' · ')||'能成牌，当前未够番';
   }
   function strip(items,wild,focus,group='main',active='main'){
     const selectable=focus!==undefined,allReady=items.every(w=>w.next);
     const tag=selectable?'button':'span';
-    return `<div class="outs" style="--columns:${Math.min(11,items.length)||1}">${items.map(w=>{
+    return `<div class="outs${items.length<=6?' few':''}" style="--columns:${Math.min(11,items.length)||1}">${items.map(w=>{
       const isWait=!!w.from,short=isWait&&!E.live(w);
       const mark=short?'差':isWait&&!w.ok?(w.from.length?'接':'抢'):!isWait&&w.next&&!allReady?'听':'';
+      const kind=E.waitKind(w);
       const desc=name(w.tile)+' · 余 '+w.left+' 张'+(isWait?' · '+source(w):w.next?' · 再切后最多听 '+w.next+' 张':'');
       const actions=selectable?` data-out="${w.tile}" data-out-group="${group}" aria-pressed="${w.tile===focus&&active===group}"`:'';
-      return `<${tag} class="out${short?' short':''}${w.next?' leads':''}"${actions} title="${desc}" aria-label="${desc}">${tile(w.tile,'',wild)}${mark?`<em>${mark}</em>`:''}<b>×${w.left}</b></${tag}>`;
+      return `<${tag} class="out${short?' short':''}${w.next?' leads':''}"${actions} title="${desc}" aria-label="${desc}">${tile(w.tile,'',wild)}${mark?`<em>${mark}</em>`:''}<b>${kind?`<i class="waitKind${w.hard?' hard':''}" aria-hidden="true">${kind}</i>`:''}×${w.left}</b></${tag}>`;
     }).join('')}</div>`;
   }
   function preview(items,wild,cut){
@@ -7585,11 +7689,12 @@ globalThis.MJCuts=[
   function sources(score){
     const table=new Map();
     score.rows.forEach(({parts,blackOnly},col)=>{
-      for(const {name,fan,settleOnly} of parts){
+      for(const {name,fan,settleOnly,count} of parts){
         const gateOnly=blackOnly&&name==='黑胡';
         const rule=settleOnly?'结算加番':gateOnly?'只计起胡':'';
-        const key=name+rule;
-        if(!table.has(key))table.set(key,{name,rule,values:[0,0,0]});
+        // 旁家的同种杠可能次数不同，按次数拆行，避免一家的数量被写到另两家。
+        const key=name+'|'+rule+'|'+(count||0);
+        if(!table.has(key))table.set(key,{name,rule,...(count?{count}:{}),values:[0,0,0]});
         table.get(key).values[col]+=fan;
       }
     });
@@ -7598,7 +7703,7 @@ globalThis.MJCuts=[
   const who=i=>i?sides[i]:'我';
   function matrix(s){
     const {score,winner,method,from,result}=s.finish;
-    const rows=score.rows,items=sources(score);
+    const rows=score.rows,items=sources(score).filter(it=>it.rule!=='只计起胡');
     const payer=score.payer;
     const explain=score.bao?`${score.bao}包胡，${who(payer)}独付 ${-score.delta[payer]} 分，其他两家免付。${score.freeKind==='抢杠'?'抢杠免验番，原碰保留。':score.freeKind==='全求人'?'四明铺单吊实将接炮，免验番。':''}`:
       score.onePayer?'平胡接炮，只有点炮家出分。其余两列供比较。':
@@ -7611,10 +7716,9 @@ globalThis.MJCuts=[
     return `<div class="ledger">
       <div class="between"><h3>逐家算番</h3><span>${score.freeBao?'直接包胡 · 免验番':score.direct?'风一色 · 免验番':score.previous?'旧桌规':score.min+' 番起胡'}</span></div>
       <table class="fanMatrix"><thead><tr><th scope="col">番数来源</th>${rows.map(r=>`<th scope="col">${who(r.seat)}${from===r.seat?`<em>${method==='rob'?'补杠':'点炮'}</em>`:''}</th>`).join('')}</tr></thead>
-      <tbody>${items.map(it=>`<tr ${animated(index++)}><th scope="row"><span class="fanSource">${symbol(it.name)}${it.name}${it.rule?`<small>${it.rule}</small>`:''}</span></th>${it.values.map(n=>n?`<td class="gain">+${n}</td>`:'<td class="dash">—</td>').join('')}</tr>`).join('')}
+      <tbody>${items.map(it=>`<tr ${animated(index++)}><th scope="row"><span class="fanSource">${symbol(it.name)}${MJScore.partLabel({name:it.name})}${it.count?`<span class="kongQty">×${it.count}</span>`:''}</span></th>${it.values.map(n=>n?`<td class="gain">+${n}</td>`:'<td class="dash">—</td>').join('')}</tr>`).join('')}
       ${score.direct||score.freeBao?`<tr ${animated(index++)}><th scope="row">${score.freeKind||'风一色'}</th>${cols(()=>'免验番')}</tr>`:
-        `<tr ${animated(index++)}><th scope="row">起胡合计</th>${cols(r=>`<b class="${r.gate>=s.rules.min?'qualified':'low'}">${r.gate} 番</b>`)}</tr>
-        ${result.hard||rows.some(r=>r.raw!==r.gate)?`<tr ${animated(index++)}><th scope="row">结算番数</th>${cols(r=>`<b>${r.raw} 番</b>`)}</tr>`:''}`}
+        `<tr ${animated(index++)}><th scope="row">合计</th>${cols(r=>`<b class="qualified">${r.raw} 番</b>`)}</tr>`}
       <tr ${animated(index++)}><th scope="row">实付积分</th>${cols(r=>{
         const pay=-score.delta[r.seat];
         const reason=score.bao?'包胡':score.gold?'金鼎':!score.previous&&r.raw>=6?'封顶':!score.previous&&r.raw<4&&r.points===10?'最低档':'';
@@ -7643,8 +7747,10 @@ globalThis.MJCuts=[
         <span class="winNarration">${avatar(winner)}${description}</span>
       </div>
       <div class="winhand">${melds(s.players[winner].melds,false,true)}
-        <div class="tiles">${hand.filter((_,i)=>i!==hit).map(t=>tile(t,'',s.wild)).join('')}</div>
-        ${hit>=0?`<span class="wonTile" aria-label="胡牌 ${name(f.tile)}">${tile(f.tile,'',s.wild)}</span>`:''}
+        <div class="wonGroup">
+          <div class="tiles">${hand.filter((_,i)=>i!==hit).map(t=>tile(t,'',s.wild)).join('')}</div>
+          ${hit>=0?`<span class="wonTile" aria-label="胡牌 ${name(f.tile)}">${tile(f.tile,'',s.wild)}</span>`:''}
+        </div>
       </div>
       ${revealed}
       ${matrix(s)}
@@ -7701,7 +7807,7 @@ globalThis.MJCuts=[
 </script>
   <script>
 // 由 tools/release.cjs 生成。只用于识别软件更新。
-globalThis.MJRelease='0.1.4-6dfc76745f4743f7';
+globalThis.MJRelease='0.1.5-e5b9e14f74da3c8c';
 if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelease;
 
 </script>
@@ -7983,7 +8089,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
   db.wallMarks??=true;db.reserveMode??='late';
   Object.assign(db,MJSound.settings(db));
   MJSound.update(db);
-  let sampleFace=4;
+  let sampleFace=-1,sampleSeat=0;
   db.cuts??={pos:0,answers:{}};
   let adviceState,analysisRows=[],advised,summaryWaits=[],summaryCut,pinned=false,highlightKong=-1;
   let animFrom=null,inspecting=0,suppressClose=0,tray='',hideTray=false;
@@ -8371,7 +8477,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       if(o.score.baoValue)return o.score.bao+'包胡，'+sides[o.score.payer]+'独付两份金鼎，共 '+o.score.baoValue+' 分。';
       if(o.score.bao)return o.score.bao+'包胡，'+sides[o.score.payer]+'一人承担三家的积分。';
       if(o.score.direct)return '风一色已经下铺并成牌，直接金鼎。';
-      return `${o.result.patterns.join('、')}，${o.result.hard?'黑胡':'软胡'}。${o.score.rows.filter(r=>r.pays).map(r=>sides[r.seat]+r.gate+'番').join('、')}，满足起胡条件。`;
+      return `${o.result.patterns.join('、')}，${o.result.hard?'黑胡':'软胡'}。${o.score.rows.filter(r=>r.pays).map(r=>sides[r.seat]+r.raw+'番').join('、')}，满足起胡条件。`;
     }
     if(['zhong','fa'].includes(a.type)) return `${name(t)}可以留手，先打其他牌也行。要杠就一次选一张，从牌尾补牌。单杠不算下铺。`;
     if(a.type==='lai') return '平胡最多留一张赖子，大胡可以多赖。赖子不能打进牌河，想拿出去就单杠并从牌尾补牌。';
@@ -8626,8 +8732,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const who=i=>i?sides[i]:'我';
     const fixedBao=score.baoValue>0;
     const rows=score.rows.map(r=>{
-      const line=score.freeBao?score.freeKind+'已下铺成牌，免验番':score.direct?(fixedBao?'风一色免验番，按包胡结算':'已下铺，风一色直接金鼎'):r.parts.filter(item=>score.ok||!item.settleOnly).map(item=>item.name+' +'+item.fan+
-        (item.name==='黑胡'&&r.blackOnly?'（只抵门槛）':item.settleOnly?'（仅结算）':'')).join('，')||'无加番';
+      const line=score.freeBao?score.freeKind+'已下铺成牌，免验番':score.direct?(fixedBao?'风一色免验番，按包胡结算':'已下铺，风一色直接金鼎'):Score.partDetail(r,score.ok);
       let math='';
       if(score.ok&&r.pays){
         if(fixedBao) math='两份金鼎，50 × 2 ＝ '+r.points+' 分';
@@ -8643,10 +8748,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       }
       const pay=!score.ok?'未结算':!r.pays?'免付':(fixedBao?'包胡 ':score.bao?'份额 ':'')+r.points+' 分';
       const origin=!score.previous&&score.ok&&score.winner!==score.from&&r.seat===score.from;
-      const title=score.exempt||score.direct?(fixedBao?'免验番':'金鼎'):(r.gate===r.raw?'合计 ':'起胡 ')+r.gate+' 番';
+      const title=score.exempt||score.direct?(fixedBao?'免验番':'金鼎'):(score.ok?'合计 '+r.raw:'验胡 '+r.gate)+' 番';
       return `<div class="${!r.pays?'exempt':''}"><b>${who(r.seat)}${origin?'<small>'+(score.method==='rob'?'补杠':'点炮')+'</small>':''}</b>
         <span>${line}${math?`<small>${math}</small>`:''}</span>
-        <strong>${title}${score.ok&&r.gate!==r.raw?`<small>结算 ${r.raw} 番</small>`:''}<small>${pay}</small></strong></div>`;
+        <strong>${title}<small>${pay}</small></strong></div>`;
     }).join('');
     const note=!score.ok?score.reason:fixedBao?
       `${score.bao}包胡。${who(score.payer)}顶格出 ${score.baoValue} 分，其余两家免付。${score.bao==='抢杠'&&score.modern?'被抢的补杠未完成，不计番。':''}`:
@@ -8857,7 +8962,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
           return `<details class="waits" ${k===0||handOf(s)[selected]===discard?'open':''}>
             <summary><b>${canDiscard?'打出 '+name(discard):'等待摸牌'}${handOf(s)[selected]===discard&&canDiscard?' · 已选':''}</b>　${good.length?good.length+' 种可胡 · 余 '+MJEfficiency.total(good)+' 张':'还差番'}</summary>
             <section>${MJStudy.strip(waits,s.wild)}</section>
-            ${waits.map(w=>`<div><span>${name(w.tile)} · 未见 ${w.left} 张</span>
+            ${waits.map(w=>`<div><span>${name(w.tile)}${MJEfficiency.waitKind(w)?` · ${MJEfficiency.waitKind(w)}胡`:''} · 未见 ${w.left} 张</span>
               <small class="${w.ok?'positive':''}">${w.direct?'风一色 · 直接金鼎':w.selfShape?'自摸 '+w.peak+' 番'+(w.ok?'':'，不够'):'不能自摸'}</small>
               <small>${!w.from.length&&!w.ok&&w.rob.length?'不能接炮<br>可抢'+sides[w.rob[0]]+'补杠 +'+w.payments.find(p=>p.method==='rob').points:MJChoice.income(w)}${w.discardPattern?.includes('全求人')?' · 全求人':''}</small></div>`).join('')}
           </details>`;
@@ -9110,6 +9215,30 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const who=draft.voice==='auto'?'我和周伯用男声，小荷和云舒用女声。':'普通话统一使用'+(draft.voice==='male'?'男':'女')+'声。';
     return who+(draft.tileVoice?'仅播报四家打出的明牌。':'牌名播报已关。');
   }
+  function sampleStatus(){
+    if(!draft.sound||!draft.volume)return '游戏已静音';
+    if(draft.voice==='off')return '语音已关闭';
+    if(!draft.voiceVolume)return '语音音量为零';
+    return sampleFace<0?'点牌即听':name(sampleFace);
+  }
+  function sampleTiles(){
+    return `<div class="tileSample">
+        <b>牌名试听</b><output class="sampleName" role="status">${sampleStatus()}</output>
+        ${draft.voice==='auto'?`<div class="seg" role="group" aria-label="试听声线">${['男声','女声'].map((v,i)=>
+          `<button data-preview-seat="${i}" aria-pressed="${sampleSeat===i}" class="${sampleSeat===i?'on':''}">${v}</button>`).join('')}</div>`:
+        draft.voice==='off'?'':`<span>${draft.voice==='male'?'男声':'女声'}</span>`}
+      </div>
+      <div class="labBank sampleBank" role="group" aria-label="点牌试听普通话牌名">${MJLab.faces.map(t=>
+        tile(t,'',-1,`data-sample="tile" data-face="${t}" aria-pressed="${sampleFace===t}"`)).join('')}</div>`;
+  }
+  function hearFace(face){
+    sampleFace=face;
+    for(const b of modal.querySelectorAll('.sampleBank [data-face]'))b.setAttribute('aria-pressed',String(+b.dataset.face===face));
+    $('#modal .sampleName').textContent=sampleStatus();
+    $('#modal .voiceHelp').textContent=audioHelp();
+    previewMix();
+    MJSound.play('tileSample',sampleSeat,'',face,true).catch(()=>{});
+  }
   function settings(){
     const options=(key,vals,labels)=>`<div class="seg">${vals.map((v,i)=>`<button data-setting="${key}" data-value="${v}" aria-pressed="${draft[key]===v}" class="${draft[key]===v?'on':''}">${labels?.[i]||v+' 番'}</button>`).join('')}</div>`;
     const toggleRow=(key,label)=>`<div class="setting"><b>${label}</b>${toggle(key,draft[key],label)}</div>`;
@@ -9126,10 +9255,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
           const seat=[3,2,1,0,1,2,0][i];
           return `<button class="secondary" data-sample="${k}" data-speaker="${seat}" title="${draft.voice==='auto'?names[seat]+' · ':''}${label}">${icon('sound',15)}${label}</button>`;
         }).join('')}</div>
-        <div class="tileSample"><label for="sampleFace">牌名试听</label>
-          <select id="sampleFace">${Array.from({length:34},(_,t)=>`<option value="${t}" ${sampleFace===t?'selected':''}>${name(t)}</option>`).join('')}</select>
-          ${draft.voice==='auto'?`<button class="secondary" data-sample="tile" data-speaker="0">${icon('sound',15)}男声</button><button class="secondary" data-sample="tile" data-speaker="1">${icon('sound',15)}女声</button>`:`<button class="secondary" data-sample="tile" data-speaker="0">${icon('sound',15)}试听牌名</button>`}
-        </div>
+        ${sampleTiles()}
         <small class="voiceHelp" role="status">${audioHelp()}</small>
       </section>
       <h4>牌桌提示</h4>
@@ -9214,7 +9340,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       if(!keep)setMeter(view===0||view===3?'current':0);
       title='自由试算';body=meter();
     } else if(kind==='settings'){
-      if(!keep)draft={...db.rules,speed:db.speed,coach:db.coach,wallMarks:db.wallMarks,reserveMode:db.reserveMode,...MJSound.settings(db)};
+      if(!keep){
+        sampleFace=-1;sampleSeat=0;
+        draft={...db.rules,speed:db.speed,coach:db.coach,wallMarks:db.wallMarks,reserveMode:db.reserveMode,...MJSound.settings(db)};
+      }
       else previewMix();
       title='桌规与设置';body=settings();
     } else if(kind==='new'){
@@ -9502,19 +9631,27 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     else if('calc' in d)changeMeter(d.calc,d.count);
     else if('seat' in d){inspecting=+d.seat;openDialog('seat');}
     else if('pref' in d){db[d.pref]=d.pref==='angle'?+d.value:d.value;save();MJTable.adjust(prefs(),d.pref==='angle');openDialog('camera',true);}
+    else if('previewSeat' in d){
+      sampleSeat=+d.previewSeat;
+      for(const b of modal.querySelectorAll('[data-preview-seat]')){
+        const on=+b.dataset.previewSeat===sampleSeat;
+        b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+      }
+      if(sampleFace>=0)hearFace(sampleFace);
+    }
+    else if(d.sample==='tile')hearFace(+d.face);
     else if('sample' in d){
       const method=['self','rob'].includes(d.sample)?d.sample:'';
-      const face=d.sample==='tile'?sampleFace:undefined;
-      const type=face!==undefined?'discard':method?'hu':d.sample;
+      const type=method?'hu':d.sample;
       previewMix();
       const info=$('#modal .voiceHelp');
       info.textContent=audioHelp();
       if(!draft.sound||!draft.volume)return;
       if(d.sample==='discard'&&!draft.effectVolume)info.textContent='请调高牌桌音效音量后再试听落牌。';
       if(d.sample!=='discard'&&draft.voice!=='off'&&draft.voiceVolume&&!MJSound.voiceOn(type)){
-        info.textContent=face!==undefined?'请先开启“报出牌名”。':'请先开启“吃碰杠胡”。';
+        info.textContent='请先开启“吃碰杠胡”。';
       }
-      MJSound.play(type,+d.speaker,method,face,true).catch(()=>{});
+      MJSound.play(type,+d.speaker,method,undefined,true).catch(()=>{});
     }
     else if('group' in d){tray=d.group;hideTray=false;renderLive();}
     else if('select' in d)choose(+d.select);
@@ -9534,7 +9671,6 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     else if('help' in d){helpTab=+d.help;openDialog('rules',true);}
   });
   document.addEventListener('change',e=>{
-    if(e.target.id==='sampleFace'){sampleFace=+e.target.value;return;}
     if(e.target.id==='recordImport')return importRecord(e.target.files[0]);
     if(e.target.id==='cutTopic')return cutRoom.change({cutTopic:e.target.value});
     if(e.target.id==='records'){
@@ -9554,6 +9690,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
         $('#modal [data-do=mixPower]').setAttribute('aria-checked',String(draft.sound));
       }
       $('#modal .voiceHelp').textContent=audioHelp();
+      $('#modal .sampleName').textContent=sampleStatus();
       previewMix();return;
     }
     if(e.target.id==='range'){
