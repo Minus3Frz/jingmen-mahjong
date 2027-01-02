@@ -2092,11 +2092,101 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 }
 
 </style>
+  <style>
+/* 沿用大厅的深蓝、松石与描金。面板独立于单机设置和牌谱弹窗。 */
+.lobbyPair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px);width:100%}
+.lobbyPair .altEnter{min-width:0;gap:clamp(5px,.7vw,11px);letter-spacing:.07em;padding:0 5px;white-space:nowrap}
+.lobbyPair .netEnter{background:linear-gradient(165deg,#1c6c71f5,#0c3c50f2);border-color:#f1cf87bf}
+#netDialog{padding:0;max-width:94vw;width:480px;max-height:91dvh;border:1px solid #c59f5c;border-radius:20px;background:#fbf8ef;color:#183734;box-shadow:0 22px 85px #00102da1;overscroll-behavior:contain}
+#netDialog::backdrop{background:#04192cb0;backdrop-filter:blur(5px)}
+.netHead{padding:21px 25px 18px;display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 90% 0,#226065,transparent 65%),linear-gradient(145deg,#102f49,#124853);color:#fff7df;border-bottom:2px solid #dfbc79}
+.netHead h2{font:800 26px/1.3 var(--serif);letter-spacing:.09em;margin:4px 0 0}
+.netHead small{color:#f2d89f;font:600 12px/1.4 var(--serif);letter-spacing:.14em}
+.netHead button{width:36px;height:36px;background:#ffffff0f;border:1px solid #f9e4ac54;border-radius:50%;color:#ffe4a9}
+.netHead button:hover{background:#ffffff24}
+.netBody{padding:21px 24px 22px;display:flex;flex-direction:column;gap:15px;line-height:1.6;font-size:15px;text-align:left}
+.netBody p,.netBody h3{margin:0}
+.netBody p{font-size:14px;color:#536760}
+.netBody .netFine{font-size:13px;color:#5e6f6b}
+.netBody .netNote{border-radius:8px;background:#e4f4e8;padding:8px 12px;color:#136452}
+.netBody .bad,#netTip{color:#a03f2c}
+.netBody label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.netLead,.netJoin,.netBtns,.netRow,.netOr,.netInvite{display:flex;align-items:center;gap:11px}
+.netLead b{font-size:17px;color:#173e42}
+.netLead p{font-size:13px;margin-top:3px}
+.netBadge{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;color:#145e59;background:#deede3;border:1px solid #b3d3bc}
+.netBody button{font-size:15px;font-weight:600;line-height:1.3;gap:6px;margin:0;min-height:44px;padding:0 15px;border-radius:10px}
+.netBody .primary{background:linear-gradient(#207975,#105756);color:white;border:1px solid #126361;box-shadow:0 2px 4px #0d4b4c1f;font-weight:650;letter-spacing:.04em}
+.netBody .secondary{background:#f4f5eb;color:#255251;border:1px solid #bdcec5}
+.netBody .danger{background:#973f30;color:white}
+.netBody button:disabled{opacity:.55;cursor:default}
+.netBody button:enabled:hover{filter:brightness(1.075)}
+.netBody input{width:100%;height:44px;min-width:0;border:1px solid #bec9bc;background:#fffefa;padding:0 11px;border-radius:9px;color:#183938;font-size:15px;line-height:1.3;user-select:text}
+.netBody input:focus{outline:2px solid #22796f;outline-offset:1px}
+.netBody input::placeholder{color:#72827c}
+.netJoin input{flex:1}
+.netJoin button{min-width:82px}
+.netOr{font-size:12px;color:#63726b;letter-spacing:.06em}
+.netOr:after,.netOr:before{content:"";height:1px;background:#dedacf;flex:1}
+.netBody .netSwitch{font-size:12px;font-weight:500;min-height:33px;padding:4px 0;justify-content:flex-start;color:#466762;border-top:1px solid #dbdbd0;border-radius:0;padding-top:13px}
+.netSwitch .ico:last-child{margin-left:auto}
+.netBtns>button{flex:auto;padding:0 9px}
+.netRow{justify-content:space-between;padding:6px 0;border-bottom:1px solid #e6e3d8;font-size:13px;color:#65706a}
+.netRow b{font-weight:600;text-align:right;color:#18595b}
+.netSeats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.netSeats>div{display:grid;justify-items:center;align-content:center;gap:3px;background:#faf1d8;border:1px solid #e2c895;border-radius:11px;padding:10px 1px;font-size:14px}
+.netSeats .bot{background:#edeee8;border-color:#dddfd5;color:#697778}
+.netSeats .mine{background:#dff1e6;border-color:#93c6b4;color:#135b53}
+.netSeats>div>span,.netSeats .avatar{height:38px;width:38px;border-radius:50%}
+.netSeats>div>span{display:grid;place-items:center;background:#5a7682;color:white;font-weight:700}
+.netSeats small{font-size:12px}
+.netSeats strong{font-size:22px;color:#0e6957}
+.netSeats .minus{color:#ab4237}
+.netInvite{align-items:center;gap:15px}
+.netInvite>div{min-width:0}
+.netInvite canvas{width:40%;height:auto;border:1px solid #e2d9c3;border-radius:9px;image-rendering:pixelated}
+.netInvite p{margin:5px 0 7px;font-size:13px}
+.netInvite input{height:31px;font-size:12px}
+.netInvite .secondary{min-height:32px;font-size:13px;margin-top:7px;padding:0 12px;display:inline-flex}
+#netTip{margin-left:6px;font-size:12px}
+.netWait{display:flex;justify-content:center;align-items:center;gap:9px;padding:22px}
+.netWait i{height:21px;width:21px;border-radius:50%;border:3px solid #bbcdc0;border-top-color:#145c52;animation:netConnect 1.2s linear infinite}
+@keyframes netConnect{to{transform:rotate(360deg)}}
+.netWin{--t:min(5.5vw,26px);justify-content:center;flex-wrap:wrap;gap:1px}
+.netMelds{--t:min(5vw,22px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px}
+.netMelds small{margin-right:4px;color:#4a6d67}
+.netTable #netClock{display:flex;min-width:60px;width:auto;padding:0 10px;font-weight:700;color:#ffdf9e;font-variant-numeric:tabular-nums}
+.netTable #netClock.urgent{color:#ffb692;border-color:#e89c6c}
+@media(max-width:480px){
+  .netHead{padding:15px 17px 13px}.netHead h2{font-size:23px}
+  .netBody{padding:15px;gap:12px}.netBody input{font-size:16px}
+  .netInvite{gap:9px}.netInvite b{font-size:14px}.netInvite p{font-size:12px}
+  .netInvite input{font-size:12px}.netSeats{gap:4px}.netSeats>div{font-size:12px}
+  .netLead b{font-size:15px}.netLead p{font-size:12px}.netBadge{height:38px;width:38px}
+  .netBody .netRow{font-size:12px}.netBtns{gap:6px}.netBtns button{font-size:14px}
+  .netTable .tabletools .netSound{display:none}
+}
+@media(max-height:500px){
+  #netDialog{width:min(94vw,580px);border-radius:13px;max-height:96dvh}
+  .netHead{padding:10px 17px}.netHead small{display:none}.netHead h2{font-size:20px;margin:0}
+  .netHead button{height:30px;width:30px}
+  .netBody{padding:12px 17px;gap:9px}
+  .netBody button{min-height:37px}.netJoin input{height:37px}
+  .netInvite canvas{width:min(34%,43dvh)}
+  .netSeats>div{padding:5px 2px;font-size:12px}
+  .netSeats>div>span,.netSeats .avatar{height:28px;width:28px}
+}
+@media(max-width:360px),(max-height:400px){
+  .lobbyPair .altEnter{font-size:14px;gap:5px}.lobbyPair .ico{width:16px}
+}
+
+</style>
 </head>
 <body>
   <header id="head"></header>
   <main id="screen"></main>
   <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <dialog id="netDialog" aria-labelledby="netTitle"></dialog>
   <div id="toast" role="status"></div>
   <script>
 // 统一用相对于本家的座位编号。编号沿正式打牌方向排列，起牌单独反向。
@@ -3707,6 +3797,3973 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
 
 </script>
   <script>
+/*! TweetNaCl.js 1.0.3, nacl-fast.min.js. Unlicense. https://tweetnacl.js.org/
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+*/
+!function(i){"use strict";var v=function(r){var t,n=new Float64Array(16);if(r)for(t=0;t<r.length;t++)n[t]=r[t];return n},h=function(){throw new Error("no PRNG")},o=new Uint8Array(16),n=new Uint8Array(32);n[0]=9;var s=v(),u=v([1]),p=v([56129,1]),c=v([30883,4953,19914,30187,55467,16705,2637,112,59544,30585,16505,36039,65139,11119,27886,20995]),y=v([61785,9906,39828,60374,45398,33411,5274,224,53552,61171,33010,6542,64743,22239,55772,9222]),e=v([54554,36645,11616,51542,42930,38181,51040,26924,56412,64982,57905,49316,21502,52590,14035,8553]),a=v([26200,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214]),l=v([41136,18958,6951,50414,58488,44335,6150,12099,55207,15867,153,11085,57099,20417,9344,11139]);function f(r,t,n,e){r[t]=n>>24&255,r[t+1]=n>>16&255,r[t+2]=n>>8&255,r[t+3]=255&n,r[t+4]=e>>24&255,r[t+5]=e>>16&255,r[t+6]=e>>8&255,r[t+7]=255&e}function w(r,t,n,e,o){var i,h=0;for(i=0;i<o;i++)h|=r[t+i]^n[e+i];return(1&h-1>>>8)-1}function b(r,t,n,e){return w(r,t,n,e,16)}function g(r,t,n,e){return w(r,t,n,e,32)}function A(r,t,n,e){!function(r,t,n,e){for(var o,i=255&e[0]|(255&e[1])<<8|(255&e[2])<<16|(255&e[3])<<24,h=255&n[0]|(255&n[1])<<8|(255&n[2])<<16|(255&n[3])<<24,a=255&n[4]|(255&n[5])<<8|(255&n[6])<<16|(255&n[7])<<24,f=255&n[8]|(255&n[9])<<8|(255&n[10])<<16|(255&n[11])<<24,s=255&n[12]|(255&n[13])<<8|(255&n[14])<<16|(255&n[15])<<24,u=255&e[4]|(255&e[5])<<8|(255&e[6])<<16|(255&e[7])<<24,c=255&t[0]|(255&t[1])<<8|(255&t[2])<<16|(255&t[3])<<24,y=255&t[4]|(255&t[5])<<8|(255&t[6])<<16|(255&t[7])<<24,l=255&t[8]|(255&t[9])<<8|(255&t[10])<<16|(255&t[11])<<24,w=255&t[12]|(255&t[13])<<8|(255&t[14])<<16|(255&t[15])<<24,v=255&e[8]|(255&e[9])<<8|(255&e[10])<<16|(255&e[11])<<24,p=255&n[16]|(255&n[17])<<8|(255&n[18])<<16|(255&n[19])<<24,b=255&n[20]|(255&n[21])<<8|(255&n[22])<<16|(255&n[23])<<24,g=255&n[24]|(255&n[25])<<8|(255&n[26])<<16|(255&n[27])<<24,A=255&n[28]|(255&n[29])<<8|(255&n[30])<<16|(255&n[31])<<24,_=255&e[12]|(255&e[13])<<8|(255&e[14])<<16|(255&e[15])<<24,U=i,d=h,E=a,x=f,M=s,m=u,B=c,S=y,k=l,K=w,Y=v,L=p,T=b,z=g,R=A,P=_,N=0;N<20;N+=2)U^=(o=(T^=(o=(k^=(o=(M^=(o=U+T|0)<<7|o>>>25)+U|0)<<9|o>>>23)+M|0)<<13|o>>>19)+k|0)<<18|o>>>14,m^=(o=(d^=(o=(z^=(o=(K^=(o=m+d|0)<<7|o>>>25)+m|0)<<9|o>>>23)+K|0)<<13|o>>>19)+z|0)<<18|o>>>14,Y^=(o=(B^=(o=(E^=(o=(R^=(o=Y+B|0)<<7|o>>>25)+Y|0)<<9|o>>>23)+R|0)<<13|o>>>19)+E|0)<<18|o>>>14,P^=(o=(L^=(o=(S^=(o=(x^=(o=P+L|0)<<7|o>>>25)+P|0)<<9|o>>>23)+x|0)<<13|o>>>19)+S|0)<<18|o>>>14,U^=(o=(x^=(o=(E^=(o=(d^=(o=U+x|0)<<7|o>>>25)+U|0)<<9|o>>>23)+d|0)<<13|o>>>19)+E|0)<<18|o>>>14,m^=(o=(M^=(o=(S^=(o=(B^=(o=m+M|0)<<7|o>>>25)+m|0)<<9|o>>>23)+B|0)<<13|o>>>19)+S|0)<<18|o>>>14,Y^=(o=(K^=(o=(k^=(o=(L^=(o=Y+K|0)<<7|o>>>25)+Y|0)<<9|o>>>23)+L|0)<<13|o>>>19)+k|0)<<18|o>>>14,P^=(o=(R^=(o=(z^=(o=(T^=(o=P+R|0)<<7|o>>>25)+P|0)<<9|o>>>23)+T|0)<<13|o>>>19)+z|0)<<18|o>>>14;U=U+i|0,d=d+h|0,E=E+a|0,x=x+f|0,M=M+s|0,m=m+u|0,B=B+c|0,S=S+y|0,k=k+l|0,K=K+w|0,Y=Y+v|0,L=L+p|0,T=T+b|0,z=z+g|0,R=R+A|0,P=P+_|0,r[0]=U>>>0&255,r[1]=U>>>8&255,r[2]=U>>>16&255,r[3]=U>>>24&255,r[4]=d>>>0&255,r[5]=d>>>8&255,r[6]=d>>>16&255,r[7]=d>>>24&255,r[8]=E>>>0&255,r[9]=E>>>8&255,r[10]=E>>>16&255,r[11]=E>>>24&255,r[12]=x>>>0&255,r[13]=x>>>8&255,r[14]=x>>>16&255,r[15]=x>>>24&255,r[16]=M>>>0&255,r[17]=M>>>8&255,r[18]=M>>>16&255,r[19]=M>>>24&255,r[20]=m>>>0&255,r[21]=m>>>8&255,r[22]=m>>>16&255,r[23]=m>>>24&255,r[24]=B>>>0&255,r[25]=B>>>8&255,r[26]=B>>>16&255,r[27]=B>>>24&255,r[28]=S>>>0&255,r[29]=S>>>8&255,r[30]=S>>>16&255,r[31]=S>>>24&255,r[32]=k>>>0&255,r[33]=k>>>8&255,r[34]=k>>>16&255,r[35]=k>>>24&255,r[36]=K>>>0&255,r[37]=K>>>8&255,r[38]=K>>>16&255,r[39]=K>>>24&255,r[40]=Y>>>0&255,r[41]=Y>>>8&255,r[42]=Y>>>16&255,r[43]=Y>>>24&255,r[44]=L>>>0&255,r[45]=L>>>8&255,r[46]=L>>>16&255,r[47]=L>>>24&255,r[48]=T>>>0&255,r[49]=T>>>8&255,r[50]=T>>>16&255,r[51]=T>>>24&255,r[52]=z>>>0&255,r[53]=z>>>8&255,r[54]=z>>>16&255,r[55]=z>>>24&255,r[56]=R>>>0&255,r[57]=R>>>8&255,r[58]=R>>>16&255,r[59]=R>>>24&255,r[60]=P>>>0&255,r[61]=P>>>8&255,r[62]=P>>>16&255,r[63]=P>>>24&255}(r,t,n,e)}function _(r,t,n,e){!function(r,t,n,e){for(var o,i=255&e[0]|(255&e[1])<<8|(255&e[2])<<16|(255&e[3])<<24,h=255&n[0]|(255&n[1])<<8|(255&n[2])<<16|(255&n[3])<<24,a=255&n[4]|(255&n[5])<<8|(255&n[6])<<16|(255&n[7])<<24,f=255&n[8]|(255&n[9])<<8|(255&n[10])<<16|(255&n[11])<<24,s=255&n[12]|(255&n[13])<<8|(255&n[14])<<16|(255&n[15])<<24,u=255&e[4]|(255&e[5])<<8|(255&e[6])<<16|(255&e[7])<<24,c=255&t[0]|(255&t[1])<<8|(255&t[2])<<16|(255&t[3])<<24,y=255&t[4]|(255&t[5])<<8|(255&t[6])<<16|(255&t[7])<<24,l=255&t[8]|(255&t[9])<<8|(255&t[10])<<16|(255&t[11])<<24,w=255&t[12]|(255&t[13])<<8|(255&t[14])<<16|(255&t[15])<<24,v=255&e[8]|(255&e[9])<<8|(255&e[10])<<16|(255&e[11])<<24,p=255&n[16]|(255&n[17])<<8|(255&n[18])<<16|(255&n[19])<<24,b=255&n[20]|(255&n[21])<<8|(255&n[22])<<16|(255&n[23])<<24,g=255&n[24]|(255&n[25])<<8|(255&n[26])<<16|(255&n[27])<<24,A=255&n[28]|(255&n[29])<<8|(255&n[30])<<16|(255&n[31])<<24,_=255&e[12]|(255&e[13])<<8|(255&e[14])<<16|(255&e[15])<<24,U=0;U<20;U+=2)i^=(o=(b^=(o=(l^=(o=(s^=(o=i+b|0)<<7|o>>>25)+i|0)<<9|o>>>23)+s|0)<<13|o>>>19)+l|0)<<18|o>>>14,u^=(o=(h^=(o=(g^=(o=(w^=(o=u+h|0)<<7|o>>>25)+u|0)<<9|o>>>23)+w|0)<<13|o>>>19)+g|0)<<18|o>>>14,v^=(o=(c^=(o=(a^=(o=(A^=(o=v+c|0)<<7|o>>>25)+v|0)<<9|o>>>23)+A|0)<<13|o>>>19)+a|0)<<18|o>>>14,_^=(o=(p^=(o=(y^=(o=(f^=(o=_+p|0)<<7|o>>>25)+_|0)<<9|o>>>23)+f|0)<<13|o>>>19)+y|0)<<18|o>>>14,i^=(o=(f^=(o=(a^=(o=(h^=(o=i+f|0)<<7|o>>>25)+i|0)<<9|o>>>23)+h|0)<<13|o>>>19)+a|0)<<18|o>>>14,u^=(o=(s^=(o=(y^=(o=(c^=(o=u+s|0)<<7|o>>>25)+u|0)<<9|o>>>23)+c|0)<<13|o>>>19)+y|0)<<18|o>>>14,v^=(o=(w^=(o=(l^=(o=(p^=(o=v+w|0)<<7|o>>>25)+v|0)<<9|o>>>23)+p|0)<<13|o>>>19)+l|0)<<18|o>>>14,_^=(o=(A^=(o=(g^=(o=(b^=(o=_+A|0)<<7|o>>>25)+_|0)<<9|o>>>23)+b|0)<<13|o>>>19)+g|0)<<18|o>>>14;r[0]=i>>>0&255,r[1]=i>>>8&255,r[2]=i>>>16&255,r[3]=i>>>24&255,r[4]=u>>>0&255,r[5]=u>>>8&255,r[6]=u>>>16&255,r[7]=u>>>24&255,r[8]=v>>>0&255,r[9]=v>>>8&255,r[10]=v>>>16&255,r[11]=v>>>24&255,r[12]=_>>>0&255,r[13]=_>>>8&255,r[14]=_>>>16&255,r[15]=_>>>24&255,r[16]=c>>>0&255,r[17]=c>>>8&255,r[18]=c>>>16&255,r[19]=c>>>24&255,r[20]=y>>>0&255,r[21]=y>>>8&255,r[22]=y>>>16&255,r[23]=y>>>24&255,r[24]=l>>>0&255,r[25]=l>>>8&255,r[26]=l>>>16&255,r[27]=l>>>24&255,r[28]=w>>>0&255,r[29]=w>>>8&255,r[30]=w>>>16&255,r[31]=w>>>24&255}(r,t,n,e)}var U=new Uint8Array([101,120,112,97,110,100,32,51,50,45,98,121,116,101,32,107]);function d(r,t,n,e,o,i,h){var a,f,s=new Uint8Array(16),u=new Uint8Array(64);for(f=0;f<16;f++)s[f]=0;for(f=0;f<8;f++)s[f]=i[f];for(;64<=o;){for(A(u,s,h,U),f=0;f<64;f++)r[t+f]=n[e+f]^u[f];for(a=1,f=8;f<16;f++)a=a+(255&s[f])|0,s[f]=255&a,a>>>=8;o-=64,t+=64,e+=64}if(0<o)for(A(u,s,h,U),f=0;f<o;f++)r[t+f]=n[e+f]^u[f];return 0}function E(r,t,n,e,o){var i,h,a=new Uint8Array(16),f=new Uint8Array(64);for(h=0;h<16;h++)a[h]=0;for(h=0;h<8;h++)a[h]=e[h];for(;64<=n;){for(A(f,a,o,U),h=0;h<64;h++)r[t+h]=f[h];for(i=1,h=8;h<16;h++)i=i+(255&a[h])|0,a[h]=255&i,i>>>=8;n-=64,t+=64}if(0<n)for(A(f,a,o,U),h=0;h<n;h++)r[t+h]=f[h];return 0}function x(r,t,n,e,o){var i=new Uint8Array(32);_(i,e,o,U);for(var h=new Uint8Array(8),a=0;a<8;a++)h[a]=e[a+16];return E(r,t,n,h,i)}function M(r,t,n,e,o,i,h){var a=new Uint8Array(32);_(a,i,h,U);for(var f=new Uint8Array(8),s=0;s<8;s++)f[s]=i[s+16];return d(r,t,n,e,o,f,a)}var m=function(r){var t,n,e,o,i,h,a,f;this.buffer=new Uint8Array(16),this.r=new Uint16Array(10),this.h=new Uint16Array(10),this.pad=new Uint16Array(8),this.leftover=0,t=255&r[this.fin=0]|(255&r[1])<<8,this.r[0]=8191&t,n=255&r[2]|(255&r[3])<<8,this.r[1]=8191&(t>>>13|n<<3),e=255&r[4]|(255&r[5])<<8,this.r[2]=7939&(n>>>10|e<<6),o=255&r[6]|(255&r[7])<<8,this.r[3]=8191&(e>>>7|o<<9),i=255&r[8]|(255&r[9])<<8,this.r[4]=255&(o>>>4|i<<12),this.r[5]=i>>>1&8190,h=255&r[10]|(255&r[11])<<8,this.r[6]=8191&(i>>>14|h<<2),a=255&r[12]|(255&r[13])<<8,this.r[7]=8065&(h>>>11|a<<5),f=255&r[14]|(255&r[15])<<8,this.r[8]=8191&(a>>>8|f<<8),this.r[9]=f>>>5&127,this.pad[0]=255&r[16]|(255&r[17])<<8,this.pad[1]=255&r[18]|(255&r[19])<<8,this.pad[2]=255&r[20]|(255&r[21])<<8,this.pad[3]=255&r[22]|(255&r[23])<<8,this.pad[4]=255&r[24]|(255&r[25])<<8,this.pad[5]=255&r[26]|(255&r[27])<<8,this.pad[6]=255&r[28]|(255&r[29])<<8,this.pad[7]=255&r[30]|(255&r[31])<<8};function B(r,t,n,e,o,i){var h=new m(i);return h.update(n,e,o),h.finish(r,t),0}function S(r,t,n,e,o,i){var h=new Uint8Array(16);return B(h,0,n,e,o,i),b(r,t,h,0)}function k(r,t,n,e,o){var i;if(n<32)return-1;for(M(r,0,t,0,n,e,o),B(r,16,r,32,n-32,r),i=0;i<16;i++)r[i]=0;return 0}function K(r,t,n,e,o){var i,h=new Uint8Array(32);if(n<32)return-1;if(x(h,0,32,e,o),0!==S(t,16,t,32,n-32,h))return-1;for(M(r,0,t,0,n,e,o),i=0;i<32;i++)r[i]=0;return 0}function Y(r,t){var n;for(n=0;n<16;n++)r[n]=0|t[n]}function L(r){var t,n,e=1;for(t=0;t<16;t++)n=r[t]+e+65535,e=Math.floor(n/65536),r[t]=n-65536*e;r[0]+=e-1+37*(e-1)}function T(r,t,n){for(var e,o=~(n-1),i=0;i<16;i++)e=o&(r[i]^t[i]),r[i]^=e,t[i]^=e}function z(r,t){var n,e,o,i=v(),h=v();for(n=0;n<16;n++)h[n]=t[n];for(L(h),L(h),L(h),e=0;e<2;e++){for(i[0]=h[0]-65517,n=1;n<15;n++)i[n]=h[n]-65535-(i[n-1]>>16&1),i[n-1]&=65535;i[15]=h[15]-32767-(i[14]>>16&1),o=i[15]>>16&1,i[14]&=65535,T(h,i,1-o)}for(n=0;n<16;n++)r[2*n]=255&h[n],r[2*n+1]=h[n]>>8}function R(r,t){var n=new Uint8Array(32),e=new Uint8Array(32);return z(n,r),z(e,t),g(n,0,e,0)}function P(r){var t=new Uint8Array(32);return z(t,r),1&t[0]}function N(r,t){var n;for(n=0;n<16;n++)r[n]=t[2*n]+(t[2*n+1]<<8);r[15]&=32767}function O(r,t,n){for(var e=0;e<16;e++)r[e]=t[e]+n[e]}function C(r,t,n){for(var e=0;e<16;e++)r[e]=t[e]-n[e]}function F(r,t,n){var e,o,i=0,h=0,a=0,f=0,s=0,u=0,c=0,y=0,l=0,w=0,v=0,p=0,b=0,g=0,A=0,_=0,U=0,d=0,E=0,x=0,M=0,m=0,B=0,S=0,k=0,K=0,Y=0,L=0,T=0,z=0,R=0,P=n[0],N=n[1],O=n[2],C=n[3],F=n[4],I=n[5],Z=n[6],G=n[7],q=n[8],D=n[9],V=n[10],X=n[11],j=n[12],H=n[13],J=n[14],Q=n[15];i+=(e=t[0])*P,h+=e*N,a+=e*O,f+=e*C,s+=e*F,u+=e*I,c+=e*Z,y+=e*G,l+=e*q,w+=e*D,v+=e*V,p+=e*X,b+=e*j,g+=e*H,A+=e*J,_+=e*Q,h+=(e=t[1])*P,a+=e*N,f+=e*O,s+=e*C,u+=e*F,c+=e*I,y+=e*Z,l+=e*G,w+=e*q,v+=e*D,p+=e*V,b+=e*X,g+=e*j,A+=e*H,_+=e*J,U+=e*Q,a+=(e=t[2])*P,f+=e*N,s+=e*O,u+=e*C,c+=e*F,y+=e*I,l+=e*Z,w+=e*G,v+=e*q,p+=e*D,b+=e*V,g+=e*X,A+=e*j,_+=e*H,U+=e*J,d+=e*Q,f+=(e=t[3])*P,s+=e*N,u+=e*O,c+=e*C,y+=e*F,l+=e*I,w+=e*Z,v+=e*G,p+=e*q,b+=e*D,g+=e*V,A+=e*X,_+=e*j,U+=e*H,d+=e*J,E+=e*Q,s+=(e=t[4])*P,u+=e*N,c+=e*O,y+=e*C,l+=e*F,w+=e*I,v+=e*Z,p+=e*G,b+=e*q,g+=e*D,A+=e*V,_+=e*X,U+=e*j,d+=e*H,E+=e*J,x+=e*Q,u+=(e=t[5])*P,c+=e*N,y+=e*O,l+=e*C,w+=e*F,v+=e*I,p+=e*Z,b+=e*G,g+=e*q,A+=e*D,_+=e*V,U+=e*X,d+=e*j,E+=e*H,x+=e*J,M+=e*Q,c+=(e=t[6])*P,y+=e*N,l+=e*O,w+=e*C,v+=e*F,p+=e*I,b+=e*Z,g+=e*G,A+=e*q,_+=e*D,U+=e*V,d+=e*X,E+=e*j,x+=e*H,M+=e*J,m+=e*Q,y+=(e=t[7])*P,l+=e*N,w+=e*O,v+=e*C,p+=e*F,b+=e*I,g+=e*Z,A+=e*G,_+=e*q,U+=e*D,d+=e*V,E+=e*X,x+=e*j,M+=e*H,m+=e*J,B+=e*Q,l+=(e=t[8])*P,w+=e*N,v+=e*O,p+=e*C,b+=e*F,g+=e*I,A+=e*Z,_+=e*G,U+=e*q,d+=e*D,E+=e*V,x+=e*X,M+=e*j,m+=e*H,B+=e*J,S+=e*Q,w+=(e=t[9])*P,v+=e*N,p+=e*O,b+=e*C,g+=e*F,A+=e*I,_+=e*Z,U+=e*G,d+=e*q,E+=e*D,x+=e*V,M+=e*X,m+=e*j,B+=e*H,S+=e*J,k+=e*Q,v+=(e=t[10])*P,p+=e*N,b+=e*O,g+=e*C,A+=e*F,_+=e*I,U+=e*Z,d+=e*G,E+=e*q,x+=e*D,M+=e*V,m+=e*X,B+=e*j,S+=e*H,k+=e*J,K+=e*Q,p+=(e=t[11])*P,b+=e*N,g+=e*O,A+=e*C,_+=e*F,U+=e*I,d+=e*Z,E+=e*G,x+=e*q,M+=e*D,m+=e*V,B+=e*X,S+=e*j,k+=e*H,K+=e*J,Y+=e*Q,b+=(e=t[12])*P,g+=e*N,A+=e*O,_+=e*C,U+=e*F,d+=e*I,E+=e*Z,x+=e*G,M+=e*q,m+=e*D,B+=e*V,S+=e*X,k+=e*j,K+=e*H,Y+=e*J,L+=e*Q,g+=(e=t[13])*P,A+=e*N,_+=e*O,U+=e*C,d+=e*F,E+=e*I,x+=e*Z,M+=e*G,m+=e*q,B+=e*D,S+=e*V,k+=e*X,K+=e*j,Y+=e*H,L+=e*J,T+=e*Q,A+=(e=t[14])*P,_+=e*N,U+=e*O,d+=e*C,E+=e*F,x+=e*I,M+=e*Z,m+=e*G,B+=e*q,S+=e*D,k+=e*V,K+=e*X,Y+=e*j,L+=e*H,T+=e*J,z+=e*Q,_+=(e=t[15])*P,h+=38*(d+=e*O),a+=38*(E+=e*C),f+=38*(x+=e*F),s+=38*(M+=e*I),u+=38*(m+=e*Z),c+=38*(B+=e*G),y+=38*(S+=e*q),l+=38*(k+=e*D),w+=38*(K+=e*V),v+=38*(Y+=e*X),p+=38*(L+=e*j),b+=38*(T+=e*H),g+=38*(z+=e*J),A+=38*(R+=e*Q),i=(e=(i+=38*(U+=e*N))+(o=1)+65535)-65536*(o=Math.floor(e/65536)),h=(e=h+o+65535)-65536*(o=Math.floor(e/65536)),a=(e=a+o+65535)-65536*(o=Math.floor(e/65536)),f=(e=f+o+65535)-65536*(o=Math.floor(e/65536)),s=(e=s+o+65535)-65536*(o=Math.floor(e/65536)),u=(e=u+o+65535)-65536*(o=Math.floor(e/65536)),c=(e=c+o+65535)-65536*(o=Math.floor(e/65536)),y=(e=y+o+65535)-65536*(o=Math.floor(e/65536)),l=(e=l+o+65535)-65536*(o=Math.floor(e/65536)),w=(e=w+o+65535)-65536*(o=Math.floor(e/65536)),v=(e=v+o+65535)-65536*(o=Math.floor(e/65536)),p=(e=p+o+65535)-65536*(o=Math.floor(e/65536)),b=(e=b+o+65535)-65536*(o=Math.floor(e/65536)),g=(e=g+o+65535)-65536*(o=Math.floor(e/65536)),A=(e=A+o+65535)-65536*(o=Math.floor(e/65536)),_=(e=_+o+65535)-65536*(o=Math.floor(e/65536)),i=(e=(i+=o-1+37*(o-1))+(o=1)+65535)-65536*(o=Math.floor(e/65536)),h=(e=h+o+65535)-65536*(o=Math.floor(e/65536)),a=(e=a+o+65535)-65536*(o=Math.floor(e/65536)),f=(e=f+o+65535)-65536*(o=Math.floor(e/65536)),s=(e=s+o+65535)-65536*(o=Math.floor(e/65536)),u=(e=u+o+65535)-65536*(o=Math.floor(e/65536)),c=(e=c+o+65535)-65536*(o=Math.floor(e/65536)),y=(e=y+o+65535)-65536*(o=Math.floor(e/65536)),l=(e=l+o+65535)-65536*(o=Math.floor(e/65536)),w=(e=w+o+65535)-65536*(o=Math.floor(e/65536)),v=(e=v+o+65535)-65536*(o=Math.floor(e/65536)),p=(e=p+o+65535)-65536*(o=Math.floor(e/65536)),b=(e=b+o+65535)-65536*(o=Math.floor(e/65536)),g=(e=g+o+65535)-65536*(o=Math.floor(e/65536)),A=(e=A+o+65535)-65536*(o=Math.floor(e/65536)),_=(e=_+o+65535)-65536*(o=Math.floor(e/65536)),i+=o-1+37*(o-1),r[0]=i,r[1]=h,r[2]=a,r[3]=f,r[4]=s,r[5]=u,r[6]=c,r[7]=y,r[8]=l,r[9]=w,r[10]=v,r[11]=p,r[12]=b,r[13]=g,r[14]=A,r[15]=_}function I(r,t){F(r,t,t)}function Z(r,t){var n,e=v();for(n=0;n<16;n++)e[n]=t[n];for(n=253;0<=n;n--)I(e,e),2!==n&&4!==n&&F(e,e,t);for(n=0;n<16;n++)r[n]=e[n]}function G(r,t){var n,e=v();for(n=0;n<16;n++)e[n]=t[n];for(n=250;0<=n;n--)I(e,e),1!==n&&F(e,e,t);for(n=0;n<16;n++)r[n]=e[n]}function q(r,t,n){var e,o,i=new Uint8Array(32),h=new Float64Array(80),a=v(),f=v(),s=v(),u=v(),c=v(),y=v();for(o=0;o<31;o++)i[o]=t[o];for(i[31]=127&t[31]|64,i[0]&=248,N(h,n),o=0;o<16;o++)f[o]=h[o],u[o]=a[o]=s[o]=0;for(a[0]=u[0]=1,o=254;0<=o;--o)T(a,f,e=i[o>>>3]>>>(7&o)&1),T(s,u,e),O(c,a,s),C(a,a,s),O(s,f,u),C(f,f,u),I(u,c),I(y,a),F(a,s,a),F(s,f,c),O(c,a,s),C(a,a,s),I(f,a),C(s,u,y),F(a,s,p),O(a,a,u),F(s,s,a),F(a,u,y),F(u,f,h),I(f,c),T(a,f,e),T(s,u,e);for(o=0;o<16;o++)h[o+16]=a[o],h[o+32]=s[o],h[o+48]=f[o],h[o+64]=u[o];var l=h.subarray(32),w=h.subarray(16);return Z(l,l),F(w,w,l),z(r,w),0}function D(r,t){return q(r,t,n)}function V(r,t){return h(t,32),D(r,t)}function X(r,t,n){var e=new Uint8Array(32);return q(e,n,t),_(r,o,e,U)}m.prototype.blocks=function(r,t,n){for(var e,o,i,h,a,f,s,u,c,y,l,w,v,p,b,g,A,_,U,d=this.fin?0:2048,E=this.h[0],x=this.h[1],M=this.h[2],m=this.h[3],B=this.h[4],S=this.h[5],k=this.h[6],K=this.h[7],Y=this.h[8],L=this.h[9],T=this.r[0],z=this.r[1],R=this.r[2],P=this.r[3],N=this.r[4],O=this.r[5],C=this.r[6],F=this.r[7],I=this.r[8],Z=this.r[9];16<=n;)y=c=0,y+=(E+=8191&(e=255&r[t+0]|(255&r[t+1])<<8))*T,y+=(x+=8191&(e>>>13|(o=255&r[t+2]|(255&r[t+3])<<8)<<3))*(5*Z),y+=(M+=8191&(o>>>10|(i=255&r[t+4]|(255&r[t+5])<<8)<<6))*(5*I),y+=(m+=8191&(i>>>7|(h=255&r[t+6]|(255&r[t+7])<<8)<<9))*(5*F),c=(y+=(B+=8191&(h>>>4|(a=255&r[t+8]|(255&r[t+9])<<8)<<12))*(5*C))>>>13,y&=8191,y+=(S+=a>>>1&8191)*(5*O),y+=(k+=8191&(a>>>14|(f=255&r[t+10]|(255&r[t+11])<<8)<<2))*(5*N),y+=(K+=8191&(f>>>11|(s=255&r[t+12]|(255&r[t+13])<<8)<<5))*(5*P),y+=(Y+=8191&(s>>>8|(u=255&r[t+14]|(255&r[t+15])<<8)<<8))*(5*R),l=c+=(y+=(L+=u>>>5|d)*(5*z))>>>13,l+=E*z,l+=x*T,l+=M*(5*Z),l+=m*(5*I),c=(l+=B*(5*F))>>>13,l&=8191,l+=S*(5*C),l+=k*(5*O),l+=K*(5*N),l+=Y*(5*P),c+=(l+=L*(5*R))>>>13,l&=8191,w=c,w+=E*R,w+=x*z,w+=M*T,w+=m*(5*Z),c=(w+=B*(5*I))>>>13,w&=8191,w+=S*(5*F),w+=k*(5*C),w+=K*(5*O),w+=Y*(5*N),v=c+=(w+=L*(5*P))>>>13,v+=E*P,v+=x*R,v+=M*z,v+=m*T,c=(v+=B*(5*Z))>>>13,v&=8191,v+=S*(5*I),v+=k*(5*F),v+=K*(5*C),v+=Y*(5*O),p=c+=(v+=L*(5*N))>>>13,p+=E*N,p+=x*P,p+=M*R,p+=m*z,c=(p+=B*T)>>>13,p&=8191,p+=S*(5*Z),p+=k*(5*I),p+=K*(5*F),p+=Y*(5*C),b=c+=(p+=L*(5*O))>>>13,b+=E*O,b+=x*N,b+=M*P,b+=m*R,c=(b+=B*z)>>>13,b&=8191,b+=S*T,b+=k*(5*Z),b+=K*(5*I),b+=Y*(5*F),g=c+=(b+=L*(5*C))>>>13,g+=E*C,g+=x*O,g+=M*N,g+=m*P,c=(g+=B*R)>>>13,g&=8191,g+=S*z,g+=k*T,g+=K*(5*Z),g+=Y*(5*I),A=c+=(g+=L*(5*F))>>>13,A+=E*F,A+=x*C,A+=M*O,A+=m*N,c=(A+=B*P)>>>13,A&=8191,A+=S*R,A+=k*z,A+=K*T,A+=Y*(5*Z),_=c+=(A+=L*(5*I))>>>13,_+=E*I,_+=x*F,_+=M*C,_+=m*O,c=(_+=B*N)>>>13,_&=8191,_+=S*P,_+=k*R,_+=K*z,_+=Y*T,U=c+=(_+=L*(5*Z))>>>13,U+=E*Z,U+=x*I,U+=M*F,U+=m*C,c=(U+=B*O)>>>13,U&=8191,U+=S*N,U+=k*P,U+=K*R,U+=Y*z,E=y=8191&(c=(c=((c+=(U+=L*T)>>>13)<<2)+c|0)+(y&=8191)|0),x=l+=c>>>=13,M=w&=8191,m=v&=8191,B=p&=8191,S=b&=8191,k=g&=8191,K=A&=8191,Y=_&=8191,L=U&=8191,t+=16,n-=16;this.h[0]=E,this.h[1]=x,this.h[2]=M,this.h[3]=m,this.h[4]=B,this.h[5]=S,this.h[6]=k,this.h[7]=K,this.h[8]=Y,this.h[9]=L},m.prototype.finish=function(r,t){var n,e,o,i,h=new Uint16Array(10);if(this.leftover){for(i=this.leftover,this.buffer[i++]=1;i<16;i++)this.buffer[i]=0;this.fin=1,this.blocks(this.buffer,0,16)}for(n=this.h[1]>>>13,this.h[1]&=8191,i=2;i<10;i++)this.h[i]+=n,n=this.h[i]>>>13,this.h[i]&=8191;for(this.h[0]+=5*n,n=this.h[0]>>>13,this.h[0]&=8191,this.h[1]+=n,n=this.h[1]>>>13,this.h[1]&=8191,this.h[2]+=n,h[0]=this.h[0]+5,n=h[0]>>>13,h[0]&=8191,i=1;i<10;i++)h[i]=this.h[i]+n,n=h[i]>>>13,h[i]&=8191;for(h[9]-=8192,e=(1^n)-1,i=0;i<10;i++)h[i]&=e;for(e=~e,i=0;i<10;i++)this.h[i]=this.h[i]&e|h[i];for(this.h[0]=65535&(this.h[0]|this.h[1]<<13),this.h[1]=65535&(this.h[1]>>>3|this.h[2]<<10),this.h[2]=65535&(this.h[2]>>>6|this.h[3]<<7),this.h[3]=65535&(this.h[3]>>>9|this.h[4]<<4),this.h[4]=65535&(this.h[4]>>>12|this.h[5]<<1|this.h[6]<<14),this.h[5]=65535&(this.h[6]>>>2|this.h[7]<<11),this.h[6]=65535&(this.h[7]>>>5|this.h[8]<<8),this.h[7]=65535&(this.h[8]>>>8|this.h[9]<<5),o=this.h[0]+this.pad[0],this.h[0]=65535&o,i=1;i<8;i++)o=(this.h[i]+this.pad[i]|0)+(o>>>16)|0,this.h[i]=65535&o;r[t+0]=this.h[0]>>>0&255,r[t+1]=this.h[0]>>>8&255,r[t+2]=this.h[1]>>>0&255,r[t+3]=this.h[1]>>>8&255,r[t+4]=this.h[2]>>>0&255,r[t+5]=this.h[2]>>>8&255,r[t+6]=this.h[3]>>>0&255,r[t+7]=this.h[3]>>>8&255,r[t+8]=this.h[4]>>>0&255,r[t+9]=this.h[4]>>>8&255,r[t+10]=this.h[5]>>>0&255,r[t+11]=this.h[5]>>>8&255,r[t+12]=this.h[6]>>>0&255,r[t+13]=this.h[6]>>>8&255,r[t+14]=this.h[7]>>>0&255,r[t+15]=this.h[7]>>>8&255},m.prototype.update=function(r,t,n){var e,o;if(this.leftover){for(n<(o=16-this.leftover)&&(o=n),e=0;e<o;e++)this.buffer[this.leftover+e]=r[t+e];if(n-=o,t+=o,this.leftover+=o,this.leftover<16)return;this.blocks(this.buffer,0,16),this.leftover=0}if(16<=n&&(o=n-n%16,this.blocks(r,t,o),t+=o,n-=o),n){for(e=0;e<n;e++)this.buffer[this.leftover+e]=r[t+e];this.leftover+=n}};var j=k,H=K;var J=[1116352408,3609767458,1899447441,602891725,3049323471,3964484399,3921009573,2173295548,961987163,4081628472,1508970993,3053834265,2453635748,2937671579,2870763221,3664609560,3624381080,2734883394,310598401,1164996542,607225278,1323610764,1426881987,3590304994,1925078388,4068182383,2162078206,991336113,2614888103,633803317,3248222580,3479774868,3835390401,2666613458,4022224774,944711139,264347078,2341262773,604807628,2007800933,770255983,1495990901,1249150122,1856431235,1555081692,3175218132,1996064986,2198950837,2554220882,3999719339,2821834349,766784016,2952996808,2566594879,3210313671,3203337956,3336571891,1034457026,3584528711,2466948901,113926993,3758326383,338241895,168717936,666307205,1188179964,773529912,1546045734,1294757372,1522805485,1396182291,2643833823,1695183700,2343527390,1986661051,1014477480,2177026350,1206759142,2456956037,344077627,2730485921,1290863460,2820302411,3158454273,3259730800,3505952657,3345764771,106217008,3516065817,3606008344,3600352804,1432725776,4094571909,1467031594,275423344,851169720,430227734,3100823752,506948616,1363258195,659060556,3750685593,883997877,3785050280,958139571,3318307427,1322822218,3812723403,1537002063,2003034995,1747873779,3602036899,1955562222,1575990012,2024104815,1125592928,2227730452,2716904306,2361852424,442776044,2428436474,593698344,2756734187,3733110249,3204031479,2999351573,3329325298,3815920427,3391569614,3928383900,3515267271,566280711,3940187606,3454069534,4118630271,4000239992,116418474,1914138554,174292421,2731055270,289380356,3203993006,460393269,320620315,685471733,587496836,852142971,1086792851,1017036298,365543100,1126000580,2618297676,1288033470,3409855158,1501505948,4234509866,1607167915,987167468,1816402316,1246189591];function Q(r,t,n,e){for(var o,i,h,a,f,s,u,c,y,l,w,v,p,b,g,A,_,U,d,E,x,M,m,B,S=new Int32Array(16),k=new Int32Array(16),K=r[0],Y=r[1],L=r[2],T=r[3],z=r[4],R=r[5],P=r[6],N=r[7],O=t[0],C=t[1],F=t[2],I=t[3],Z=t[4],G=t[5],q=t[6],D=t[7],V=0;128<=e;){for(_=0;_<16;_++)U=8*_+V,S[_]=n[U+0]<<24|n[U+1]<<16|n[U+2]<<8|n[U+3],k[_]=n[U+4]<<24|n[U+5]<<16|n[U+6]<<8|n[U+7];for(_=0;_<80;_++)if(o=Y,i=L,h=T,c=C,y=F,l=I,x=65535&(E=D),M=E>>>16,m=65535&(d=N),B=d>>>16,x+=65535&(E=((w=Z)>>>14|(a=z)<<18)^(Z>>>18|z<<14)^(z>>>9|Z<<23)),M+=E>>>16,m+=65535&(d=(z>>>14|Z<<18)^(z>>>18|Z<<14)^(Z>>>9|z<<23)),B+=d>>>16,x+=65535&(E=Z&(v=G)^~Z&(p=q)),M+=E>>>16,m+=65535&(d=z&(f=R)^~z&(s=P)),B+=d>>>16,d=J[2*_],x+=65535&(E=J[2*_+1]),M+=E>>>16,m+=65535&d,B+=d>>>16,d=S[_%16],M+=(E=k[_%16])>>>16,m+=65535&d,B+=d>>>16,m+=(M+=(x+=65535&E)>>>16)>>>16,x=65535&(E=A=65535&x|M<<16),M=E>>>16,m=65535&(d=g=65535&m|(B+=m>>>16)<<16),B=d>>>16,x+=65535&(E=(O>>>28|K<<4)^(K>>>2|O<<30)^(K>>>7|O<<25)),M+=E>>>16,m+=65535&(d=(K>>>28|O<<4)^(O>>>2|K<<30)^(O>>>7|K<<25)),B+=d>>>16,M+=(E=O&C^O&F^C&F)>>>16,m+=65535&(d=K&Y^K&L^Y&L),B+=d>>>16,u=65535&(m+=(M+=(x+=65535&E)>>>16)>>>16)|(B+=m>>>16)<<16,b=65535&x|M<<16,x=65535&(E=l),M=E>>>16,m=65535&(d=h),B=d>>>16,M+=(E=A)>>>16,m+=65535&(d=g),B+=d>>>16,Y=K,L=o,T=i,z=h=65535&(m+=(M+=(x+=65535&E)>>>16)>>>16)|(B+=m>>>16)<<16,R=a,P=f,N=s,K=u,C=O,F=c,I=y,Z=l=65535&x|M<<16,G=w,q=v,D=p,O=b,_%16==15)for(U=0;U<16;U++)d=S[U],x=65535&(E=k[U]),M=E>>>16,m=65535&d,B=d>>>16,d=S[(U+9)%16],x+=65535&(E=k[(U+9)%16]),M+=E>>>16,m+=65535&d,B+=d>>>16,g=S[(U+1)%16],x+=65535&(E=((A=k[(U+1)%16])>>>1|g<<31)^(A>>>8|g<<24)^(A>>>7|g<<25)),M+=E>>>16,m+=65535&(d=(g>>>1|A<<31)^(g>>>8|A<<24)^g>>>7),B+=d>>>16,g=S[(U+14)%16],M+=(E=((A=k[(U+14)%16])>>>19|g<<13)^(g>>>29|A<<3)^(A>>>6|g<<26))>>>16,m+=65535&(d=(g>>>19|A<<13)^(A>>>29|g<<3)^g>>>6),B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,S[U]=65535&m|B<<16,k[U]=65535&x|M<<16;x=65535&(E=O),M=E>>>16,m=65535&(d=K),B=d>>>16,d=r[0],M+=(E=t[0])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[0]=K=65535&m|B<<16,t[0]=O=65535&x|M<<16,x=65535&(E=C),M=E>>>16,m=65535&(d=Y),B=d>>>16,d=r[1],M+=(E=t[1])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[1]=Y=65535&m|B<<16,t[1]=C=65535&x|M<<16,x=65535&(E=F),M=E>>>16,m=65535&(d=L),B=d>>>16,d=r[2],M+=(E=t[2])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[2]=L=65535&m|B<<16,t[2]=F=65535&x|M<<16,x=65535&(E=I),M=E>>>16,m=65535&(d=T),B=d>>>16,d=r[3],M+=(E=t[3])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[3]=T=65535&m|B<<16,t[3]=I=65535&x|M<<16,x=65535&(E=Z),M=E>>>16,m=65535&(d=z),B=d>>>16,d=r[4],M+=(E=t[4])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[4]=z=65535&m|B<<16,t[4]=Z=65535&x|M<<16,x=65535&(E=G),M=E>>>16,m=65535&(d=R),B=d>>>16,d=r[5],M+=(E=t[5])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[5]=R=65535&m|B<<16,t[5]=G=65535&x|M<<16,x=65535&(E=q),M=E>>>16,m=65535&(d=P),B=d>>>16,d=r[6],M+=(E=t[6])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[6]=P=65535&m|B<<16,t[6]=q=65535&x|M<<16,x=65535&(E=D),M=E>>>16,m=65535&(d=N),B=d>>>16,d=r[7],M+=(E=t[7])>>>16,m+=65535&d,B+=d>>>16,B+=(m+=(M+=(x+=65535&E)>>>16)>>>16)>>>16,r[7]=N=65535&m|B<<16,t[7]=D=65535&x|M<<16,V+=128,e-=128}return e}function W(r,t,n){var e,o=new Int32Array(8),i=new Int32Array(8),h=new Uint8Array(256),a=n;for(o[0]=1779033703,o[1]=3144134277,o[2]=1013904242,o[3]=2773480762,o[4]=1359893119,o[5]=2600822924,o[6]=528734635,o[7]=1541459225,i[0]=4089235720,i[1]=2227873595,i[2]=4271175723,i[3]=1595750129,i[4]=2917565137,i[5]=725511199,i[6]=4215389547,i[7]=327033209,Q(o,i,t,n),n%=128,e=0;e<n;e++)h[e]=t[a-n+e];for(h[n]=128,h[(n=256-128*(n<112?1:0))-9]=0,f(h,n-8,a/536870912|0,a<<3),Q(o,i,h,n),e=0;e<8;e++)f(r,8*e,o[e],i[e]);return 0}function $(r,t){var n=v(),e=v(),o=v(),i=v(),h=v(),a=v(),f=v(),s=v(),u=v();C(n,r[1],r[0]),C(u,t[1],t[0]),F(n,n,u),O(e,r[0],r[1]),O(u,t[0],t[1]),F(e,e,u),F(o,r[3],t[3]),F(o,o,y),F(i,r[2],t[2]),O(i,i,i),C(h,e,n),C(a,i,o),O(f,i,o),O(s,e,n),F(r[0],h,a),F(r[1],s,f),F(r[2],f,a),F(r[3],h,s)}function rr(r,t,n){var e;for(e=0;e<4;e++)T(r[e],t[e],n)}function tr(r,t){var n=v(),e=v(),o=v();Z(o,t[2]),F(n,t[0],o),F(e,t[1],o),z(r,e),r[31]^=P(n)<<7}function nr(r,t,n){var e,o;for(Y(r[0],s),Y(r[1],u),Y(r[2],u),Y(r[3],s),o=255;0<=o;--o)rr(r,t,e=n[o/8|0]>>(7&o)&1),$(t,r),$(r,r),rr(r,t,e)}function er(r,t){var n=[v(),v(),v(),v()];Y(n[0],e),Y(n[1],a),Y(n[2],u),F(n[3],e,a),nr(r,n,t)}function or(r,t,n){var e,o=new Uint8Array(64),i=[v(),v(),v(),v()];for(n||h(t,32),W(o,t,32),o[0]&=248,o[31]&=127,o[31]|=64,er(i,o),tr(r,i),e=0;e<32;e++)t[e+32]=r[e];return 0}var ir=new Float64Array([237,211,245,92,26,99,18,88,214,156,247,162,222,249,222,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16]);function hr(r,t){var n,e,o,i;for(e=63;32<=e;--e){for(n=0,o=e-32,i=e-12;o<i;++o)t[o]+=n-16*t[e]*ir[o-(e-32)],n=Math.floor((t[o]+128)/256),t[o]-=256*n;t[o]+=n,t[e]=0}for(o=n=0;o<32;o++)t[o]+=n-(t[31]>>4)*ir[o],n=t[o]>>8,t[o]&=255;for(o=0;o<32;o++)t[o]-=n*ir[o];for(e=0;e<32;e++)t[e+1]+=t[e]>>8,r[e]=255&t[e]}function ar(r){var t,n=new Float64Array(64);for(t=0;t<64;t++)n[t]=r[t];for(t=0;t<64;t++)r[t]=0;hr(r,n)}function fr(r,t,n,e){var o,i,h=new Uint8Array(64),a=new Uint8Array(64),f=new Uint8Array(64),s=new Float64Array(64),u=[v(),v(),v(),v()];W(h,e,32),h[0]&=248,h[31]&=127,h[31]|=64;var c=n+64;for(o=0;o<n;o++)r[64+o]=t[o];for(o=0;o<32;o++)r[32+o]=h[32+o];for(W(f,r.subarray(32),n+32),ar(f),er(u,f),tr(r,u),o=32;o<64;o++)r[o]=e[o];for(W(a,r,n+64),ar(a),o=0;o<64;o++)s[o]=0;for(o=0;o<32;o++)s[o]=f[o];for(o=0;o<32;o++)for(i=0;i<32;i++)s[o+i]+=a[o]*h[i];return hr(r.subarray(32),s),c}function sr(r,t,n,e){var o,i=new Uint8Array(32),h=new Uint8Array(64),a=[v(),v(),v(),v()],f=[v(),v(),v(),v()];if(n<64)return-1;if(function(r,t){var n=v(),e=v(),o=v(),i=v(),h=v(),a=v(),f=v();if(Y(r[2],u),N(r[1],t),I(o,r[1]),F(i,o,c),C(o,o,r[2]),O(i,r[2],i),I(h,i),I(a,h),F(f,a,h),F(n,f,o),F(n,n,i),G(n,n),F(n,n,o),F(n,n,i),F(n,n,i),F(r[0],n,i),I(e,r[0]),F(e,e,i),R(e,o)&&F(r[0],r[0],l),I(e,r[0]),F(e,e,i),R(e,o))return 1;P(r[0])===t[31]>>7&&C(r[0],s,r[0]),F(r[3],r[0],r[1])}(f,e))return-1;for(o=0;o<n;o++)r[o]=t[o];for(o=0;o<32;o++)r[o+32]=e[o];if(W(h,r,n),ar(h),nr(a,f,h),er(f,t.subarray(32)),$(a,f),tr(i,a),n-=64,g(t,0,i,0)){for(o=0;o<n;o++)r[o]=0;return-1}for(o=0;o<n;o++)r[o]=t[o+64];return n}function ur(r,t){if(32!==r.length)throw new Error("bad key size");if(24!==t.length)throw new Error("bad nonce size")}function cr(){for(var r=0;r<arguments.length;r++)if(!(arguments[r]instanceof Uint8Array))throw new TypeError("unexpected type, use Uint8Array")}function yr(r){for(var t=0;t<r.length;t++)r[t]=0}i.lowlevel={crypto_core_hsalsa20:_,crypto_stream_xor:M,crypto_stream:x,crypto_stream_salsa20_xor:d,crypto_stream_salsa20:E,crypto_onetimeauth:B,crypto_onetimeauth_verify:S,crypto_verify_16:b,crypto_verify_32:g,crypto_secretbox:k,crypto_secretbox_open:K,crypto_scalarmult:q,crypto_scalarmult_base:D,crypto_box_beforenm:X,crypto_box_afternm:j,crypto_box:function(r,t,n,e,o,i){var h=new Uint8Array(32);return X(h,o,i),j(r,t,n,e,h)},crypto_box_open:function(r,t,n,e,o,i){var h=new Uint8Array(32);return X(h,o,i),H(r,t,n,e,h)},crypto_box_keypair:V,crypto_hash:W,crypto_sign:fr,crypto_sign_keypair:or,crypto_sign_open:sr,crypto_secretbox_KEYBYTES:32,crypto_secretbox_NONCEBYTES:24,crypto_secretbox_ZEROBYTES:32,crypto_secretbox_BOXZEROBYTES:16,crypto_scalarmult_BYTES:32,crypto_scalarmult_SCALARBYTES:32,crypto_box_PUBLICKEYBYTES:32,crypto_box_SECRETKEYBYTES:32,crypto_box_BEFORENMBYTES:32,crypto_box_NONCEBYTES:24,crypto_box_ZEROBYTES:32,crypto_box_BOXZEROBYTES:16,crypto_sign_BYTES:64,crypto_sign_PUBLICKEYBYTES:32,crypto_sign_SECRETKEYBYTES:64,crypto_sign_SEEDBYTES:32,crypto_hash_BYTES:64,gf:v,D:c,L:ir,pack25519:z,unpack25519:N,M:F,A:O,S:I,Z:C,pow2523:G,add:$,set25519:Y,modL:hr,scalarmult:nr,scalarbase:er},i.randomBytes=function(r){var t=new Uint8Array(r);return h(t,r),t},i.secretbox=function(r,t,n){cr(r,t,n),ur(n,t);for(var e=new Uint8Array(32+r.length),o=new Uint8Array(e.length),i=0;i<r.length;i++)e[i+32]=r[i];return k(o,e,e.length,t,n),o.subarray(16)},i.secretbox.open=function(r,t,n){cr(r,t,n),ur(n,t);for(var e=new Uint8Array(16+r.length),o=new Uint8Array(e.length),i=0;i<r.length;i++)e[i+16]=r[i];return e.length<32||0!==K(o,e,e.length,t,n)?null:o.subarray(32)},i.secretbox.keyLength=32,i.secretbox.nonceLength=24,i.secretbox.overheadLength=16,i.scalarMult=function(r,t){if(cr(r,t),32!==r.length)throw new Error("bad n size");if(32!==t.length)throw new Error("bad p size");var n=new Uint8Array(32);return q(n,r,t),n},i.scalarMult.base=function(r){if(cr(r),32!==r.length)throw new Error("bad n size");var t=new Uint8Array(32);return D(t,r),t},i.scalarMult.scalarLength=32,i.scalarMult.groupElementLength=32,i.box=function(r,t,n,e){var o=i.box.before(n,e);return i.secretbox(r,t,o)},i.box.before=function(r,t){cr(r,t),function(r,t){if(32!==r.length)throw new Error("bad public key size");if(32!==t.length)throw new Error("bad secret key size")}(r,t);var n=new Uint8Array(32);return X(n,r,t),n},i.box.after=i.secretbox,i.box.open=function(r,t,n,e){var o=i.box.before(n,e);return i.secretbox.open(r,t,o)},i.box.open.after=i.secretbox.open,i.box.keyPair=function(){var r=new Uint8Array(32),t=new Uint8Array(32);return V(r,t),{publicKey:r,secretKey:t}},i.box.keyPair.fromSecretKey=function(r){if(cr(r),32!==r.length)throw new Error("bad secret key size");var t=new Uint8Array(32);return D(t,r),{publicKey:t,secretKey:new Uint8Array(r)}},i.box.publicKeyLength=32,i.box.secretKeyLength=32,i.box.sharedKeyLength=32,i.box.nonceLength=24,i.box.overheadLength=i.secretbox.overheadLength,i.sign=function(r,t){if(cr(r,t),64!==t.length)throw new Error("bad secret key size");var n=new Uint8Array(64+r.length);return fr(n,r,r.length,t),n},i.sign.open=function(r,t){if(cr(r,t),32!==t.length)throw new Error("bad public key size");var n=new Uint8Array(r.length),e=sr(n,r,r.length,t);if(e<0)return null;for(var o=new Uint8Array(e),i=0;i<o.length;i++)o[i]=n[i];return o},i.sign.detached=function(r,t){for(var n=i.sign(r,t),e=new Uint8Array(64),o=0;o<e.length;o++)e[o]=n[o];return e},i.sign.detached.verify=function(r,t,n){if(cr(r,t,n),64!==t.length)throw new Error("bad signature size");if(32!==n.length)throw new Error("bad public key size");var e,o=new Uint8Array(64+r.length),i=new Uint8Array(64+r.length);for(e=0;e<64;e++)o[e]=t[e];for(e=0;e<r.length;e++)o[e+64]=r[e];return 0<=sr(i,o,o.length,n)},i.sign.keyPair=function(){var r=new Uint8Array(32),t=new Uint8Array(64);return or(r,t),{publicKey:r,secretKey:t}},i.sign.keyPair.fromSecretKey=function(r){if(cr(r),64!==r.length)throw new Error("bad secret key size");for(var t=new Uint8Array(32),n=0;n<t.length;n++)t[n]=r[32+n];return{publicKey:t,secretKey:new Uint8Array(r)}},i.sign.keyPair.fromSeed=function(r){if(cr(r),32!==r.length)throw new Error("bad seed size");for(var t=new Uint8Array(32),n=new Uint8Array(64),e=0;e<32;e++)n[e]=r[e];return or(t,n,!0),{publicKey:t,secretKey:n}},i.sign.publicKeyLength=32,i.sign.secretKeyLength=64,i.sign.seedLength=32,i.sign.signatureLength=64,i.hash=function(r){cr(r);var t=new Uint8Array(64);return W(t,r,r.length),t},i.hash.hashLength=64,i.verify=function(r,t){return cr(r,t),0!==r.length&&0!==t.length&&(r.length===t.length&&0===w(r,0,t,0,r.length))},i.setPRNG=function(r){h=r},function(){var o="undefined"!=typeof self?self.crypto||self.msCrypto:null;if(o&&o.getRandomValues){i.setPRNG(function(r,t){var n,e=new Uint8Array(t);for(n=0;n<t;n+=65536)o.getRandomValues(e.subarray(n,n+Math.min(t-n,65536)));for(n=0;n<t;n++)r[n]=e[n];yr(e)})}else"undefined"!=typeof require&&(o=require("crypto"))&&o.randomBytes&&i.setPRNG(function(r,t){var n,e=o.randomBytes(t);for(n=0;n<t;n++)r[n]=e[n];yr(e)})}()}("undefined"!=typeof module&&module.exports?module.exports:self.nacl=self.nacl||{});
+
+</script>
+  <script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+// qrcode-generator 2.0.4, shared by the browser and WeChat game.
+if(typeof module!=='undefined' && module.exports)module.exports=qrcode;
+else globalThis.MJQR=qrcode;
+
+</script>
+  <script>
+(function(){
+'use strict';
+// 坐标始终采用开局时的四个座号。只有交给屏幕时才把本家转到下方。
+const G=globalThis.MJGame||require('./game.js');
+const {play,next,distance}=G.seats;
+const bit=i=>1<<i;
+const claim=s=>s.phase==='offer'||s.phase==='rob';
+const priority={hu:3,peng:2,ming:2,chi:1,pass:0};
+const masked=34;
+const fail=()=>{throw Error('联机动作与当前牌局不符');};
+const copyMeld=m=>({...m,tiles:m.tiles.slice()});
+
+// 决策层只接受按席位重新构造的值。备机、房主、托管的人数均不影响此边界。
+// 不引用全桌状态中的任一手牌数组，不传牌墙、种子、历史、其他玩家的操作或听口。
+function seatView(s,seat){
+  return {
+    phase:s.phase,turn:s.turn,round:!!s.round,skin:s.skin,wild:s.wild,
+    rules:{...s.rules},sea:s.sea,draws:s.draws,stock:{length:s.stock.length},
+    event:{type:s.event.type},drawn:s.turn===seat?s.drawn:null,
+    last:claim(s)?{seat:s.last.seat,tile:s.last.tile}:null,
+    players:s.players.map((p,i)=>i===seat?{
+      hand:p.hand.slice(),river:p.river.slice(),melds:p.melds.map(copyMeld),missedHu:!!p.missedHu
+    }:{
+      river:p.river.slice(),melds:p.melds.map(m=>m.type==='an'?{type:'an'}:copyMeld(m))
+    })
+  };
+}
+function choices(s,i){
+  if(s.phase==='turn'?s.turn!==i:!claim(s)||s.turn===i)return [];
+  const picks=G.moves(seatView(s,i),i);
+  if(picks.length&&claim(s))picks.push({type:'pass'});
+  return picks;
+}
+function bot(s,i){
+  const view=seatView(s,i),picks=G.moves(view,i);
+  if(!picks.length)fail();
+  return picks.indexOf(G.suggest(view,i,picks));
+}
+// 发牌、摸牌、补牌及无人可响应的牌不占用网络轮次。每个决策只提交一次。
+function advance(s,events=[]){
+  for(let n=0;n<12;n++){
+    const options=play.map(i=>choices(s,i));
+    if(s.phase==='done'||options.some(a=>a.length))return {s,options,events};
+    let a;
+    if(s.phase==='draw'||s.phase==='replace')a={type:s.phase,seat:s.turn};
+    else if(s.phase==='rob')a={type:'complete',seat:s.turn,tile:s.last.tile};
+    else if(s.phase==='offer'||s.phase==='turn')a={
+      type:G.remaining(s)?'draw':'drawGame',seat:next(s.turn)
+    };
+    else fail();
+    s=G.step(s,a);events.push(s.event);
+  }
+  fail();
+}
+function deal(seed,rules={},dealer){
+  if(!Number.isInteger(seed)||seed<0||seed>4294967295)fail();
+  const {min=4,lai=2,faGang=true,stackKong=false,stackBig=false}=rules;
+  if(![3,4,5].includes(min)||![1,2].includes(lai)||
+    ![faGang,stackKong,stackBig].every(x=>typeof x==='boolean'))fail();
+  return advance(G.create({seed,rules:{...G.defaults,min,lai,faGang,stackKong,stackBig},dealer}));
+}
+// 以出牌人的下家为顺序，同级先到的座位优先。网络抵达的先后顺序不影响结果。
+function resolve(from,answers){
+  let best=null;
+  for(let k=1;k<4;k++){
+    const i=next(from,k),a=answers[i];
+    if(a&&priority[a.type]>(best?priority[best.type]:0))best={...a,seat:i};
+  }
+  return best;
+}
+// 每行五个字符。前四位分别为每席的合法选项索引，末位为托管掩码。
+// 备机按同一私有视角复算 AI，拒绝主控代替 AI 指定任意一张牌。
+function encode(t,intents,automated){
+  return play.map(i=>{
+    if(!t.options[i].length)return '-';
+    const index=automated&bit(i)?bot(t.s,i):intents[i];
+    if(!Number.isInteger(index)||!t.options[i][index]||index>=36)fail();
+    return index.toString(36);
+  }).join('')+automated.toString(16);
+}
+function apply(t,line){
+  if(typeof line!=='string'||!/^[a-z0-9-]{4}[0-9a-f]$/.test(line)||t.s.phase==='done')fail();
+  const automated=parseInt(line[4],16);
+  const picks=t.options.map((options,i)=>{
+    if(!options.length){
+      if(line[i]!=='-'||automated&bit(i))fail();
+      return null;
+    }
+    const index=parseInt(line[i],36);
+    if(!options[index]||((automated&bit(i))&&index!==bot(t.s,i)))fail();
+    return {...options[index],seat:i};
+  });
+  let s=t.s;
+  const events=[];
+  function step(a){s=G.step(s,a);events.push(s.event);}
+  if(!claim(s))step(picks[s.turn]);
+  else{
+    const win=resolve(s.turn,picks);
+    // 每一席分别记录有胡而过的限制，不能把一家的「过」当成全桌放弃。
+    for(const i of play){
+      if(!picks[i]||i===win?.seat||picks[i].type==='hu')continue;
+      if(t.options[i].some(a=>a.type==='hu'))step({type:'pass',seat:i});
+    }
+    if(win)step(win);
+    else if(s.phase==='rob')step({type:'complete',seat:s.turn,tile:s.last.tile});
+    else step({type:'draw',seat:next(s.turn)});
+  }
+  return advance(s,events);
+}
+// 画面与 AI 使用不同的投影。背面只保留张数，结算时才展示赢家牌面。
+function screen(s,me){
+  const local=i=>play.includes(i)?distance(me,i):i;
+  const rotate=array=>play.map(i=>array[next(me,i)]);
+  const f=s.finish,view=seatView(s,me);
+  const label=e=>{
+    if(!e)return null;
+    const hidden=e.seat!==me&&['draw','replace','an','pass'].includes(e.type);
+    return {type:e.type,seat:local(e.seat),from:local(e.from),tile:hidden?undefined:e.tile};
+  };
+  const players=rotate(s.players.map((p,i)=>{
+    const show=i===me||f?.winner===i;
+    const hand=show?p.hand.slice():Array(p.hand.length).fill(masked);
+    if(!show&&s.phase==='rob'&&s.turn===i)hand[0]=s.last.tile;
+    return {hand,river:p.river.slice(),missedHu:i===me&&!!p.missedHu,
+      melds:p.melds.map(m=>m.type==='an'&&!show&&s.phase!=='done'?
+        {type:'an',hidden:true,tiles:[masked,masked,masked,masked],from:local(i)}:
+        {...copyMeld(m),from:local(m.from)})};
+  }));
+  const finish=f?{method:f.method,winner:local(f.winner),from:local(f.from),sea:f.sea,
+    patterns:f.result.patterns.slice(),delta:rotate(f.score.delta),bao:f.score.bao,
+    payer:local(f.score.payer),rows:f.score.rows.map(r=>({...r,seat:local(r.seat)}))}:null;
+  return {...view,players,turn:local(s.turn),dealer:local(s.dealer),finish,yellow:s.yellow,
+    round:{wallSeat:local(s.round.wallSeat),skip:s.round.skip,dice:s.round.dice.slice(),sum:s.round.sum},
+    seaSeats:s.seaSeats?.map(local),event:label(s.event),last:s.last?{seat:local(s.last.seat),tile:s.last.tile}:null,
+    drawn:s.drawn==null?null:s.turn===me||f?.winner===s.turn?s.drawn:masked};
+}
+const api={seatView,choices,bot,advance,deal,resolve,encode,apply,screen};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJNetTable=api;
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+// 传输无关的联机牌桌。网络只负责转发，主控决定何时提交，备机按同一规则重放。
+// 每个真人至多一票。正常动作和交接都等待法定票数，AI 永不投票。
+const Table=globalThis.MJNetTable||require('./online-table.js');
+const seats=[0,1,2,3],bit=i=>1<<i,has=(n,i)=>!!(n&bit(i));
+const indexes=n=>seats.filter(i=>has(n,i));
+const valid=(n,max=0x7fffffff)=>Number.isInteger(n)&&n>=0&&n<=max;
+const validId=v=>typeof v==='string'&&/^[a-z0-9]{6,22}$/.test(v);
+const defaults={turn:15000,bot:720,beat:1600,lost:5900,retry:740,stagger:320,elect:2900};
+const ROW=5,MAX=640;
+function check(spec){
+  if(!spec||!validId(spec.id)||!Array.isArray(spec.users)||spec.users.length!==4||
+     !spec.users.every(id=>id===null||validId(id))||!valid(spec.host,3)||!spec.users[spec.host]||
+     !valid(spec.seed,4294967295)||!spec.rules||typeof spec.rules!=='object'||
+     (spec.dealer!=null&&!valid(spec.dealer,3)))return false;
+  const people=spec.users.filter(Boolean);
+  return people.length>=2&&new Set(people).size===people.length;
+}
+// 非安全用途的进度校验，发现分歧时停桌。不会把它作为认证凭证。
+function stamp(h,text){
+  for(let i=0;i<text.length;i++)h=(Math.imul(h,31)+text.charCodeAt(i))>>>0;
+  return h;
+}
+class Match{
+  constructor(spec,me,{now=Date.now,send,save=()=>{},timing}={}){
+    if(!check(spec)||!valid(me,3)||!spec.users[me])throw Error('本机不是本局参赛成员');
+    this.spec=spec;this.me=me;this.now=now;this.send=send;this.save=save;
+    this.time={...defaults,...timing};
+    this.humans=seats.reduce((m,i)=>spec.users[i]?m|bit(i):m,0);
+    this.left=0;this.relief=0;this.log='';this.tips=[stamp(1,spec.id)];
+    this.table=Table.deal(spec.seed,spec.rules,spec.dealer);
+    this.term=4+spec.host;this.leader=spec.host;this.candidate=null;this.accepted=null;
+    this.pending=null;this.intent=null;this.answers=[];this.quitting=false;this.requests=0;
+    this.key=-1;this.keyEpoch=0;this.transfer=null;this.initPair();
+    const t=now();
+    this.visible=true;this.synced=me===spec.host;this.lastLeader=t;
+    this.seen=seats.map(i=>spec.users[i]?t:-Infinity);this.asleep=0;
+    this.lastSent=-Infinity;this.lastAsk=-Infinity;this.lastPoll=-Infinity;
+    this.readyAt=t+this.time.bot;this.until=t+this.time.turn;this.aligned=me===spec.host;
+    this.fault='';this.automated=[0,0,0,0];
+  }
+  get rev(){return this.tips.length-1;}
+  get tip(){return this.tips[this.rev];}
+  get voters(){return this.humans&~this.left;}
+  get done(){return this.table.s.phase==='done';}
+  get primary(){return this.leader===this.me&&this.synced&&!this.candidate;}
+  get out(){return has(this.left,this.me);}
+  get active(){return this.visible&&!this.out&&!this.fault;}
+  remaining(){return Math.max(0,this.until-this.now());}
+  live(){
+    const t=this.now();
+    return indexes(this.voters).reduce((m,i)=>i===this.me?m|bit(i):
+      !has(this.asleep,i)&&t-this.seen[i]<this.time.lost?m|bit(i):m,0);
+  }
+  initPair(){
+    const all=indexes(this.voters);
+    // 双人局没有第三票。仅一台持有失联时的决定权，初始交给非房主。
+    // 另一台即使误判网络，也必须得到持有者对该条动作的确认才能提交。
+    this.key=all.length===2?all.find(i=>i!==this.spec.host): -1;
+    this.keyEpoch=0;this.transfer=null;
+  }
+  majority(mask,voters=this.voters){
+    return indexes(mask&voters).length>indexes(voters).length/2;
+  }
+  enough(mask){
+    return this.majority(mask)||(this.key===this.me&&has(mask,this.me)&&this.live()===bit(this.me));
+  }
+  // 轮换第一候选。每台有相同已提交进度的设备都能接管。
+  order(){
+    const all=indexes(this.voters).filter(i=>i!==this.leader);
+    const k=all.length?this.rev%all.length:0;
+    return all.slice(k).concat(all.slice(0,k));
+  }
+  state(){
+    return {spec:this.spec,log:this.log,term:this.term,accepted:this.accepted,key:this.key,
+      keyEpoch:this.keyEpoch,transfer:this.transfer,until:this.until,me:this.me};
+  }
+  remember(){this.save(this.state());}
+  // 只用于恢复同一身份和座位。旧手机启动时没有任何直接写牌权。
+  static restore(record,opts){
+    const m=new Match(record.spec,record.me,opts);
+    if(typeof record.log!=='string'||record.log.length>ROW*MAX||record.log.length%ROW||
+       !valid(record.term)||!Number.isFinite(record.until))throw Error('续局信息不完整');
+    m.replay(record.log);
+    m.term=record.term;m.accepted=record.accepted||null;
+    if(m.key!==-1){
+      if(!valid(record.key,3)||!has(m.voters,record.key)||!valid(record.keyEpoch))throw Error('双人交接信息不完整');
+      m.key=record.key;m.keyEpoch=record.keyEpoch;m.transfer=record.transfer||null;
+    }
+    m.until=Math.min(record.until,m.until);m.aligned=true;
+    m.synced=false;m.leader=-1;m.lastLeader=m.now();m.lastSent=-Infinity;
+    return m;
+  }
+  packet(k,extra,to){
+    if(!this.visible||this.fault)return;
+    const p={k,t:this.term,r:this.rev,c:this.tip,...extra};
+    if(this.key!==-1){p.g=this.keyEpoch;p.d=this.key;}
+    this.send(p,to);
+  }
+  // 只提交已验证的五字符记录。退出也经过相同的承诺、重试和补发流程。
+  preview(row){
+    if(typeof row!=='string'||row.length!==ROW||this.done||this.rev>=MAX)throw Error('无效牌局进度');
+    if(/^![0-3]---$/.test(row)){
+      const seat=+row[1];
+      if(!has(this.voters,seat)||this.voters===bit(seat))throw Error('座位已经离开');
+      return {seat};
+    }
+    const auto=parseInt(row[4],16);
+    for(const i of seats)if(this.table.options[i].length&&!has(this.voters,i)&&!has(auto,i))
+      throw Error('电脑席位不能由玩家指定操作');
+    return {table:Table.apply(this.table,row),auto};
+  }
+  append(row,prepared){
+    const r=prepared||this.preview(row),t=this.now();
+    this.tips.push(stamp(this.tip,row));this.log+=row;
+    this.accepted=null;this.pending=null;this.candidate=null;
+    if(r.table){
+      this.table=r.table;this.relief|=r.auto&this.voters;
+      for(const i of indexes(r.auto))this.automated[i]++;
+      this.until=t+this.time.turn;this.aligned=this.primary;
+      this.readyAt=t+this.time.bot;this.answers=[];this.intent=null;
+    }else{
+      this.left|=bit(r.seat);this.requests&=~bit(r.seat);this.answers[r.seat]=null;
+      this.initPair();
+      if(this.leader===r.seat&&this.me!==r.seat){
+        this.leader=-1;this.synced=false;this.lastLeader=t-this.time.lost;
+      }
+    }
+    this.lastSent=-Infinity;
+  }
+  replay(chunk){
+    for(let i=0;i<chunk.length;i+=ROW)this.append(chunk.slice(i,i+ROW));
+  }
+  halt(){this.fault='牌局进度不一致，已暂停，未重复结算。';this.synced=false;}
+  ask(from){
+    const t=this.now();
+    if(t-this.lastAsk<this.time.retry/2)return;
+    this.lastAsk=t;this.packet('ask',{},from);
+  }
+  patch(from,r,c){
+    if(r>=this.rev)return;
+    if(this.tips[r]!==c)return this.halt();
+    // 极端情况下需要多段。从接收方的确认位置续传，永远不覆盖本机已提交的前缀。
+    this.packet('patch',{o:r,b:c,l:this.log.slice(r*ROW,(r+48)*ROW)},from);
+  }
+  catchup(from,p){
+    if(p.r<=this.rev){
+      if(this.tips[p.r]!==p.c)this.halt();
+      return;
+    }
+    if(!valid(p.o,MAX)||p.o>this.rev||this.tips[p.o]!==p.b||
+       typeof p.l!=='string'||p.l.length>48*ROW||p.l.length%ROW||
+       p.o+p.l.length/ROW>p.r)return this.ask(from);
+    const skip=(this.rev-p.o)*ROW;
+    if(skip>=p.l.length)return this.ask(from);
+    if(this.log.slice(p.o*ROW)!==p.l.slice(0,skip))return this.halt();
+    const tail=p.l.slice(skip);
+    if(p.o+p.l.length/ROW===p.r&&stamp(this.tip,tail)!==p.c)return this.halt();
+    try{this.replay(tail);}catch(_){return this.halt();}
+    this.remember();
+    if(this.rev<p.r){this.lastAsk=-Infinity;this.ask(from);}
+  }
+  align(ms){
+    if(!valid(ms,this.time.turn))return;
+    const until=this.now()+ms;
+    this.until=this.aligned?Math.min(this.until,until):until;
+    this.aligned=true;
+  }
+  beat(){
+    const o=Math.max(0,this.rev-6),x=this.pending?.row;
+    this.lastSent=this.now();
+    this.packet('beat',{o,b:this.tips[o],l:this.log.slice(o*ROW),ms:this.remaining(),x});
+  }
+  pulse(){
+    this.lastSent=this.now();
+    // 未公开的真人选择只发给当任主控，其他设备仅接收已裁决的记录。
+    this.packet('here',{q:this.quitting?1:0,need:!this.synced});
+    if(this.intent!=null&&this.synced&&this.leader>=0&&this.leader!==this.me)
+      this.packet('move',{i:this.intent},this.leader);
+    if(this.transfer)this.packet('give',this.transfer,this.key);
+  }
+  proposal(row){
+    const prepared=this.preview(row);
+    this.pending={row,prepared,acks:bit(this.me)};
+    this.accepted={t:this.term,x:row};this.remember();
+    this.beat();this.tryCommit();
+  }
+  tryCommit(){
+    const p=this.pending;
+    if(!p||!this.primary||!this.enough(p.acks))return;
+    // 移除真人要同时取得新名单的多数确认，不能在换名单瞬间产生两个主控。
+    if(p.prepared.seat!=null&&!this.majority(p.acks,this.voters&~bit(p.prepared.seat)))return;
+    this.append(p.row,p.prepared);this.remember();this.beat();
+    if(this.out){this.synced=false;this.leader=-1;}
+  }
+  promise(term){
+    this.term=term;this.pending=null;this.candidate=null;this.synced=false;this.leader=-1;
+    this.answers=[];this.lastLeader=this.now();this.remember();
+  }
+  elect(){
+    const term=(Math.floor(this.term/4)+1)*4+this.me;
+    this.promise(term);
+    this.candidate={votes:bit(this.me),best:this.accepted,at:this.now()};
+    this.poll();this.win();
+  }
+  poll(){
+    this.lastPoll=this.now();
+    this.packet('poll',{ms:this.remaining()});
+  }
+  win(){
+    const c=this.candidate;
+    if(!c||!this.enough(c.votes))return;
+    this.leader=this.me;this.synced=true;this.candidate=null;this.aligned=true;
+    this.lastLeader=this.now();this.answers=[];
+    if(this.intent!=null)this.answers[this.me]=this.intent;
+    // 旧主控可能在收到最后一票后、发出确认前失联。先完成最高任期的承诺。
+    if(c.best)this.proposal(c.best.x);
+    else this.beat();
+  }
+  // 两人局的决定权只能主动交出，不能因本机计时器超时自行夺取。
+  // 先在本机记下放弃，再送达对端。丢包会暂缓牌局，重连时再补发。
+  give(){
+    if(this.key!==this.me)return;
+    this.key=indexes(this.voters).find(i=>i!==this.me);this.keyEpoch++;
+    this.transfer={at:this.rev,v:this.accepted};
+    this.remember();this.packet('give',this.transfer,this.key);
+  }
+  receive(from,p){
+    if(!this.active||!valid(from,3)||from===this.me||!has(this.humans,from)||
+       !p||!valid(p.r,MAX)||!valid(p.c,4294967295)||!valid(p.t)||p.t<4||
+       !['here','ask','patch','beat','poll','vote','ack','sleep','give','move'].includes(p.k))return;
+    const t=this.now(),b=bit(from);
+    if(p.k==='ask')return this.patch(from,p.r,p.c);
+    if(p.k==='beat'&&from!==p.t%4)return;
+    if(p.k==='beat'||p.k==='patch')this.catchup(from,p);
+    if(this.fault||this.out)return;
+    if(p.r>this.rev){this.ask(from);return;}
+    if(this.tips[p.r]!==p.c)return this.halt();
+    if(p.k==='patch')return;
+    if(!has(this.voters,from))return;
+    if(p.k==='give'){
+      if(this.key!==from||p.g!==this.keyEpoch+1||p.d!==this.me)return;
+      if(p.t>this.term)this.promise(p.t);
+      if(p.at===this.rev&&p.v&&valid(p.v.t)&&(!this.accepted||p.v.t>this.accepted.t)){
+        try{this.preview(p.v.x);}catch(_){return;}
+        this.accepted=p.v;
+      }
+      this.key=this.me;this.keyEpoch=p.g;this.transfer=null;
+      this.remember();
+      if(this.primary)this.beat();
+      else this.lastLeader=t-this.time.lost;
+      return;
+    }
+    if(this.transfer&&p.d===this.key&&p.g===this.keyEpoch){this.transfer=null;this.remember();}
+    if(p.k==='sleep'){
+      if(!has(this.asleep,from))this.relief&=~b;
+      this.asleep|=b;
+      if(from===this.leader&&p.t>=this.term)this.lastLeader=t-this.time.lost;
+      return;
+    }
+    const returning=has(this.asleep,from)||t-this.seen[from]>=this.time.lost;
+    this.seen[from]=t;this.asleep&=~b;this.relief&=~b;
+    if(p.r<this.rev){
+      if(p.k==='poll'||p.k==='here'||p.k==='beat')this.patch(from,p.r,p.c);
+      return;
+    }
+    if(p.k==='poll'){
+      if(p.t%4!==from||p.t<this.term)return;
+      if(p.t>this.term)this.promise(p.t);
+      this.packet('vote',{v:this.accepted,ms:this.remaining()},from);
+      return;
+    }
+    if(p.k==='beat'){
+      if(p.t<this.term)return;
+      if(p.t>this.term)this.promise(p.t);
+      if(!this.synced||from!==this.leader)this.lastSent=-Infinity;
+      this.candidate=null;this.synced=true;this.lastLeader=t;this.leader=from;
+      this.align(p.ms);
+      if(p.x!=null){
+        if(this.accepted?.t===p.t&&this.accepted.x!==p.x)return this.halt();
+        if(!this.accepted||this.accepted.t!==p.t){
+          try{this.preview(p.x);}catch(_){return;}
+          this.accepted={t:p.t,x:p.x};this.remember();
+        }
+        this.packet('ack',{x:p.x},from);
+      }
+      return;
+    }
+    if(p.k==='here'){
+      if(this.primary&&(returning||p.t!==this.term||p.need))this.beat();
+      if(p.q===1)this.requests|=b;
+      return;
+    }
+    if(p.t!==this.term)return;
+    if(p.k==='vote'&&this.candidate){
+      const c=this.candidate;
+      if(p.v!=null){
+        if(!valid(p.v.t)||p.v.t>=p.t)return;
+        try{this.preview(p.v.x);}catch(_){return;}
+        if(!c.best||p.v.t>c.best.t)c.best=p.v;
+      }
+      this.align(p.ms);c.votes|=b;this.win();return;
+    }
+    if(!this.primary)return;
+    if(p.k==='ack'&&this.pending&&this.pending.row===p.x){
+      this.pending.acks|=b;this.tryCommit();
+    }else if(p.k==='move'&&!this.pending&&this.remaining()>0&&valid(p.i,35)&&
+      this.table.options[from][p.i]&&this.answers[from]==null)this.answers[from]=p.i;
+  }
+  visibility(visible,notify=true){
+    if(!!visible===this.visible)return;
+    const t=this.now();
+    if(!visible){
+      if(notify&&!this.done&&!this.out){
+        this.give();
+        this.packet('sleep');
+      }
+      this.visible=false;this.synced=false;this.intent=null;this.answers=[];
+      this.pending=null;this.candidate=null;this.remember();
+    }else{
+      this.visible=true;this.lastLeader=t;this.lastSent=-Infinity;this.relief&=~bit(this.me);
+      this.synced=false;this.leader=-1;this.tick();
+    }
+  }
+  canPlay(){
+    return this.active&&this.synced&&!this.done&&!this.quitting&&!this.pending&&this.accepted?.t!==this.term&&
+      this.intent==null&&this.remaining()>0&&this.table.options[this.me].length>0&&
+      (this.primary?this.enough(this.live()):has(this.live(),this.leader));
+  }
+  play(index,rev){
+    if(rev!==this.rev||!this.canPlay()||!valid(index,35)||!this.table.options[this.me][index])return false;
+    this.intent=index;
+    if(this.primary)this.answers[this.me]=index;
+    else this.packet('move',{i:index},this.leader);
+    return true;
+  }
+  resign(){
+    if(!this.active||this.done||this.voters===bit(this.me))return false;
+    this.quitting=true;this.requests|=bit(this.me);
+    if(!this.primary)this.pulse();
+    return true;
+  }
+  tick(){
+    if(!this.active)return;
+    const t=this.now(),elapsed=t-this.lastSent,live=this.live();
+    if(this.done){
+      // 结算后仍响应慢设备的补发，但不发起新一轮接管或重复计分。
+      if(this.primary&&elapsed>=this.time.beat)this.beat();
+      return;
+    }
+    if(!this.primary){
+      if(this.candidate){
+        if(t-this.candidate.at>this.time.elect)this.elect();
+        else if(t-this.lastPoll>=this.time.retry){this.poll();this.win();}
+        return;
+      }
+      const rank=Math.max(0,this.order().filter(i=>has(live,i)).indexOf(this.me));
+      if(t-this.lastLeader>=this.time.lost){
+        this.synced=false;
+        if(this.enough(live)&&t-this.lastLeader>=this.time.lost+rank*this.time.stagger){
+          this.elect();return;
+        }
+      }
+      if(elapsed>=(this.intent!=null||this.quitting||!this.synced?this.time.retry:this.time.beat))this.pulse();
+      return;
+    }
+    if(this.pending){
+      this.tryCommit();
+      if(this.pending&&elapsed>=this.time.retry)this.beat();
+      return;
+    }
+    if(this.enough(live)){
+      const quitter=indexes(this.requests&this.voters)[0];
+      if(quitter!=null&&this.voters!==bit(quitter)){
+        if(this.majority(live,this.voters&~bit(quitter)))return this.proposal('!'+quitter+'---');
+      }
+      let automated=0,waiting=false;
+      for(const i of seats){
+        if(!this.table.options[i].length||this.answers[i]!=null)continue;
+        if(!has(this.voters,i)||!this.remaining()||(has(this.relief,i)&&!has(live,i)))automated|=bit(i);
+        else waiting=true;
+      }
+      if(!waiting&&(!automated||t>=this.readyAt))
+        return this.proposal(Table.encode(this.table,this.answers,automated));
+    }
+    if(elapsed>=this.time.beat)this.beat();
+  }
+}
+const api={Match,check,defaults,indexes,bit};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJNetMatch=api;
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+// 微信游戏房间只提供成员名册和消息转发。局号和成员标记都与房间口令分开。
+const invoke=typeof module!=='undefined'?require('./tools/wechat-room-probe/probe.js').invoke:null;
+const {Match,check}=globalThis.MJNetMatch||require('./online-match.js');
+const KEY='jingmen.friends.resume.v1',VERSION='0.1.10';
+const nonce=()=>Date.now().toString(36)+Math.floor(Math.random()*0xffffffff).toString(36);
+const valid=v=>typeof v==='string'&&/^[a-z0-9]{6,22}$/.test(v);
+const mode='JM3.';
+function parse(value){
+  const parts=/^JM3\.([a-z0-9]{6,22})\.(\S{1,8192})$/.exec(String(value||'').trim());
+  if(parts)try{
+    const access=decodeURIComponent(parts[2]);
+    if(access)return {tag:parts[1],access};
+  }catch(_){}
+  throw Error('请使用本版好友房的完整 JM3. 口令');
+}
+function cached(wx){
+  try{
+    const r=wx.getStorageSync(KEY);
+    if(r&&r.v===VERSION&&valid(r.tag)&&valid(r.mine)&&check(r.state?.spec)&&
+      r.state.spec.users[r.state.me]===r.mine&&Date.now()-r.time<7200000)return r;
+  }catch(_){}
+  return null;
+}
+function decode(e){
+  let p=e?.msg??e?.res?.msg??e?.data?.msg??e;
+  try{
+    if(typeof p==='string'){
+      if(p.length>512)return;
+      p=JSON.parse(p);
+    }
+    if(p&&p.v===3&&valid(p.u)&&valid(p.tag)&&p.data&&typeof p.data.k==='string')return p;
+  }catch(_){}
+}
+function message(error,where){
+  const code=error?.errCode??error?.errno??error?.code;
+  if(error?.local)return error.message;
+  // 不把微信的原始错误、用户标识、局内消息和 accessInfo 显示在界面上。
+  return where+'未成功'+(/^-?\d{1,9}$/.test(String(code))?'（'+code+'）':'')+'，请重试';
+}
+function fail(text){const e=Error(text);e.local=true;throw e;}
+function rulesOf(r={}){
+  return {min:r.min??4,lai:r.lai??2,faGang:r.faGang!==false,stackKong:!!r.stackKong,stackBig:!!r.stackBig};
+}
+class Friends{
+  constructor(wx,paint=()=>{},{now=Date.now,manual=false,ms=9000,timing}={}){
+    this.wx=wx;this.paint=paint;this.now=now;this.manual=manual;this.ms=ms;this.timing=timing;
+    this.state='idle';this.members=[];this.match=null;this.host=-1;this.pos=-1;
+    this.busy=false;this.hidden=false;this.lost=false;this.removed=false;this.logged=false;
+    this.notice='';this.error='';this.failures=0;this.sent=0;this.received=0;
+    this.handlers=[];this.generation=0;this.change=0;this.inbox=[];
+    this.stage=null;this.ticket=null;this.locked=false;this.retryAt=0;this.retries=0;this.nextHello=0;
+    this.canResume=!!cached(wx);
+  }
+  get owner(){return this.pos>=0&&this.pos===this.host;}
+  get joined(){return this.state==='room';}
+  get ids(){return [0,1,2,3].map(i=>this.members.find(m=>m.pos===i)?.id||null);}
+  get healthy(){return this.joined&&!this.removed&&!this.lost&&!this.hidden;}
+  get invite(){return this.healthy&&this.owner&&(!this.match||this.match.done)?mode+this.tag+'.'+encodeURIComponent(this.access):'';}
+  get canStart(){return this.healthy&&this.owner&&!this.busy&&!this.stage&&!this.locked&&
+    this.members.length>=2&&(!this.match||this.match.done);}
+  update(force=false){
+    const m=this.match;
+    const key=[this.state,this.pos,this.host,this.ids.join(','),this.busy,this.notice,this.error,this.lost,
+      this.removed,this.stage?.spec.id,this.stage?.votes.size,this.locked,this.canResume,this.cacheFailed,
+      m?.spec.id,m?.rev,m?.term,m?.leader,m?.intent,m?.live(),m?.synced,m?.quitting,!!m?.pending,
+      m?.fault,m&&!m.done?Math.ceil(m.remaining()/1000):0].join('|');
+    if(force||key!==this.painted){this.painted=key;this.paint(this);}
+  }
+  async api(name,data){
+    const stamp=this.generation;
+    const res=await invoke(this.server,name,data,this.ms);
+    if(stamp!==this.generation)fail('已离开原房间');
+    return res?.data||{};
+  }
+  listen(name,handler){
+    const on=this.server['on'+name];
+    if(typeof on!=='function')return;
+    const stamp=this.generation;
+    const fn=e=>{if(stamp===this.generation)handler(e);};
+    on.call(this.server,fn);this.handlers.push([name,fn]);
+  }
+  bindMessages(){
+    const old=this.broadcast,stamp=this.generation;
+    if(old)try{this.server.offBroadcast?.(old);}catch(_){}
+    if(typeof this.server.onBroadcast!=='function')fail('当前微信未提供房间消息接口');
+    const fn=e=>{
+      if(this.broadcast!==fn||stamp!==this.generation||!this.healthy)return;
+      const p=decode(e);
+      if(!p||p.tag!==this.tag||p.u===this.mine||this.inbox.length>=180)return;
+      // 避免在微信的原生接收回调中重入广播接口。
+      this.inbox.push(p);
+    };
+    this.broadcast=fn;this.server.onBroadcast(fn);
+  }
+  attach(){
+    this.bindMessages();
+    this.listen('RoomInfoChange',e=>{
+      if(!this.joined||this.removed)return;
+      const body=e?.res||e,info=body?.roomInfo||body;
+      if(info?.roomExtInfo&&info.roomExtInfo!==mode+this.tag)return;
+      if(Number(info?.roomState)===4)return this.interrupt('房间已解散',true);
+      if(this.lost||this.busy){this.needRoster=true;return;}
+      try{this.roster(info);this.update();}
+      catch(_){this.needRoster=true;}
+    });
+    this.listen('Disconnect',()=>this.interrupt('连接中断，正在重连…'));
+    this.listen('Logout',()=>{this.logged=false;this.interrupt('正在重新登录微信…');});
+    this.listen('BeKickedOut',()=>this.interrupt('已被移出房间',true));
+  }
+  roster(info){
+    if(Number(info?.roomState)===4)fail('房间已解散');
+    if(info?.roomExtInfo!==mode+this.tag||Number(info.maxMemberNum)!==4||
+        !Array.isArray(info.memberList))fail('无法核对原房间');
+    const members=info.memberList.map(m=>({
+      pos:m.posNum,id:m.memberExtInfo,owner:Number(m.role)===1,client:m.clientId
+    })).sort((a,b)=>a.pos-b.pos);
+    if(members.some((m,i)=>!valid(m.id)||!Number.isInteger(m.pos)||m.pos<0||m.pos>3||
+        (i&&members[i-1].pos===m.pos))||new Set(members.map(m=>m.id)).size!==members.length)
+      fail('成员标记或座位异常，请重新入房');
+    const self=members.find(m=>m.id===this.mine);
+    if(!self||self.client!=null&&this.client!=null&&String(self.client)!==String(this.client))
+      fail('本机身份不匹配，无法认领座位');
+    const hosts=members.filter(m=>m.owner);
+    if(hosts.length!==1)fail('房主正在交接，请稍后重试');
+    this.pos=self.pos;this.host=hosts[0].pos;this.members=members;
+    if(this.stage&&!this.matches(this.stage.spec)){
+      this.stage=null;this.notice='成员已变化，请重新开局';
+    }
+  }
+  matches(spec){
+    return check(spec)&&spec.host===this.host&&this.ids.every((id,i)=>id===spec.users[i]);
+  }
+  async open(invite,restore=false){
+    if(this.busy||this.state!=='idle')return;
+    let data,saved;
+    try{
+      if(restore){
+        saved=cached(this.wx);
+        if(!saved)fail('没有可恢复的联机牌局');
+      }else if(invite!==undefined)data=parse(invite);
+    }catch(e){this.error=e.message;this.update();return;}
+    this.generation++;this.state='opening';this.busy=true;this.error='';this.notice='正在连接微信游戏服务…';
+    this.mine=saved?.mine||nonce();this.tag=saved?.tag||data?.tag||nonce();
+    this.access=data?.access;this.client=null;this.removed=this.lost=this.locked=false;
+    this.exitAt=null;this.handedOff=false;this.cacheFailed=false;
+    this.failures=this.retries=this.sent=this.received=0;
+    this.update();
+    let where='登录',admitted=false;
+    try{
+      if(typeof this.wx.getGameServerManager!=='function')fail('请用支持房间服务的微信真机打开');
+      this.server=this.wx.getGameServerManager();
+      if(typeof this.server?.ownerLeaveRoom!=='function'||typeof this.server.memberLeaveRoom!=='function'||
+        typeof this.server.broadcastInRoom!=='function')fail('当前微信缺少房间服务，请升级微信');
+      await this.api('login',null);this.logged=true;this.attach();
+      where=saved?'恢复原房间':data?'加入房间':'创建房间';this.notice='正在'+where+'…';this.update();
+      if(saved)await this.previous();
+      const result=(saved||data)?
+        await this.api('joinRoom',{accessInfo:this.access,memberExtInfo:this.mine}):
+        await this.api('createRoom',{maxMemberNum:4,needUserInfo:false,roomExtInfo:mode+this.tag,memberExtInfo:this.mine});
+      admitted=true;
+      this.client=result.clientId;
+      if(!data&&!saved)this.access=result.accessInfo;
+      if(!this.access||typeof this.access!=='string')fail('未取得有效的房间凭证');
+      where='核对房间';this.roster((await this.api('getRoomInfo',{})).roomInfo);
+      if(!saved&&!data&&!this.owner)fail('房主身份不符');
+      if(saved){
+        where='恢复联机牌桌';
+        this.match=Match.restore(saved.state,this.options(saved.state.spec));
+        if(this.match.out)fail('本局已经退出');
+      }
+      this.state='room';this.notice='';this.nextHello=0;this.nextRoster=this.now()+7000;
+      if(!this.manual)this.timer=setInterval(()=>this.tick(),120);
+      if(this.hidden)this.match?.visibility(false,false);
+    }catch(e){
+      this.error=message(e,where);this.notice='';
+      this.detach();
+      // 恢复失败时不能误销仍在进行的房间。
+      if(admitted&&!saved&&this.access){
+        try{await this.api(data?'memberLeaveRoom':'ownerLeaveRoom',{accessInfo:this.access});}catch(_){}
+      }
+      if(this.logged)try{await this.api('logout',null);}catch(_){}
+      this.logged=false;this.reset();
+    }finally{this.busy=false;this.update(true);}
+  }
+  async previous(){
+    const prev=await this.api('getLastRoomInfo',{});
+    const room=prev.roomInfo;
+    if(!prev.accessInfo||room?.roomExtInfo!==mode+this.tag||Number(room.roomState)!==1||
+        !room.memberList?.some(m=>m.memberExtInfo===this.mine)||
+        this.access&&prev.accessInfo!==this.access)fail('无法核对原房间和身份，已停止恢复');
+    this.access=prev.accessInfo;
+  }
+  interrupt(text,removed=false){
+    if(!this.joined)return;
+    this.change++;this.lost=true;this.removed=this.removed||removed;this.error=text;this.inbox=[];
+    this.retryAt=this.now()+850;this.match?.visibility(false,false);
+    if(this.removed)this.forget();
+    this.update();
+  }
+  async refresh(repair=false){
+    if(!this.joined||this.busy||this.hidden||this.removed)return;
+    const stamp=this.change;
+    this.busy=true;this.needRoster=false;
+    if(repair){
+      this.lost=true;this.inbox=[];this.match?.visibility(false,false);
+      this.notice='正在核对连接和座位…';
+    }
+    this.update();
+    let where='更新房间';
+    try{
+      if(!this.logged){
+        where='重新登录';await this.api('login',null);this.logged=true;
+        await this.previous();where='重新入房';
+        this.client=(await this.api('joinRoom',{accessInfo:this.access,memberExtInfo:this.mine})).clientId;
+      }
+      if(repair){
+        where='重连房间';await this.api('reconnect',{accessInfo:this.access});
+        this.bindMessages();
+      }
+      where='核对房间';
+      const data=await this.api('getRoomInfo',{});
+      if(stamp!==this.change)return;
+      this.roster(data.roomInfo);
+      this.lost=false;this.retries=this.failures=0;this.error=this.notice='';
+      this.nextRoster=this.now()+7000;
+      if(!this.hidden)this.match?.visibility(true);
+    }catch(e){
+      if(stamp!==this.change)return;
+      this.interrupt(message(e,where),e.local&&e.message==='房间已解散');
+      this.retryAt=this.now()+Math.min(20000,1400*2**Math.min(4,this.retries++));
+    }finally{
+      this.busy=false;this.update();
+    }
+    return this.healthy;
+  }
+  visibility(visible){
+    if(this.hidden===!visible)return;
+    if(!visible){
+      this.match?.visibility(false);
+      this.hidden=true;this.inbox=[];
+    }else{
+      this.hidden=false;
+      if(this.joined&&!this.removed){
+        this.change++;this.lost=true;this.retryAt=0;
+        return this.refresh(true);
+      }
+    }
+  }
+  transmit(data,recipients,id=''){
+    if(!this.healthy)return;
+    const peers=this.members.filter(m=>m.id!==this.mine&&(!recipients||recipients.includes(m.id)));
+    if(!peers.length)return;
+    const msg=JSON.stringify({v:3,tag:this.tag,u:this.mine,id,data});
+    if(msg.length>512){this.error='同步消息过长，请重新连接';return;}
+    const stamp=this.generation,change=this.change;
+    const args={msg};
+    if(recipients)args.toPosNumList=peers.map(m=>m.pos);
+    invoke(this.server,'broadcastInRoom',args,this.ms).then(()=>{
+      if(stamp!==this.generation||change!==this.change)return;
+      this.sent++;this.failures=0;
+    },e=>{
+      if(stamp!==this.generation||change!==this.change||!this.healthy)return;
+      if(++this.failures>=3)this.interrupt(message(e,'房间通信'));
+    });
+  }
+  options(spec){
+    return {now:this.now,timing:this.timing,
+      send:(data,to)=>this.transmit(data,to==null?spec.users:[spec.users[to]],spec.id),
+      save:record=>{
+        if(this.match?.spec.id!==spec.id)return;
+        if(this.match.out||this.match.done)return this.forget();
+        try{
+          // 只保存续局所需的紧凑操作记录，不保存房间访问凭证。
+          this.wx.setStorageSync(KEY,{v:VERSION,tag:this.tag,mine:this.mine,time:Date.now(),state:record});
+        }catch(_){
+          // 不允许以后用一份旧的投票/交接记录复活。
+          this.cacheFailed=true;this.forget();
+        }
+      }
+    };
+  }
+  forget(){
+    try{
+      const last=this.wx.getStorageSync(KEY);
+      if(last?.tag===this.tag){this.wx.removeStorageSync(KEY);this.canResume=false;}
+    }catch(_){}
+  }
+  async start(rules){
+    if(!this.canStart)return;
+    if(!await this.refresh()||!this.canStart)return;
+    const users=this.ids;
+    const previous=this.match;
+    const same=previous?.spec.users.every((id,i)=>id===users[i]);
+    const dealer=same?(previous.table.s.finish?.winner??previous.table.s.dealer):null;
+    const spec={id:nonce(),host:this.host,users,rules:rulesOf(rules),
+      seed:Math.floor(Math.random()*4294967296),dealer};
+    this.stage={spec,votes:new Set([this.mine]),at:this.now(),sent:-Infinity};
+    this.notice='等待所有真人确认连接…';this.prepare();this.update();
+  }
+  prepare(){
+    const s=this.stage;
+    if(!s||!this.owner)return;
+    this.transmit({k:'prepare',spec:s.spec},s.spec.users,s.spec.id);
+    s.sent=this.now();
+  }
+  begin(spec){
+    if(this.match&&!this.match.done)return;
+    // 完整名册只在准备时锁定。已确认的成员可能在开局前一瞬断线，
+    // 恢复时原座号已有变化，仍按已确认的成员标记和原局号回桌。
+    if(this.ticket!==spec&&!this.matches(spec))return;
+    const me=spec.users.indexOf(this.mine);
+    if(me<0)return;
+    try{
+      this.match=new Match(spec,me,this.options(spec));
+      this.stage=this.ticket=null;this.notice=this.error='';this.locked=false;
+      this.match.remember();this.match.tick();
+    }catch(_){this.stage=null;this.error='开局参数不符，请更新到同一版本';}
+  }
+  handle({u,id,data:p}){
+    const source=this.members.find(m=>m.id===u);
+    if(!source){this.needRoster=true;return;}
+    this.received++;
+    const m=this.match,stage=this.stage;
+    if(p.k==='hello'){
+      if(m&&m.spec.users.includes(u)){
+        if(this.owner||m.primary)this.transmit({k:'begin',spec:m.spec},[u],m.spec.id);
+      }else if(m&&!m.done)this.transmit({k:'locked'},[u]);
+      return;
+    }
+    if(p.k==='locked'&&!m){this.locked=true;this.notice='本局已开始，请等待下一局';return;}
+    if(p.k==='prepare'){
+      if(!source.owner||id!==p.spec?.id||m&&!m.done||m?.spec.id===id||!this.matches(p.spec))return;
+      this.ticket=p.spec;
+      this.stage={spec:p.spec,votes:new Set(),at:this.now()};
+      this.locked=false;this.notice='已确认座位，等待开局…';
+      this.transmit({k:'ready'},[u],id);return;
+    }
+    if(p.k==='ready'){
+      if(!this.owner||!stage||stage.spec.id!==id||!this.matches(stage.spec)||!stage.spec.users.includes(u))return;
+      stage.votes.add(u);
+      if(stage.votes.size===this.members.length){
+        this.transmit({k:'begin',spec:stage.spec},stage.spec.users,id);
+        this.begin(stage.spec);
+      }
+      return;
+    }
+    if(p.k==='begin'){
+      if(!this.ticket||this.ticket.id!==id||!this.ticket.users.includes(u)||m?.spec.id===id||m&&!m.done||
+        JSON.stringify(p.spec)!==JSON.stringify(this.ticket))return;
+      this.begin(this.ticket);return;
+    }
+    if(!m||id!==m.spec.id){
+      if(p.k!=='beat'||!this.ticket||this.ticket.id!==id||this.ticket.users[p.t%4]!==u)return;
+      this.begin(this.ticket);
+      if(this.match?.spec.id!==id)return;
+    }
+    const from=this.match.spec.users.indexOf(u);
+    if(m?.out&&from>=0&&p.k==='beat'&&from===p.t%4&&p.t>m.term&&p.r>=m.rev){
+      this.handedOff=true;return;
+    }
+    if(from>=0)this.match.receive(from,p);
+  }
+  tick(){
+    if(!this.joined||this.hidden||this.removed)return;
+    const now=this.now();
+    if(this.lost){
+      if(!this.busy&&now>=this.retryAt)this.refresh(true);
+      return;
+    }
+    if(!this.busy&&(this.needRoster||(!this.match||this.match.done)&&now>=this.nextRoster))this.refresh();
+    const input=this.inbox;this.inbox=[];
+    for(const p of input){
+      try{this.handle(p);}
+      catch(_){this.error='已忽略无法核对的消息';}
+    }
+    if(this.stage){
+      if(now-this.stage.at>=12500){
+        this.stage=null;this.notice='开局未确认，请所有人回到前台再试';
+      }else if(this.owner&&now-this.stage.sent>=1000)this.prepare();
+    }
+    if(!this.match||this.ticket&&!this.owner){
+      if(!this.owner&&now>=this.nextHello){
+        this.transmit({k:'hello'});this.nextHello=now+1800;
+      }
+    }
+    if(this.match){
+      try{this.match.tick();}catch(_){this.match.halt();}
+      if(this.match.out&&!this.busy&&!this.closing){
+        // 先让接任设备确认最新进度。直接退出会使名册事件抢在最后一条广播前到达，
+        // 接收方随后将无法验证刚离房的发件人。
+        const m=this.match;
+        if(this.exitAt==null)this.exitAt=now;
+        if(m.term%4!==m.me||this.handedOff||now-this.exitAt>=m.time.lost)this.leave();
+        else if(now-m.lastSent>=m.time.retry)m.beat();
+      }
+    }
+    this.update();
+  }
+  play(index,rev){
+    if(!this.healthy||!this.match?.play(index,rev))return false;
+    this.update();return true;
+  }
+  detach(){
+    this.generation++;this.change++;clearInterval(this.timer);this.timer=null;
+    if(this.broadcast)try{this.server.offBroadcast?.(this.broadcast);}catch(_){}
+    this.broadcast=null;
+    for(const [name,fn] of this.handlers)try{this.server['off'+name]?.(fn);}catch(_){}
+    this.handlers=[];this.inbox=[];
+  }
+  reset(){
+    this.server=null;this.match=this.stage=this.ticket=null;this.members=[];this.host=this.pos=-1;
+    this.logged=this.lost=this.removed=this.closing=this.needRoster=this.locked=false;
+    this.tag=this.access=this.mine=this.client=null;this.state='idle';this.canResume=!!cached(this.wx);
+  }
+  async leave(force=false){
+    if(this.busy||!this.joined||this.closing)return;
+    const m=this.match,playing=m&&!m.done&&!m.out;
+    if(!force&&playing&&!this.removed&&!m.fault&&m.resign()){
+      this.notice='正在确认离桌，随后由电脑接手…';this.update();return;
+    }
+    this.closing=this.busy=true;this.state='leaving';this.notice='正在离房…';
+    this.detach();this.update();this.error='';
+    // 不在 onHide / 断线时走离房接口。房主明确退出且有其他人时请求自动移交。
+    if(!this.removed&&this.logged){
+      const method=this.owner?'ownerLeaveRoom':'memberLeaveRoom';
+      const args={accessInfo:this.access};
+      if(this.owner&&this.members.length>1)args.assignToMinPosNum=true;
+      try{await this.api(method,args);}catch(e){this.error=message(e,'退出房间');}
+    }
+    if(this.logged)try{await this.api('logout',null);}catch(_){}
+    this.forget();this.reset();this.busy=false;
+    this.notice=this.error?'':'已退出好友房';this.update(true);
+  }
+}
+const api={Friends,parse,decode,cached,rulesOf,VERSION};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJNetRoom=api;
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+// 仅使用 MQTT 3.1.1 的清洁会话、单主题订阅、非保留 QoS 0 消息和心跳。
+// 牌桌已有确认、补发和幂等逻辑。旧连接的回调和未发送队列不能跨连接复用。
+const PUBLIC='wss://broker.emqx.io:8084/mqtt';
+const DEMO=Object.freeze({url:PUBLIC});
+const warn=text=>Object.assign(Error(text),{local:true});
+function endpoint(input){
+  if(!input||input===DEMO)return DEMO;
+  const {url,username,password}=input;
+  if(url===PUBLIC&&!username&&!password)return DEMO;
+  // 只允许用户自己填写的独立部署。口令不能指定服务器，私有账号也不能发往公共节点。
+  if(typeof url!=='string'||!/^wss:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.emqxsl\.(cn|com):8084\/mqtt$/.test(url)
+      ||url.length>180||![username,password].every(s=>typeof s==='string'&&/^[\x20-\x7e]{1,128}$/.test(s)))
+    throw warn('请检查独立实例的 WSS 地址、MQTT 用户名和密码');
+  return {url,username,password};
+}
+function combine(...parts){
+  const out=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
+  let n=0;
+  for(const p of parts){out.set(p,n);n+=p.length;}
+  return out;
+}
+function ascii(s){
+  const a=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++){
+    const c=s.charCodeAt(i);
+    if(c>127)throw warn('通信字段包含无效字符');
+    a[i]=c;
+  }
+  return a;
+}
+function field(s){
+  return combine([s.length>>8,s.length&255],ascii(s));
+}
+function packet(cmd,...parts){
+  let n=parts.reduce((n,p)=>n+p.length,0);
+  const h=[cmd];
+  do{
+    const b=n%128;n=Math.floor(n/128);
+    h.push(n?b+128:b);
+  }while(n);
+  return combine(h,...parts);
+}
+function openSocket(wx,url,handlers){
+  if(wx){
+    if(typeof wx.connectSocket!=='function')throw warn('当前微信不支持网络连接，请更新微信');
+    const task=wx.connectSocket({url,protocols:['mqtt'],success(){},fail:handlers.fail});
+    task.onOpen(handlers.open);task.onMessage(e=>handlers.message(e.data));
+    task.onError(handlers.fail);task.onClose(handlers.end);
+    return {send:data=>task.send({data,fail:handlers.fail}),close:()=>task.close({code:1000,fail(){}})};
+  }
+  const socket=new WebSocket(url,'mqtt');
+  socket.binaryType='arraybuffer';socket.onopen=handlers.open;
+  socket.onmessage=e=>handlers.message(e.data);socket.onerror=handlers.fail;socket.onclose=handlers.end;
+  return {send:data=>socket.send(data),close:()=>socket.close()};
+}
+class Channel{
+  constructor({wx,service,client,topic,onData,onLost,connect=openSocket,ms=14000}){
+    this.service=endpoint(service);this.client=client;this.wx=wx;
+    if(!/^[a-zA-Z0-9_-]{8,23}$/.test(client)||!/^jm4\/[a-zA-Z0-9_-]{20,40}$/.test(topic))
+      throw warn('无效的房间地址');
+    this.topic=field(topic);this.connect=connect;this.ms=ms;this.onData=onData;this.onLost=onLost;
+    this.queue=[];this.times=[];this.buf=new Uint8Array();this.status='new';this.sent=0;this.bytes=0;
+  }
+  open(){
+    if(this.status!=='new')throw warn('连接已使用');
+    this.status='connecting';
+    return new Promise((resolve,reject)=>{
+      this.resolve=resolve;this.reject=reject;
+      this.deadline=setTimeout(()=>this.stop('连接超时，请检查网络及服务地址'),this.ms);
+      const bad=e=>{
+        const msg=String(e?.errMsg||'');
+        const denied=/domain|域名|合法/i.test(msg);
+        this.stop(denied?'微信未放行此服务，请在公众平台配置 socket 合法域名':
+          this.wx?'网络未连接，请检查网络和微信 socket 合法域名':'网络未连接，请检查网络或稍后重试');
+      };
+      try{
+        this.socket=this.connect(this.wx,this.service.url,{
+          open:()=>{
+            if(this.status!=='connecting')return;
+            const {username,password}=this.service;
+            this.status='login';
+            this.write(packet(0x10,field('MQTT'),[4,username?194:2,0,25],field(this.client),
+              ...(username?[field(username),field(password)]:[])));
+          },
+          message:data=>this.read(data),fail:bad,end:()=>this.stop('公网连接已断开')
+        });
+        if(this.status==='closed')this.socket?.close();
+      }catch(e){this.stop(e.local?e.message:'无法打开通信连接，请检查网络与版本');}
+    });
+  }
+  write(bytes){
+    if(this.status==='closed')return;
+    try{this.socket.send(bytes.buffer);this.bytes+=bytes.length;}
+    catch(_){this.stop('网络发送中断');}
+  }
+  read(data){
+    if(this.status==='closed')return;
+    if(!(data instanceof ArrayBuffer)||data.byteLength>65536)return this.stop('中继数据格式异常');
+    const b=this.buf.length?combine(this.buf,new Uint8Array(data)):new Uint8Array(data);
+    let offset=0;
+    while(offset+1<b.length&&this.status!=='closed'){
+      let i=offset+1,len=0,mul=1,byte;
+      do{
+        if(i>=b.length){this.buf=b.slice(offset);return;}
+        byte=b[i++];len+=mul*(byte&127);mul*=128;
+        if(mul>128**3||len>16384)return this.stop('中继消息过长');
+      }while(byte&128);
+      if(i+len>b.length)break;
+      this.frame(b[offset],b.subarray(i,i+len));offset=i+len;
+    }
+    this.buf=b.slice(offset);
+  }
+  frame(cmd,p){
+    if(this.status==='login'&&cmd===32){
+      if(p.length!==2||p[0]||p[1])return this.stop(p[1]===4||p[1]===5?
+        '服务器拒绝登录，请检查 MQTT 账号权限':'中继暂不可用，请稍后重试');
+      this.status='subscribe';this.write(packet(130,[0,1],this.topic,[0]));return;
+    }
+    if(this.status==='subscribe'&&cmd===144){
+      if(p.length!==3||p[0]||p[1]!==1||p[2]!==0)return this.stop('服务器拒绝订阅此房间');
+      clearTimeout(this.deadline);this.status='ready';
+      this.keep=setInterval(()=>{
+        if(this.ping)return this.stop('中继响应超时');
+        this.ping=true;this.write(packet(192));
+      },9000);
+      this.resolve();return;
+    }
+    if(this.status!=='ready')return;
+    if(cmd===208){this.ping=false;return;}
+    // 只消费精确匹配的临时消息，拒绝保留消息和其他主题。
+    if(cmd!==48||p.length<=this.topic.length||p.length>8192||
+       this.topic.some((v,i)=>p[i]!==v))return;
+    this.onData(p.slice(this.topic.length));
+  }
+  send(data){
+    if(this.status!=='ready')return false;
+    if(data.length>7600||this.queue.length>=32){this.stop('网络拥堵，正在重新同步');return false;}
+    this.queue.push(packet(48,this.topic,data));this.flush();return this.status==='ready';
+  }
+  flush(){
+    if(this.next||this.status!=='ready')return;
+    const now=Date.now();
+    this.times=this.times.filter(t=>now-t<1050);
+    while(this.queue.length&&this.times.length<8){
+      this.times.push(now);this.sent++;this.write(this.queue.shift());
+    }
+    if(this.queue.length)this.next=setTimeout(()=>{this.next=null;this.flush();},Math.max(15,1051+this.times[0]-now));
+  }
+  stop(problem){
+    if(this.status==='closed')return;
+    const ready=this.status==='ready';
+    this.status='closed';this.queue=[];clearInterval(this.keep);clearTimeout(this.next);clearTimeout(this.deadline);
+    try{this.socket?.close();}catch(_){}
+    if(!ready)this.reject?.(warn(problem||'已取消连接'));
+    else if(problem)this.onLost(problem);
+  }
+  close(){
+    if(this.status==='ready')this.write(packet(224));
+    this.stop();
+  }
+}
+const api={Channel,endpoint,DEMO,warn,combine,ascii};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJMQTT=api;
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+// 邀请口令只用于寻找同桌、交换座位公钥。牌局和操作分别加密给已经入座的每台设备。
+// 不依赖小游戏里未必存在的 TextEncoder、atob 或 Node 内置模块。
+const nacl=typeof module!=='undefined'?require('./nacl-fast.js'):globalThis.nacl;
+const {ascii,warn,combine}=globalThis.MJMQTT||require('./online-mqtt.js');
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function encode(bytes){
+  let s='',bits=0,n=0;
+  for(const v of bytes){
+    n=(n<<8)|v;bits+=8;
+    while(bits>=6){bits-=6;s+=alphabet[(n>>>bits)&63];}
+  }
+  return bits?s+alphabet[(n<<(6-bits))&63]:s;
+}
+function decode(s,length=32){
+  if(typeof s!=='string'||s.length!==Math.ceil(length*8/6))throw Error('length');
+  const a=new Uint8Array(length);
+  let i=0,bits=0,n=0;
+  for(const c of s){
+    const k=alphabet.indexOf(c);
+    if(k<0)throw Error('encoding');
+    n=(n<<6)|k;bits+=6;
+    if(bits>=8){bits-=8;a[i++]=(n>>>bits)&255;}
+  }
+  if(encode(a)!==s)throw Error('encoding');
+  return a;
+}
+async function random(wx,n){
+  const err=warn('无法取得安全随机数，请更新微信或浏览器');
+  if(!wx){
+    try{return globalThis.crypto.getRandomValues(new Uint8Array(n));}
+    catch(_){throw err;}
+  }
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(err),5500);
+    const fail=()=>{clearTimeout(timer);reject(err);};
+    try{
+      wx.getUserCryptoManager().getRandomValues({length:n,fail,success:r=>{
+        clearTimeout(timer);
+        if(!r?.randomValues||r.randomValues.byteLength!==n)return fail();
+        resolve(new Uint8Array(r.randomValues));
+      }});
+    }catch(_){fail();}
+  });
+}
+function route(key,service){
+  const hash=nacl.hash(combine(ascii('jm4/'+service.url+'/'),key));
+  return {topic:'jm4/'+encode(hash.slice(0,18)),tag:encode(hash.slice(18,24))};
+}
+function parse(text,service){
+  const parts=/^JM4\.([a-zA-Z0-9_-]{8})\.([a-zA-Z0-9_-]{43})$/.exec(String(text||'').trim());
+  if(!parts)throw warn(/^JM3\./.test(String(text||'').trim())?'JM3 是微信专用房，请由房主创建公网互通房':'请粘贴完整的 JM4. 公网房口令');
+  try{
+    const key=decode(parts[2]);
+    if(route(key,service).tag===parts[1])return key;
+  }catch(_){}
+  throw warn('口令不完整或双方选择的中继不同');
+}
+function id(pub){
+  return Array.from(nacl.hash(decode(pub)).slice(0,10),n=>n.toString(16).padStart(2,'0')).join('');
+}
+class Seal{
+  constructor(key,service,secret,prefix){
+    this.key=key;
+    this.keys=nacl.box.keyPair.fromSecretKey(secret);
+    this.pub=encode(this.keys.publicKey);this.mine=id(this.pub);
+    const {topic,tag}=route(key,service);
+    this.topic=topic;this.invite='JM4.'+tag+'.'+encode(key);this.tag=tag;
+    this.prefix=prefix;this.client='jm4'+encode(prefix.slice(0,15));
+    this.count=0;this.seen=new Map();this.pairs=new Map();
+  }
+  nonce(){
+    if(++this.count>4294967295)throw warn('房间使用时间过长，请重新连接');
+    const n=new Uint8Array(24);n.set(this.prefix);
+    new DataView(n.buffer).setUint32(20,this.count);
+    return n;
+  }
+  pair(pub){
+    if(!this.pairs.has(pub)){
+      if(this.pairs.size>=16)this.pairs.clear();
+      this.pairs.set(pub,nacl.box.before(decode(pub),this.keys.secretKey));
+    }
+    return this.pairs.get(pub);
+  }
+  // 用独立随机前缀下的唯一挑战核对入座设备，旧的入座请求不能代领座位。
+  proof(pub,challenge){
+    const n=this.nonce();
+    return encode(combine(n,nacl.box.after(ascii('jm4-seat.'+challenge),n,this.pair(pub))));
+  }
+  confirm(pub,challenge,proof){
+    const expected=ascii('jm4-seat.'+challenge),b=decode(proof,40+expected.length);
+    const plain=nacl.box.open.after(b.subarray(24),b.subarray(0,24),this.pair(pub));
+    return !!plain&&nacl.verify(plain,expected);
+  }
+  lobby(event){
+    const n=this.nonce(),plain=ascii(JSON.stringify({...event,u:this.mine}));
+    return combine([0],n,nacl.secretbox(plain,n,this.key));
+  }
+  game(packet,me,peers){
+    const n=this.nonce(),plain=ascii(JSON.stringify({...packet,u:this.mine}));
+    let h=128|(me<<4);
+    const boxes=peers.map(m=>{
+      h|=1<<m.pos;
+      return nacl.box.after(plain,n,this.pair(m.pub));
+    });
+    return combine([h],n,...boxes);
+  }
+  read(bytes,me,members){
+    try{
+      if(bytes.length<43||bytes.length>7600)return;
+      const h=bytes[0],n=bytes.subarray(1,25),sender=encode(n.subarray(0,20));
+      const seq=new DataView(n.buffer,n.byteOffset,24).getUint32(20);
+      if(sender===encode(this.prefix)||(this.seen.get(sender)||0)>=seq)return;
+      let plain,source;
+      if(!h)plain=nacl.secretbox.open(bytes.subarray(25),n,this.key);
+      else{
+        if((h&192)!==128||me<0||!(h&(1<<me)))return;
+        const from=(h>>4)&3;
+        source=members.find(m=>m.pos===from);
+        if(!source||from===me||h&(1<<from))return;
+        const target=[0,1,2,3].filter(i=>h&(1<<i)),size=(bytes.length-25)/target.length;
+        if(!Number.isInteger(size)||size<17)return;
+        const offset=25+size*target.indexOf(me);
+        plain=nacl.box.open.after(bytes.subarray(offset,offset+size),n,this.pair(source.pub));
+      }
+      if(!plain)return;
+      const item=JSON.parse(String.fromCharCode(...plain));
+      if(!item||item.u===this.mine||!/^[a-f0-9]{20}$/.test(item.u))return;
+      if(h?source.id!==item.u||typeof item.data?.k!=='string':typeof item.a!=='string')return;
+      if(this.seen.size>=128&&!this.seen.has(sender))this.seen.delete(this.seen.keys().next().value);
+      this.seen.set(sender,seq);
+      return h?{game:item}:{lobby:item};
+    }catch(_){return;}
+  }
+}
+const api={Seal,encode,decode,random,parse,id};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJSeal=api;
+})();
+
+</script>
+  <script>
+(function(){
+'use strict';
+const {Friends}=globalThis.MJNetRoom||require('./online-room.js');
+const {Match,check}=globalThis.MJNetMatch||require('./online-match.js');
+const {Channel,endpoint,warn,DEMO}=globalThis.MJMQTT||require('./online-mqtt.js');
+const {Seal,encode,decode,random,parse,id}=globalThis.MJSeal||require('./online-seal.js');
+const KEY='jingmen.internet.resume.v1';
+const tabStore={
+  getStorageSync:k=>JSON.parse(sessionStorage.getItem(k)),
+  setStorageSync:(k,v)=>sessionStorage.setItem(k,JSON.stringify(v)),
+  removeStorageSync:k=>sessionStorage.removeItem(k)
+};
+function cached(store,service){
+  try{
+    const entry=store.getStorageSync(KEY);
+    if(!entry)return;
+    if(!(entry.time<=Date.now()&&entry.time>Date.now()-7200000)){store.removeStorageSync(KEY);return;}
+    if(check(entry.state?.spec)&&entry.url===service.url&&entry.state.spec.users[entry.state.me]===entry.mine)return entry;
+  }catch(_){}
+}
+function roster(pubs,host,mine){
+  if(!Array.isArray(pubs)||pubs.length!==4||!Number.isInteger(host)||!pubs[host])throw Error();
+  const list=pubs.map((pub,pos)=>pub===null?null:{pos,id:id(pub),pub,owner:pos===host}).filter(Boolean);
+  if(new Set(list.map(m=>m.id)).size!==list.length||!list.some(m=>m.id===mine))throw Error();
+  return list;
+}
+const message=e=>e?.local?e.message:'未能核对房间信息，请重新加入';
+// 复用好友房的开局握手、规则、主控交接和补发。公网传输只负责发现同桌、核对身份、转发消息。
+class Internet extends Friends{
+  constructor(wx,paint,options={}){
+    const store=options.store||wx||tabStore;
+    super(store,paint,options);
+    this.internet=true;this.platform=wx;this.service=endpoint(options.service);
+    this.channel=options.channel||(o=>new Channel(o));
+    this.wait=options.wait||14500;this.canResume=!!cached(store,this.service);
+  }
+  get demo(){return this.service===DEMO;}
+  get invite(){return this.healthy&&this.owner&&!this.stage&&!this.match?this.seal.invite:'';}
+  get pubs(){return [0,1,2,3].map(i=>this.members.find(m=>m.pos===i)?.pub||null);}
+  get canStart(){return super.canStart&&this.members.every(m=>m.id===this.mine||this.now()-this.last.get(m.id)<12500);}
+  configure(input){
+    if(this.state!=='idle')return;
+    this.service=endpoint(input);
+    this.canResume=!!cached(this.wx,this.service);this.error=this.notice='';this.update(true);
+  }
+  setMembers(pubs,host){
+    const list=roster(pubs,host,this.mine);
+    this.members=list;this.host=host;this.pos=list.find(m=>m.id===this.mine).pos;
+    for(const m of list)if(!this.last.has(m.id))this.last.set(m.id,this.now());
+    for(const k of this.last.keys())if(!list.some(m=>m.id===k))this.last.delete(k);
+    if(this.stage&&!this.matches(this.stage.spec)){
+      this.stage=this.ticket=null;this.notice='成员已变化，请重新开局';
+    }
+  }
+  async open(invite,restore=false){
+    if(this.busy||this.state!=='idle')return;
+    let saved,key;
+    try{
+      const old=cached(this.wx,this.service);
+      if(restore&&!old)throw warn('没有可恢复的公网牌桌');
+      saved=restore?old:null;
+      const token=saved?.access??invite;
+      key=token!==undefined?parse(token,this.service):null;
+      if(!restore&&key&&old?.access===String(invite).trim())throw warn('你在这桌已有座位，请点回到原牌桌');
+    }catch(e){this.error=message(e);this.notice='';this.update(true);return;}
+    const stamp=++this.generation;
+    this.state='opening';this.busy=true;this.error='';this.notice='正在连接公网房…';
+    this.removed=this.lost=this.closing=this.locked=this.cacheFailed=this.handedOff=false;
+    this.exitAt=null;this.retries=this.sent=this.received=0;
+    this.pendingSeats=new Map();this.last=new Map();this.serial=0;this.nextList=0;this.finished='';
+    this.update(true);
+    try{
+      const entropy=await random(this.platform,84);
+      if(stamp!==this.generation)return;
+      const seal=this.seal=new Seal(key||entropy.slice(0,32),this.service,
+        saved?decode(saved.secret):entropy.slice(32,64),entropy.slice(64));
+      this.mine=seal.mine;this.tag=seal.tag;
+      if(saved){
+        this.setMembers(saved.pubs,saved.host);
+        if(this.mine!==saved.mine||this.pos!==saved.state.me||!this.ids.every((u,i)=>u===saved.state.spec.users[i]))
+          throw warn('原牌桌座位不符，已停止恢复');
+        this.match=Match.restore(saved.state,this.options(saved.state.spec));
+        if(this.match.out||this.match.done)throw warn('本局已经结束或离开');
+      }else if(!key)this.setMembers([seal.pub,null,null,null],0);
+      await this.connect();
+      if(stamp!==this.generation)return;
+      if(key&&!saved){
+        this.notice='正在向房主申请座位…';this.update();
+        await this.admission();
+      }
+      if(stamp!==this.generation)return;
+      this.state='room';this.notice='';this.nextHello=0;this.nextRoster=Infinity;
+      if(!this.manual)this.timer=setInterval(()=>this.tick(),120);
+      if(this.hidden)this.match?.visibility(false,false);
+      else this.match?.tick();
+    }catch(e){
+      if(stamp!==this.generation)return;
+      this.error=message(e);this.notice='';this.reset();
+    }finally{
+      if(stamp===this.generation){this.busy=false;this.update(true);}
+    }
+  }
+  async connect(){
+    this.pipe?.close();
+    const pipe=this.pipe=this.channel({
+      wx:this.platform,service:this.service,client:this.seal.client,topic:this.seal.topic,
+      onData:bytes=>{if(this.pipe===pipe&&!this.hidden)this.read(bytes);},
+      onLost:problem=>{
+        if(this.pipe!==pipe)return;
+        if(this.request)this.request.finish(warn(problem));
+        else if(this.state!=='opening')this.interrupt(problem+'，正在重连…');
+      }
+    });
+    await pipe.open();
+    if(this.pipe!==pipe)throw warn('已取消连接');
+  }
+  admission(){
+    return new Promise((resolve,reject)=>{
+      const ask=()=>this.lobby({a:'hi',pub:this.seal.pub,r:this.seal.client});
+      const timer=setInterval(ask,2000);
+      const fail=setTimeout(()=>this.request?.finish(warn('房主未响应，请确认同桌使用相同中继且房间仍在前台')),this.wait);
+      this.request={finish:e=>{
+        clearTimeout(fail);clearInterval(timer);this.request=null;
+        e?reject(e):resolve();
+      }};
+      ask();
+    });
+  }
+  lobby(p){
+    if(this.pipe?.send(this.seal.lobby(p)))this.sent++;
+  }
+  hostMessage(p){
+    const r=p.r;
+    if(typeof r!=='string'||!/^jm4[A-Za-z0-9_-]{20}$/.test(r))return;
+    if(p.a==='hi'&&this.owner&&this.healthy){
+      if(id(p.pub)!==p.u)return;
+      const current=this.members.find(m=>m.id===p.u);
+      const deny=why=>this.lobby({a:'no',r,why});
+      if(this.match||this.stage)return deny('playing');
+      if(this.members.length===4&&!current)return deny('full');
+      if(this.pendingSeats.size>=12&&!this.pendingSeats.has(r))return;
+      const challenge=encode(this.seal.nonce());
+      this.pendingSeats.set(r,{u:p.u,pub:p.pub,challenge,time:this.now()});
+      this.lobby({a:'ask',r,pub:this.seal.pub,challenge});return;
+    }
+    if(p.a==='proof'&&this.owner&&this.healthy&&!this.match&&!this.stage){
+      const pending=this.pendingSeats.get(r);
+      if(!pending||pending.u!==p.u||this.now()-pending.time>=9000||
+          !this.seal.confirm(pending.pub,pending.challenge,p.proof))return;
+      this.pendingSeats.delete(r);
+      const pubs=this.pubs;
+      if(!pubs.includes(pending.pub)){
+        const next=pubs.indexOf(null);
+        if(next<0)return this.lobby({a:'no',r,why:'full'});
+        pubs[next]=pending.pub;this.setMembers(pubs,this.pos);
+      }
+      this.last.set(p.u,this.now());
+      this.lobby({a:'seat',r,pubs,host:this.pos,serial:++this.serial});
+      this.list();this.update();return;
+    }
+    const q=this.request;
+    if(!q||r!==this.seal.client)return;
+    if(p.a==='no')return q.finish(Object.assign(warn(p.why==='full'?'房间已满，最多四人':'本局已锁定座位，请等朋友重新建房'),{denied:true}));
+    if(p.a==='ask'&&id(p.pub)===p.u&&typeof p.challenge==='string'&&p.challenge.length===32){
+      q.host=p.u;
+      this.lobby({a:'proof',r,proof:this.seal.proof(p.pub,p.challenge)});return;
+    }
+    if(p.a==='seat'&&p.u===q.host&&id(p.pubs[p.host])===p.u&&Number.isSafeInteger(p.serial)){
+      this.setMembers(p.pubs,p.host);this.serial=p.serial;q.finish();
+    }
+  }
+  read(bytes){
+    const now=this.now();
+    if(!(this.gate>now)){this.gate=now+1000;this.count=0;}
+    if(++this.count>90)return;
+    const p=this.seal.read(bytes,this.pos,this.members);
+    if(!p)return;
+    try{
+      if(p.lobby)this.hostMessage(p.lobby);
+      else if(this.healthy&&this.inbox.length<180)this.inbox.push(p.game);
+    }catch(_){/* 不让无效的入座请求中断现有牌局。 */}
+  }
+  transmit(data,recipients,id=''){
+    if(!this.healthy)return;
+    const peers=this.members.filter(m=>m.id!==this.mine&&(!recipients||recipients.includes(m.id)));
+    if(!peers.length)return;
+    const msg=this.seal.game({data,id},this.pos,peers);
+    if(this.pipe.send(msg))this.sent++;
+  }
+  list(){
+    this.nextList=this.now()+4200;
+    this.transmit({k:'net.list',pubs:this.pubs,host:this.host,serial:++this.serial});
+  }
+  handle(packet){
+    const {u,data:p}=packet,source=this.members.find(m=>m.id===u);
+    if(!source)return;
+    this.last.set(u,this.now());
+    const lobby=!this.match||this.match.done;
+    if(p.k==='net.list'||p.k==='net.pass'){
+      if(!lobby||!source.owner||!Number.isSafeInteger(p.serial)||p.serial<=this.serial)return;
+      if(p.k==='net.list'&&p.host!==this.host)return;
+      if(!Array.isArray(p.pubs)||p.pubs.length!==4)return;
+      if(!p.pubs.includes(this.seal.pub))return this.interrupt('座位已释放，请退出后重新加入',true);
+      this.setMembers(p.pubs,p.host);this.serial=p.serial;
+      if(this.owner)this.list();
+      else this.transmit({k:'net.live'},[this.ids[this.host]]);
+      this.error='';return;
+    }
+    if(p.k==='net.live')return;
+    if(p.k==='net.bye'){
+      if(lobby&&this.owner){
+        const pubs=this.pubs;pubs[source.pos]=null;this.setMembers(pubs,this.host);this.list();
+      }
+      return;
+    }
+    super.handle(packet);
+  }
+  begin(spec){
+    super.begin(spec);
+    if(this.match?.spec.id===spec.id){
+      this.finished='';this.exitAt=null;this.handedOff=false;this.pendingSeats.clear();
+    }
+  }
+  tick(){
+    super.tick();
+    if(!this.healthy)return;
+    const now=this.now(),m=this.match;
+    // 对局中以已确认的退出记录为准。短暂掉线绝不能把原座位让给新人。
+    if(m&&!m.done)return;
+    if(m&&this.finished!==m.spec.id){
+      this.finished=m.spec.id;
+      const pubs=this.pubs.map((p,i)=>m.left&(1<<i)?null:p);
+      const host=pubs[m.leader]?m.leader:pubs[this.host]?this.host:pubs.findIndex(Boolean);
+      this.setMembers(pubs,host);
+      for(const p of this.members)this.last.set(p.id,now);
+      this.nextList=0;
+    }
+    for(const [r,c] of this.pendingSeats)if(now-c.time>9500)this.pendingSeats.delete(r);
+    if(this.owner){
+      const pubs=this.pubs;
+      for(const p of this.members){
+        if(p.id!==this.mine&&now-this.last.get(p.id)>23000)pubs[p.pos]=null;
+      }
+      if(pubs.filter(Boolean).length<this.members.length){this.setMembers(pubs,this.host);this.nextList=0;}
+      if(now>=this.nextList)this.list();
+    }else if(now-this.last.get(this.ids[this.host])>15500){
+      this.error='暂时收不到房主的消息，请让房主回到前台或重新建房';
+    }
+    this.update();
+  }
+  options(spec){
+    const options=super.options(spec);
+    options.save=state=>{
+      if(this.match?.spec.id!==spec.id)return;
+      if(this.match.done||this.match.out)return this.forget();
+      if(this.cacheFailed)return;
+      try{
+        // 恢复只能发生在本机。网页使用标签页会话，微信使用独立键；不保存中继账号。
+        this.wx.setStorageSync(KEY,{time:Date.now(),url:this.service.url,access:this.seal.invite,
+          mine:this.mine,secret:encode(this.seal.keys.secretKey),pubs:this.pubs,host:this.host,state});
+      }catch(_){this.cacheFailed=true;this.forget();}
+    };
+    return options;
+  }
+  forget(){
+    try{
+      if(this.wx.getStorageSync(KEY)?.mine===this.mine)this.wx.removeStorageSync(KEY);
+    }catch(_){}
+    this.canResume=false;
+  }
+  async refresh(repair=false){
+    if(!this.joined||this.busy||this.hidden||this.removed)return false;
+    this.needRoster=false;
+    if(!repair&&!this.lost){
+      if(this.owner&&(!this.match||this.match.done))this.list();
+      return this.healthy;
+    }
+    const stamp=++this.change;
+    this.busy=this.lost=true;this.inbox=[];this.match?.visibility(false,false);
+    this.notice='正在恢复公网连接…';this.error='';this.update();
+    try{
+      await this.connect();
+      if(stamp!==this.change)return false;
+      // 仅等待厅会回收长期失联的空座。重新核验同一设备，不能按过期名册直接开局。
+      if(!this.owner&&!this.match&&!this.ticket&&this.now()-this.last.get(this.ids[this.host])>15000){
+        await this.admission();
+        if(stamp!==this.change)return false;
+      }
+      this.lost=false;this.retries=0;this.error=this.notice='';this.nextList=0;this.nextHello=0;
+      if(!this.hidden)this.match?.visibility(true);
+    }catch(e){
+      if(stamp!==this.change)return false;
+      this.interrupt(message(e),!!e.denied);this.notice='';
+      this.retryAt=this.now()+Math.min(20000,1500*2**Math.min(4,this.retries++));
+    }finally{this.busy=false;this.update();}
+    return this.healthy;
+  }
+  reset(){
+    this.request?.finish(warn('已取消连接'));
+    this.pipe?.close();this.pipe=null;this.seal=null;this.pendingSeats?.clear();
+    super.detach();super.reset();
+    this.busy=false;this.canResume=!!cached(this.wx,this.service);
+  }
+  cancel(){
+    if(this.state!=='opening')return;
+    this.reset();this.error=this.notice='';this.update(true);
+  }
+  async leave(force=false){
+    if(this.busy||!this.joined||this.closing)return;
+    const m=this.match;
+    if(!force&&m&&!m.done&&!m.out&&!this.removed&&!m.fault&&m.resign()){
+      this.notice='正在确认离桌，随后由电脑接手…';this.update();return;
+    }
+    this.closing=true;
+    if(this.healthy&&(!m||m.done)&&this.members.length>1){
+      if(this.owner){
+        const pubs=this.pubs;pubs[this.pos]=null;
+        this.transmit({k:'net.pass',pubs,host:pubs.findIndex(Boolean),serial:++this.serial});
+      }else this.transmit({k:'net.bye'});
+    }
+    this.forget();this.reset();this.error='';this.notice='已退出公网房';this.update(true);
+  }
+}
+const api={Internet,cached,KEY};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else globalThis.MJInternet=api;
+})();
+
+</script>
+  <script>
 // 听牌时的另一条路。看自己的手牌和公开牌，绝不取牌山顺序或他家暗手。
 (function(){
   'use strict';
@@ -4640,6 +8697,7 @@ button.picktile[data-waits]:hover:after,.waitingPeek .turnline{visibility:hidden
     target:'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     wall:'M2 7h20v12H2z M2 13h20 M9 7v12 M15 7v12 M5 4h14',
     table:'M5 4h10v14H5z M9 8h2m-1 0v5 M8 21h11V7',
+    friends:'M13 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M11.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 4a3.5 3.5 0 0 1 0 6.5 M17 13a5 5 0 0 1 5 5v2',
     school:'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7',
     calc:'M6 2.5h12q2 0 2 2v15q0 2-2 2H6q-2 0-2-2v-15q0-2 2-2 M8 7h8 M8 12h.2 M12 12h.2 M16 12h.2 M8 16.5h.2 M12 16.5h.2 M16 16.5h.2',
     history:'M3 4v6h6 M3.3 10A9 9 0 1 1 5 18 M12 7v5l3.5 2',
@@ -7807,7 +11865,7 @@ globalThis.MJCuts=[
 </script>
   <script>
 // 由 tools/release.cjs 生成。只用于识别软件更新。
-globalThis.MJRelease='0.1.5-e5b9e14f74da3c8c';
+globalThis.MJRelease='0.1.10-51f9ef45b16f0203';
 if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelease;
 
 </script>
@@ -8028,6 +12086,303 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
 </script>
   <script>
 (function(){
+'use strict';
+const {icon,tile,avatar,name}=MJArt;
+const esc=MJRecords.esc,seat=i=>(i+1)+' 号',signed=n=>n>0?'+'+n:String(n);
+const button=(cmd,title,style='',disabled=false)=>`<button data-net="${cmd}" class="${style}" ${disabled?'disabled':''}>${title}</button>`;
+const zebra=(l,r)=>`<div class="netRow"><span>${l}</span><b>${r}</b></div>`;
+const description=r=>r.min+' 番起胡 · 赖子杠 '+r.lai+' 番 · '+(r.faGang?'中发可杠':'红中可杠');
+class InternetPage{
+  constructor({db,methods,verbs,sound,notify,changed}){
+    this.db=db;this.methods=methods;this.verbs=verbs;this.sound=sound;this.notify=notify;this.changed=changed;
+    this.dialog=document.getElementById('netDialog');
+    this.link=new MJInternet.Internet(null,()=>this.refresh());
+    this.panel='';this.frame=null;this.key='';this.input='';
+    this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.back();});
+    this.dialog.addEventListener('keydown',e=>{
+      if(e.key!=='Enter'||e.isComposing||e.target.id!=='netToken')return;
+      e.preventDefault();this.command('join');
+    });
+    // 普通标签页切换仍可收取他人的投票。文档真正挂起时，先交出主控再断开。
+    const suspend=()=>{
+      const f=this.link;
+      if(f.state==='opening')f.cancel();
+      if(f.joined){f.visibility(false);f.pipe?.close();}
+    };
+    const resume=()=>this.link.visibility(true);
+    window.addEventListener('pagehide',suspend);
+    window.addEventListener('pageshow',resume);
+    document.addEventListener('freeze',suspend);
+    document.addEventListener('resume',resume);
+    window.addEventListener('online',()=>{if(this.link.lost)this.link.refresh(true);});
+  }
+  get choices(){
+    const f=this.link,m=f.match;
+    return f.healthy&&m?.canPlay()?m.table.options[m.me]:[];
+  }
+  get names(){
+    const m=this.link.match;
+    return [0,1,2,3].map(i=>this.label((m.me+i)%4));
+  }
+  label(i){
+    const m=this.link.match;
+    if(!m.spec.users[i])return 'AI '+(i+1);
+    if(m.left&(1<<i))return 'AI 托管';
+    if(i===m.me)return '我';
+    return seat(i);
+  }
+  play(i){
+    if(i<0||!this.link.play(i,this.rev))this.notify('本步已结束，正在同步牌桌');
+  }
+  refresh(){
+    const f=this.link,m=f.match;
+    if(!m){
+      if(this.frame){this.key='';this.frame=null;this.id='';this.changed(null,null,true);}
+      if(!f.joined)this.show('home');
+      else if(this.panel!=='exit')this.show('room');
+      return;
+    }
+    const start=this.id!==m.spec.id;
+    const next=start||this.rev!==m.rev;
+    const old=start?null:this.frame;
+    const shift=next&&!start&&m.rev===this.rev+1&&m.log.at(-5)!=='!';
+    if(next){
+      this.frame=MJNetTable.screen(m.table.s,m.me);
+      if(start){this.input='';this.sound('wall');this.automated=0;this.hide();}
+      else if(shift&&f.healthy){
+        const e=m.table.events.find(e=>!['draw','replace','pass'].includes(e.type))||m.table.events.at(-1);
+        if(e)this.sound(e.type,(e.seat+4-m.me)%4,this.frame.finish?.method,e.type==='discard'?e.tile:undefined);
+      }
+      this.id=m.spec.id;this.rev=m.rev;
+    }
+    const key=[this.id,m.rev,m.term,m.leader,m.live(),m.intent,!!m.pending,m.synced,!!this.choices.length,
+      m.quitting,m.fault,f.healthy,f.removed,f.lost].join('/');
+    if(this.key!==key){
+      this.key=key;
+      this.changed(this.frame,shift?old:null,next||!this.choices.length);
+    }
+    const clock=document.getElementById('netClock');
+    if(clock){clock.textContent=this.clock();clock.classList.toggle('urgent',!m.done&&m.remaining()<4500);}
+    if(next&&m.done)this.show('result');
+    else if(this.panel==='menu'||this.panel==='result')this.show(this.panel);
+    if(m.automated[m.me]>this.automated&&!m.done&&m.synced){
+      this.automated=m.automated[m.me];this.notify('已托管 '+this.automated+' 次，可继续操作');
+    }
+  }
+  hide(){
+    this.panel='';
+    if(this.dialog.open)this.dialog.close();
+    this.dialog.replaceChildren();
+  }
+  back(){
+    const f=this.link;
+    if(f.state==='opening')return f.cancel();
+    if(this.panel==='service')return this.show('home');
+    if(this.panel==='exit')return this.show(f.match?(f.match.done?'result':'menu'):'room');
+    if(f.joined&&!f.match)return this.show('exit');
+    this.hide();
+  }
+  note(){
+    const f=this.link,s=f.error||f.match?.fault||f.notice||(f.cacheFailed?'当前浏览器无法保存回桌记录，请勿刷新。':'');
+    return s?`<p class="netNote ${f.error||f.match?.fault?'bad':''}" role="status">${esc(s)}</p>`:'';
+  }
+  show(panel){
+    const f=this.link,m=f.match,d=this.dialog,previous=this.panel;
+    const same=previous===panel;
+    const focus=d.querySelector(':focus')?.dataset.net,top=same?d.scrollTop:0;
+    this.panel=panel;
+    const titles={home:'好友联机',room:f.owner?'邀请好友入座':'等待开局',service:'选择中继',menu:'联机牌桌',
+      exit:m&&!m.done?'确认离桌？':'离开房间？',result:'本局结算'};
+    const status=f.demo?'公共测试':'独立中继';
+    const close=panel==='room'?'离开房间':f.state==='opening'?'取消连接':'关闭';
+    d.dataset.panel=panel;
+    d.innerHTML=`<header class="netHead">
+      <div><small>荆楚牌社　·　${status}</small><h2 id="netTitle">${titles[panel]}</h2></div>
+      <button data-net="back" aria-label="${close}" title="${close}">${icon('close',22)}</button>
+    </header><section class="netBody">${this.note()}${this[panel]()}</section>`;
+    if(!d.open)d.showModal();
+    if(panel==='room'&&f.invite&&f.members.length<4)this.qr(f.invite);
+    const input=d.querySelector('#netToken');
+    if(input)input.value=this.input;
+    if(same&&focus)d.querySelector('[data-net="'+focus+'"]')?.focus({preventScroll:true});
+    d.scrollTop=top;
+  }
+  home(){
+    const f=this.link;
+    if(f.busy)return `<div class="netWait"><i></i>正在核对服务和房间</div>${button('back','取消连接','secondary')}`;
+    return `<div class="netLead">
+      <span class="netBadge">${icon('friends',28)}</span>
+      <div><b>网页和微信，二至四人同桌</b><p>房主定桌规，空位由 AI 补齐。每步限时 15 秒。</p></div></div>
+      ${f.canResume?button('resume',icon('refresh',18)+' 回到原牌桌','primary'):''}
+      ${button('create','创建公网房 '+icon('next',18),f.canResume?'secondary':'primary')}
+      <div class="netOr"><span>我有房间口令</span></div>
+      <div class="netJoin"><input id="netToken" aria-label="公网房口令" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="110" placeholder="粘贴 JM4. 开头的口令">
+      ${button('join','加入','primary')}</div>
+      <p class="netFine">微信玩家请在「好友联机」里选「网页互通房」。仅邀请互信好友，每台设备均备份牌局。</p>
+      <button class="netSwitch" data-net="service">${icon('settings',16)} ${f.demo?'EMQX 公共测试中继 · 不保证可用':'已选择独立中继，仅本页使用'} ${icon('next',15)}</button>`;
+  }
+  service(){
+    const f=this.link;
+    return `<p>公共测试无需注册，适合联测。独立实例需要每位玩家填写各自的 MQTT 连接账号。</p>
+      <label>EMQX Serverless 连接地址<input id="netURL" spellcheck="false" autocomplete="off" placeholder="wss://…emqxsl.cn:8084/mqtt" value="${f.demo?'':esc(f.service.url)}"></label>
+      <label>MQTT 用户名<input id="netUser" autocomplete="off" maxlength="128"></label>
+      <label>MQTT 密码<input id="netPass" type="password" autocomplete="off" maxlength="128"></label>
+      <p class="netFine">请勿填写控制台登录密码。账号信息仅在本页内存中使用，刷新后请重新填写。请先确认实例消费上限为 0 元。</p>
+      <div id="netTip" role="status"></div>
+      <div class="netBtns">${button('demo','用公共测试','secondary')}${button('config','使用独立实例','primary')}</div>`;
+  }
+  seats(){
+    const f=this.link,m=f.match;
+    return `<div class="netSeats">${[0,1,2,3].map(i=>{
+      const user=m?m.spec.users[i]:f.ids[i],self=user===f.mine;
+      const bot=!user||m&&m.left&(1<<i);
+      const hint=bot?user?'AI 托管':'空位 · AI':m&&!m.done&&!(m.live()&(1<<i))?'暂离':
+        i===(m?m.leader:f.host)?m?'主控':'房主':'已入座';
+      return `<div class="${self?'mine':bot?'bot':''}"><span>${bot?'AI':avatar(i)}</span>
+        <b>${seat(i)}${self?' · 我':''}</b><small>${hint}</small></div>`;
+    }).join('')}</div>`;
+  }
+  room(){
+    const f=this.link,n=f.members.length;
+    return `${this.seats()}
+      ${f.invite&&n<4?`<div class="netInvite"><canvas aria-label="微信好友联机房码"></canvas>
+        <div><b>微信扫码，网页粘贴口令</b><p>在小游戏的「好友联机」中扫码。口令仅私发给同桌。</p>
+        <input id="netInvite" aria-label="房间口令" readonly value="${f.invite}">
+        ${button('copy','复制口令','secondary')}<small id="netTip" role="status"></small></div></div>`:
+        `<p>${!f.owner?'房主开局后，你会自动进入牌桌。':n===4?'已满桌，可以开局。':'等待好友确认连接。'}</p>`}
+      ${f.owner?zebra('本桌规则',description(this.db.rules)):''}
+      <div class="netBtns">${button('exit','离房','secondary',f.busy)}
+      ${f.lost?button('retry','重新连接','primary',f.busy||f.removed):
+        button('start',f.stage?'正在确认…':!f.owner?'等房主开局':n<2?'等好友入座':'开始对局','primary',!f.canStart)}</div>`;
+  }
+  qr(text){
+    const canvas=this.dialog.querySelector('canvas'),qr=MJQR(0,'M');
+    qr.addData(text,'Byte');qr.make();
+    const n=qr.getModuleCount(),scale=8;
+    canvas.width=canvas.height=(n+8)*scale;
+    const c=canvas.getContext('2d');c.fillStyle='white';c.fillRect(0,0,canvas.width,canvas.height);c.fillStyle='#071d22';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))c.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
+  }
+  menu(){
+    const f=this.link,m=f.match;
+    return this.seats()+zebra('本桌规则',description(this.frame.rules))+zebra('主控',m.leader<0?'交接中':seat(m.leader))+
+      zebra('已确认',m.rev+' 步')+zebra('本机 AI 代打',m.automated[m.me]+' 次')+
+      `<p class="netFine">查看菜单时继续计时。刷新本页后，可通过「好友联机」回到原牌桌。关闭标签页会丢失你的座位凭证。</p>
+      <div class="netBtns">${button('exit','离桌','secondary',f.busy)}${button('retry','重连','secondary',f.busy||f.removed)}
+        ${button('back','回牌桌','primary')}</div>`;
+  }
+  result(){
+    const f=this.link,m=f.match,w=this.frame.finish;
+    const title=w?this.names[w.winner]+' · '+(w.sea?'海底捞':this.methods[w.method]):'黄庄 · 本局各家不计分';
+    const player=w&&this.frame.players[w.winner];
+    const detail=w&&w.from!==w.winner?this.names[w.from]+(w.method==='rob'?' 被抢杠':' 点炮')+' · ':'';
+    return `<h3>${title}</h3>
+      <div class="netSeats">${[0,1,2,3].map(i=>{
+        const j=(i+4-m.me)%4,v=w?.delta[j]||0;
+        return `<div class="${i===m.me?'mine':''}"><b>${seat(i)}${i===m.me?' · 我':''}</b><strong class="${v<0?'minus':''}">${signed(v)}</strong></div>`;
+      }).join('')}</div>
+      ${w?`<p>${detail}${esc(w.patterns.join('、'))}${w.bao?' · '+esc(w.bao):''}</p>
+      <div class="netWin tiles">${MJTableModel.hand(player,this.frame,w.winner).map(t=>tile(t,'',this.frame.wild)).join('')}</div>
+      ${player.melds.length?`<div class="netMelds">${MJTableModel.laid(player).map(({m})=>
+        `<span class="tiles"><small>${this.verbs[m.type]}</small>${m.tiles.map(t=>tile(t)).join('')}</span>`).join('')}</div>`:''}
+      ${w.rows.map(r=>zebra(this.names[r.seat]+(r.pays?'':' · 免付'),(r.gate!=null?r.gate+' 番　':'')+signed(w.delta[r.seat])+' 分')).join('')}`:''}
+      <div class="netBtns">${button('exit','离房','secondary')}${button('back','看牌桌','secondary')}
+      ${button('start',f.stage?'确认中…':f.owner?'再来一局':'等房主','primary',!f.canStart)}</div>`;
+  }
+  get force(){
+    const f=this.link;
+    return f.removed||!!f.match?.fault||f.match?.quitting||f.lost;
+  }
+  exit(){
+    const f=this.link,playing=f.match&&!f.match.done;
+    const text=playing?this.force?'离桌尚未确认。强制退出会清除本机回桌记录，其余玩家可能需要等候。':
+      '确认后将由 AI 代打到本局结束，无法收回座位。短暂离开可保持本页打开，稍后继续。':
+      f.owner&&f.members.length===1?'你是最后一位玩家，离开后房间将关闭。':'确认离开当前房间？';
+    return `<p>${text}</p><div class="netBtns">${button('back','留下','secondary')}${button('leave',playing&&this.force?'强制退出':'确认离开','danger',f.busy)}</div>`;
+  }
+  async command(cmd){
+    const f=this.link,d=this.dialog;
+    const val=id=>d.querySelector('#'+id)?.value||'';
+    if(cmd==='back')return this.back();
+    if(cmd==='home'){f.notice=f.error=this.input='';return this.show('home');}
+    if(['exit','menu','result','service'].includes(cmd))return this.show(cmd);
+    if(cmd==='create')return f.open();
+    if(cmd==='join'){
+      this.input=val('netToken').trim();return f.open(this.input);
+    }
+    if(cmd==='resume')return f.open(undefined,true);
+    if(cmd==='start')return f.start(this.db.rules);
+    if(cmd==='retry')return f.refresh(true);
+    if(cmd==='leave'){this.hide();return f.leave(this.force);}
+    if(cmd==='demo'||cmd==='config'){
+      try{
+        f.configure(cmd==='demo'?null:{url:val('netURL').trim(),username:val('netUser'),password:val('netPass')});
+      }catch(e){d.querySelector('#netTip').textContent=e.local?e.message:'服务配置无效';}
+      return;
+    }
+    if(cmd==='copy'&&f.invite){
+      const tip=d.querySelector('#netTip'),box=d.querySelector('#netInvite');
+      try{await navigator.clipboard.writeText(f.invite);tip.textContent='已复制';}
+      catch(_){box.focus();box.select();tip.textContent='已选中，请复制';}
+    }
+  }
+  clock(){
+    const f=this.link,m=f.match;
+    if(m.done)return '结算';
+    if(!f.healthy||!m.synced||m.fault||m.primary&&!m.enough(m.live()))return '同步中';
+    if(m.quitting)return '离桌中';
+    if(m.intent!=null)return '已提交';
+    if(m.table.options.every((a,i)=>!a.length||!(m.voters&(1<<i))))return 'AI';
+    return Math.ceil(m.remaining()/1000)+' 秒';
+  }
+  prompt(interactive,selected){
+    const f=this.link,m=f.match,s=this.frame;
+    if(m.done)return s.finish?this.names[s.finish.winner]+' · '+this.methods[s.finish.method]:'黄庄';
+    if(f.removed||m.fault)return '对局暂停 · 请查看联机菜单';
+    if(!f.healthy)return '正在恢复连接…';
+    if(m.quitting)return '正在确认离桌…';
+    if(!m.synced||m.primary&&!m.enough(m.live()))return '等待同桌确认进度';
+    if(m.intent!=null||m.pending)return '已选择，等待同桌确认';
+    if(s.phase==='rob'&&this.choices.length)return '可以抢杠';
+    if(s.phase==='offer')return this.names[s.turn]+' 打出 '+name(s.last.tile);
+    if(this.choices.some(a=>a.type==='hu'))return '可以胡牌了';
+    if(interactive)return selected<0?'轮到你出牌':'再点一次确认打出';
+    if(this.choices.length)return '请选择操作';
+    return s.phase==='turn'?'等待 '+this.names[s.turn]+' 出牌':'等待同桌响应';
+  }
+  board({interactive,selected,actions,hideTray}){
+    const m=this.link.match,s=this.frame,labels=this.names;
+    const players=[0,1,2,3].map(i=>{
+      const j=(i+m.me)%4,live=m.live()&(1<<j);
+      const status=!m.spec.users[j]?'电脑':m.left&(1<<j)?'托管':live?m.leader===j?'主控':'在线':'暂离';
+      return `<button class="player p${i}${i===(this.choices.length?0:s.turn)?' active':''}" data-net="menu" data-side="${MJSeats.sides[i]}">
+        <div class="portrait">${avatar(j)}<b>${j+1}</b></div>
+        <div class="titlePlate"><strong>${labels[i]}${s.dealer===i?'<span class="banker">庄</span>':''}</strong><small>${status}</small></div></button>`;
+    }).join('');
+    return `<div class="arena"><section class="table netTable" aria-label="公网联机牌桌">
+      <div class="world"><div class="worldmarks" aria-hidden="true"></div><div class="ourRack hitarea"></div>
+        <button class="hubHit" data-net="menu" title="查看联机牌桌"></button><span class="tiletip" hidden></span></div>
+      <div class="cornerLeft"><button class="backLobby" data-net="menu">${icon('friends',17)}联机</button>
+        <span>我 · ${seat(m.me)}${s.dealer===0?'<b class="banker">庄</b>':''}</span>
+        <small>第 ${Math.ceil((s.draws||1)/4)} 巡 · ${s.rules.min} 番起胡</small></div>
+      <div class="matchPanel"><div class="skin"><span>皮</span>${tile(s.skin)}${icon('arrow',17)}<span>赖</span>${tile(s.wild)}</div>
+        <button class="ruleBadge" data-net="menu">${s.rules.faGang?'中发杠':'红中杠'} · ${s.rules.min} 番起胡 ${icon('info',13)}</button></div>
+      <div class="tabletools"><button id="netClock" data-net="${m.done?'result':'menu'}">${this.clock()}</button>
+        <button class="netSound" data-do="sound" aria-label="切换声音">${icon(this.db.sound?'sound':'mute',18)}</button>
+        <button class="full" data-do="full" aria-label="全屏">${icon('expand',18)}</button>
+        <button class="moreDesk" data-net="menu" aria-label="联机菜单">${icon('list',22)}</button></div>
+      ${players}<div class="turnline${actions&&(!hideTray||!interactive)?' asking':''}" role="status"><span>${this.prompt(interactive,selected)}</span></div>
+      ${actions}${interactive?`<button class="gold confirmCut" data-do="play" ${selected<0?'disabled':''}>出牌</button>`:''}
+      ${m.done?'<div class="controls"><div class="controlset end"><button class="gold" data-net="result">查看结算</button></div></div>':''}
+    </section></div>`;
+  }
+}
+globalThis.MJInternetPage=InternetPage;
+})();
+
+</script>
+  <script>
+(function(){
   'use strict';
   const {tile,icon,avatar,name}=MJArt, G=MJGame, Score=MJScore;
   const $=sel=>document.querySelector(sel);
@@ -8098,7 +12453,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
   const currentRecord=()=>db.games[view===3?gameIndex:0];
   const recordedStep=()=>view===3?replayPos:frames.length-1;
   let returnToNew=false,draft,helpTab=0,autoOpen=false,uiChoices=[];
-  const now=()=>frames.at(-1);
+  const now=()=>view===5?net.frame:frames.at(-1);
   function save(){
     try {localStorage.setItem(key,JSON.stringify(db));local=true;}
     catch{if(local)notify('本机存储已满或不可用，新增记录仅在本次打开中有效');local=false;}
@@ -8163,6 +12518,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     return others.map(i=>sides[i]).join('、');
   }
   function act(a){
+    if(view===5)return net.play(uiChoices.indexOf(a));
     animFrom=now();
     frames.push(G.step(now(),a));
     sound(a.type,a.seat,now().finish?.method,now().event.tile);
@@ -8212,23 +12568,27 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
             <span><b>${label}</b><small>${sub}</small></span>
             ${icon('next',27)}
           </button>
-          <button class="altEnter" data-do="new">${icon('swap',21)} 新开一局</button>
+          <div class="lobbyPair">
+            <button class="altEnter" data-do="new">${icon('swap',21)} 新开一局</button>
+            <button class="altEnter netEnter" data-net="home">${icon('friends',21)} ${net.link.canResume?'联机回桌':'好友联机'}</button>
+          </div>
         </div>
         <div class="studyLinks">
           <button data-do="cuts" class="cutEntry">${icon('target',29)}<b>何切练习</b><small>${Object.keys(db.cuts.answers).length} / ${MJCuts.length} 题</small></button>
           ${[1,2,3].map(i=>`<button data-page="${i}">
           ${icon(pages[i][0],29)}<b>${pages[i][1]}</b><small>${progress(i)}</small></button>`).join('')}</div>
       </div>
-      <div class="lobbyFoot">${icon('layers',16)} ${local?'版本更新会清空本机牌谱':'当前浏览器仅可临时保存'}<i></i>单机练习</div>
+      <div class="lobbyFoot">${icon('layers',16)} ${local?'版本更新会清空本机牌谱':'当前浏览器仅可临时保存'}<i></i>单机练习 · 公网联机</div>
     </section>`;
   }
   function render(){
     clearTimeout(timer);
-    document.body.classList.toggle('atTable',view===0||view===3);
+    document.body.classList.toggle('atTable',view===0||view===3||view===5);
     document.body.classList.toggle('inLobby',view===4);
-    if(view!==0&&view!==3)MJTable.detach();
+    if(view!==0&&view!==3&&view!==5)MJTable.detach();
     nav();
     if(view===4) lobby();
+    else if(view===5)renderOnline();
     else if(view===0) renderLive();
     else if(view===3) renderReplay();
     else renderQuiz();
@@ -8365,10 +12725,11 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     peekAt(table,el);
   }
   function mountTable(s){
-    MJTable.mount($('.world'),{s,names,verbs,active:view===0&&uiChoices.length?0:s.turn,
-      interactive:view===0&&uiChoices.some(a=>a.type==='discard'),
-      selected:view===0?selected:-1,reveal:view===3&&reveal,
-      ...prefs(),previous:animFrom,immersive:view===0&&s.phase!=='deal'&&s.phase!=='done',
+    const live=view===0||view===5;
+    MJTable.mount($('.world'),{s,names:view===5?net.names:names,verbs,active:live&&uiChoices.length?0:s.turn,
+      interactive:live&&uiChoices.some(a=>a.type==='discard'),
+      selected:live?selected:-1,reveal:view===3&&reveal,
+      ...prefs(),previous:animFrom,immersive:live&&s.phase!=='deal'&&s.phase!=='done',
       recommendations:view===0?analysisRows:[],showAdvice:db.coach,
       advised:view===0&&db.coach&&advised?.type==='discard'?advised.tile:-1,onDecorate:view===0?restorePeek:null,
       moveTime:view===3?Math.min(320,830/speed):s.event.type==='packet'?190/db.speed:dealTypes.includes(s.event.type)?410/db.speed:Math.min(305,300/db.speed)});
@@ -8619,6 +12980,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     return `<button class="switch" role="switch" aria-label="${label}" aria-checked="${checked}" data-do="${action}"><span></span></button>`;
   }
   function renderLive(){
+    if(view===5)return renderOnline();
     const s=now(),{options,auto}=G.decision(s);
     uiChoices=options;advised=null;
     if(adviceState!==s){
@@ -8635,6 +12997,14 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
       timer=setTimeout(()=>act(auto),Math.max(minDelay,wait/db.speed));
     }
     if(autoOpen) {autoOpen=false;timer=setTimeout(()=>openDialog('settle'),db.motion?730:30);}
+  }
+
+  function renderOnline(){
+    const s=net.frame;
+    uiChoices=net.choices;
+    const interactive=uiChoices.some(a=>a.type==='discard');
+    screen.innerHTML=net.board({interactive,selected,actions:reactions(interactive),hideTray});
+    mountTable(s);
   }
 
   function replayBar(s){
@@ -9618,6 +13988,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     const el=e.target.closest('button');
     if(!el||el.disabled)return;
     const d=el.dataset;
+    if(d.net)return net.command(d.net);
+    if(view===5&&d.do&&!['play','showChoices','defer','cancelTray','full','sound'].includes(d.do))return;
     if(d.do) command(d.do);
     else if(el.closest('.cutNav'))cutRoom.change(d);
     else if(el.closest('dialog[data-kind=lab]'))labClick(d);
@@ -9723,18 +14095,18 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     }
   });
   document.addEventListener('keydown',e=>{
-    if(view===3&&!replay.length||modal.open || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input,select'))return;
+    if(view===3&&!replay.length||modal.open||net.dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return;
 
     if((view===0||view===3)&&['-','+','='].includes(e.key)){
       e.preventDefault();setZoom(db.zoom+(e.key==='-'?-4:4));notify('牌桌大小 '+db.zoom+'%');return;
     }
-    if(view===0&&e.key==='Escape'&&tray){command('cancelTray');return;}
-    if(view===0&&e.key==='Escape'&&selected<0&&uiChoices.some(a=>a.type==='pass')){
+    if((view===0||view===5)&&e.key==='Escape'&&tray){command('cancelTray');return;}
+    if((view===0||view===5)&&e.key==='Escape'&&selected<0&&uiChoices.some(a=>a.type==='pass')){
       act(uiChoices.find(a=>a.type==='pass'));return;
     }
     if(view===3 && ['ArrowRight','ArrowLeft',' '].includes(e.key)){
       e.preventDefault();command(e.key===' '?'playback':e.key==='ArrowRight'?'next':'prev');
-    } else if(view===0 && uiChoices.some(o=>o.type==='discard')){
+    } else if((view===0||view===5) && uiChoices.some(o=>o.type==='discard')){
       if(e.key==='Escape'){resetPicks();render();}
       else if(e.key===' ' && selected>=0){e.preventDefault();play();}
       else if(['ArrowLeft','ArrowRight'].includes(e.key)){
@@ -9747,6 +14119,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MJRelea
     }
   });
   document.addEventListener('fullscreenchange',render);
+  const net=new MJInternetPage({db,methods,verbs,sound,notify,changed:(s,prev,reset)=>{
+    if(!s&&view!==5)return;
+    if(reset)resetPicks();
+    animFrom=prev;view=s?5:4;
+    render();
+  }});
   if(db.games.length)frames=G.restore(db.games[0]);
   else db.started=false;
   if(updated)save();
